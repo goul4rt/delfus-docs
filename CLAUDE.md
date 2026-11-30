@@ -13,6 +13,13 @@ mkdocs build --strict                # build (zero links quebrados)
 
 Plugins: search, glightbox (zoom em imagem), git-revision-date.
 
+## Skills, agente e PostHog: plugin `delfus` (repo `goul4rt/delfus`)
+
+- As skills do Delfus (`routing-delfus-work`, `tdd-delfus`, `teste-env`, `testar-no-discord`, `posthog-review`), o agente `cliente-servidor`, o hook que bloqueia git destrutivo e o MCP do PostHog moram no repo **`goul4rt/delfus`** (a pasta-mãe, `~/workspace/delfus`). Chegam aqui pelo plugin `delfus`, ligado em `.claude/settings.json`.
+- **Não crie skill, agente nem hook do Delfus em `.claude/` deste repo.** Edite em `goul4rt/delfus`, faça commit e push; a sessão pega a versão nova ao abrir.
+- Máquina nova, uma vez: `claude plugin marketplace add git@github.com:goul4rt/delfus.git`, `claude plugin install delfus@delfus --scope user` e `claude plugin disable delfus@delfus --scope user`. Fica instalado no global e desligado lá; este repo liga. `--scope project` não serve: registra uma pasta só, e cada worktree aparece como "enabled but isn't installed".
+- A sessão num worktree também lê o `.claude/skills` do checkout principal. Skill velha ou estranha aparecendo = checkout principal desatualizado.
+
 ## Gotchas (não-óbvios)
 
 - **og-images NÃO usam o plugin social** (removido). São estáticas: `tools/og/generate.py`
