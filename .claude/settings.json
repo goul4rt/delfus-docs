@@ -1,0 +1,14 @@
+{
+  "enabledPlugins": {
+    "delfus@delfus": true
+  },
+  "extraKnownMarketplaces": {
+    "delfus": {
+      "source": {
+        "source": "git",
+        "url": "git@github.com:goul4rt/delfus.git"
+      },
+      "autoUpdate": true
+    }
+  }
+}
