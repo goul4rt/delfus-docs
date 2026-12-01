@@ -64,6 +64,20 @@ O alerta vai para o canal de alerta desta proteção. Sem ele, vai para o canal 
 
 Em **Só observar**, ninguém perde cargo: o Delfus só avisa o que teria feito ("No modo ativo, eu teria tirado dele: ..."). Em **Agir**, ele tira os cargos e expulsa bots, conforme o que você ligou. Para passar a agir, o Delfus pede confirmação (**Passar a agir?**) e lista o que vai fazer.
 
+### Observando por padrão
+
+A proteção já vem ligada, em observação silenciosa. Num servidor que nunca salvou esta tela, o Delfus conta as ações da equipe com os limites padrão e só anota quem teria passado do limite. Ninguém perde cargo, nenhum bot é expulso e o dono não recebe mensagem. O dono do servidor e o próprio Delfus não são contados.
+
+Na tela, o selo diz **Observando por padrão**, e o cartão mostra **O que ele teria feito nos últimos 7 dias**, por tipo de ação (canais apagados, banimentos...). Nesse modo, o Delfus anota quem fez a ação, o tipo e a hora, e apaga essas anotações depois de 30 dias.
+
+Quando quiser mudar, o cartão tem três caminhos:
+
+- **Receber os avisos:** escolha um canal, de preferência privado da equipe, e clique em **Salvar e receber os avisos**. Ninguém perde cargo, mas a equipe recebe um aviso a cada vez que o Delfus teria agido. O estado passa a **Avisando, sem agir**.
+- **Passar a agir:** quem passar do limite perde os cargos com poder, e o alerta traz o botão para devolver. O botão fica travado enquanto o Delfus confere as permissões dele, ou se faltar **Gerenciar Cargos**.
+- **Desligar a observação:** o Delfus para de contar, e a tela deixa de mostrar o que ele teria feito. Dá para ligar de novo quando quiser.
+
+Se você mudar qualquer ajuste da tela e salvar, a proteção sai do padrão e passa a seguir o que você salvou. Para desfazer, use **Voltar ao padrão**, no fim da tela: ele apaga os seus ajustes e o Delfus volta a só contar, sem avisar ninguém. Como no resto da tela, só o dono do servidor ou quem tem Administrador usa esses botões; os outros veem tudo, mas não mudam nada.
+
 ### O que o Delfus consegue e não consegue parar
 
 O Delfus só consegue parar quem está **abaixo** do cargo dele. Quem tem um cargo acima do dele, ou o dono do servidor, não pode ser parado. Por isso a tela abre com o cartão **O que o Delfus consegue fazer aqui**, que mostra:
@@ -90,8 +104,7 @@ Esta proteção não tem comando de barra. Ela age sozinha, e a revisão é pelo
 
 Abra o [Dashboard](https://admin.delfus.app) e vá em **Proteções > Equipe invadida**. Só o dono do servidor ou quem tem Administrador consegue salvar esta tela: quem tem só Gerenciar Servidor é justamente quem a proteção vigia.
 
-<!-- TODO observação padrão -->
-O Delfus só tira cargos ou expulsa bots depois que você liga, escolhe **Agir** e salva. Ligada pela primeira vez, a proteção começa em **Só observar**.
+Se você nunca salvou esta tela, a proteção já está observando por padrão: conta as ações da equipe sem tirar cargo e sem avisar ninguém (veja [Observando por padrão](#observando-por-padrao)). O Delfus só tira cargos ou expulsa bots depois que você escolhe **Passar a agir**, ou **Agir** e salva.
 
 A tela tem estas partes:
 
@@ -136,6 +149,6 @@ Não. Ele para quem está apagando e avisa você. Para restaurar, use os [Backup
 Contam, em nome de quem usou o comando. Por isso o limite de banimentos e expulsões vem alto.
 
 !!! tip "Dica"
-    Antes de passar para **Agir**, deixe a proteção uma ou duas semanas em **Só observar** e ponha na lista de confiança os bots que criam ou apagam canais por função (salas temporárias, tickets, backup).
+    A proteção já começa observando. Antes de passar para **Agir**, confira o que ela contou nas primeiras semanas e ponha na lista de confiança os bots que criam ou apagam canais por função (salas temporárias, tickets, backup).
 
 Veja também: [Backups](backup.md), [Gestão de equipe](equipe.md), [Modo raid](modo-raid.md), [Moderação e punições](moderacao.md).

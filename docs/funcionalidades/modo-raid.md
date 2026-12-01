@@ -65,6 +65,20 @@ O alerta vai para o canal de alerta do modo raid. Sem ele, vai para o canal de a
 
 Em **Só observar**, o Delfus não faz nada no servidor: ele só avisa a equipe quando teria entrado em modo raid ("Eu teria ligado o modo raid agora: ..."). Serve para ver se o número escolhido combina com o ritmo do seu servidor antes de deixar o bot agir. Para agir de verdade, escolha **Agir de verdade** e salve. Antes de gravar, o Delfus mostra a lista do que vai fazer (**Armar o modo raid?**).
 
+### Observando por padrão
+
+O modo raid automático já vem ligado, em observação silenciosa. Num servidor que nunca salvou esta tela, o Delfus conta as ondas de entrada com o gatilho padrão (10 entradas em 60 segundos) e só anota quando teria entrado em modo raid. Os convites não são pausados, nenhum canal é trancado, ninguém que entra é tratado e ninguém é avisado. Ligar à mão, por **Ligar agora** ou `/anti-raid ativar`, funciona sempre, como de costume.
+
+Na tela, o selo diz **Observando por padrão**, e o cartão mostra **O que ele teria feito nos últimos 7 dias** ("Teria entrado em modo raid"). O `/anti-raid status` também diz que a detecção automática está observando por padrão, em silêncio. Nesse modo, o Delfus não anota quem entrou: só que houve a onda.
+
+Quando quiser mudar, o cartão tem três caminhos:
+
+- **Receber os avisos:** escolha um canal, de preferência privado da equipe, e clique em **Salvar e receber os avisos**. O Delfus continua sem mudar nada no servidor, mas avisa a equipe a cada vez que teria ligado o modo raid. O selo passa a **Avisando, sem agir**.
+- **Passar a agir:** o Delfus entra em modo raid sozinho quando a onda bater no número e faz o que está em **Enquanto dura**. Antes de gravar, ele mostra tudo o que vai fazer (**Armar o modo raid?**).
+- **Desligar a observação:** o Delfus para de contar as entradas, e a tela deixa de mostrar o que ele teria feito. Dá para ligar de novo quando quiser.
+
+Se você mudar qualquer ajuste da tela e salvar, o modo raid sai do padrão e passa a seguir o que você salvou. Para desfazer, use **Voltar ao padrão**, no fim da tela: ele apaga os seus ajustes e o Delfus volta a só contar, sem avisar ninguém. Se houver um modo raid em curso, ele é encerrado na hora, e convites e canais voltam ao que eram.
+
 ### O que o modo raid não faz
 
 - Não pune quem entrou **antes** de o modo ligar. Para essas contas, use o botão **Banir quem entrou na onda** ou o comando `/recentes` ([Comandos da equipe](comandos-equipe.md)).
@@ -86,8 +100,7 @@ O comando é só para quem tem a permissão **Gerenciar Servidor**.
 
 Abra o [Dashboard](https://admin.delfus.app) e vá em **Proteções > Modo raid**.
 
-<!-- TODO observação padrão -->
-O modo automático só age depois que você liga, escolhe **Agir de verdade** e salva. Ligado pela primeira vez, ele começa em **Só observar**.
+Se você nunca salvou esta tela, o modo automático já está observando por padrão: conta as ondas de entrada sem avisar ninguém e sem mudar nada no servidor (veja [Observando por padrão](#observando-por-padrao)). Ele só age depois que você escolhe **Passar a agir**, ou **Agir de verdade** e salva.
 
 A tela tem estas partes:
 
@@ -103,7 +116,7 @@ Se o modo já está armado e você deixa a resposta mais dura (ação mais forte
 ## Exemplos
 
 !!! example "Começar observando"
-    Ligue **Ligar o modo raid automático**, deixe em **Só observar**, clique em **Usar a sugestão** e escolha um canal de alerta da equipe. Se em algumas semanas o aviso "teria ligado" só aparecer em ataques de verdade, passe para **Agir de verdade**.
+    O modo raid já começa observando por padrão. Para ver cada vez que ele teria ligado, clique em **Receber os avisos** e escolha um canal da equipe. Depois, clique em **Usar a sugestão** e salve, para ajustar o número ao ritmo do seu servidor. Se em algumas semanas o aviso "teria ligado" só aparecer em ataques de verdade, passe para **Agir de verdade**.
 
 !!! example "Servidor grande, resposta firme"
     Em **Agir de verdade**: **Pausar os convites** ligado, **Quem entrar durante o raid** em **Expulsar** com mensagem direta, modo lento de 30 segundos e **Trancar os canais** no #geral e no #mídia. Quando a onda passa, tudo volta sozinho e a equipe recebe o resumo.

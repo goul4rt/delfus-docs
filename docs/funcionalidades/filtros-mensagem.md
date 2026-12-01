@@ -58,6 +58,24 @@ Depois de pegar alguém, o Delfus segura as mensagens seguintes da mesma pessoa 
 
 Cada filtro tem a opção **Só observar**. Nesse modo o filtro não apaga nem pune ninguém: ele só registra no canal de registro o que teria feito ("Nada foi apagado nem punido. No modo ativo: ..."). Serve para testar no seu servidor antes de ligar de vez, e ver se o filtro pegaria quem não devia.
 
+### Observando por padrão
+
+Os filtros já vêm ligados, em observação silenciosa. Num servidor que nunca salvou esta tela, o Delfus confere as mensagens com a configuração padrão e só **conta** o que teria feito: não apaga, não pune e não avisa ninguém, nem no canal nem por mensagem direta. O cartão **AutoMod do Discord** entra junto: o Delfus conta quem o AutoMod barrou, sem punir.
+
+Entram nove filtros. **Palavras proibidas** fica de fora, porque depende da sua lista. O filtro **Links** só olha o link disfarçado: sem a sua lista de sites liberados, ele acusaria qualquer link. Mensagem editada não é conferida nesse modo. Moderadores e canais de ticket ficam de fora, como de costume.
+
+Na tela, o selo **Observando por padrão** aparece no **Geral** e em cada filtro. O cartão do topo mostra **O que ele teria feito nos últimos 7 dias**: quantas vezes cada filtro teria agido. O Delfus anota até 100 ocorrências por dia em cada proteção, então, num dia muito movimentado, o número real pode ser maior. No começo aparece "Nada contado ainda": os números chegam conforme o servidor é usado.
+
+Quando quiser mudar, o cartão tem três caminhos:
+
+- **Receber os avisos:** escolha um canal, de preferência privado da equipe, e clique em **Salvar e receber os avisos**. Os filtros continuam sem apagar nem punir, mas a equipe recebe no canal um aviso a cada vez que o Delfus teria agido. Esse canal vira o **Canal de registro**, e o selo passa a **Avisando, sem agir**.
+- **Passar a agir:** os filtros passam a apagar as mensagens e a punir quem repete. Antes de gravar, o Delfus mostra a lista do que cada filtro vai fazer (**Passar a agir?**). O AutoMod do Discord continua observando por padrão até você mexer no cartão dele.
+- **Desligar a observação:** o Delfus para de contar, e a tela deixa de mostrar o que ele teria feito. Dá para ligar de novo quando quiser.
+
+Se você mudar qualquer ajuste da tela e salvar, os filtros saem do padrão e passam a seguir o que você salvou. Para desfazer, use **Voltar ao padrão**, no fim da tela: ele apaga os seus ajustes (dos filtros e do AutoMod do Discord) e o Delfus volta a só contar, sem avisar ninguém. Para usar os ajustes de novo, é preciso montá-los outra vez.
+
+Em **Punições > Defesas do bot**, o que foi só contado aparece como **Contado por padrão, sem avisar**, separado do que você mandou observar e do que foi feito de verdade. O Delfus não guarda o texto das mensagens nessas contagens, e elas somem depois de 30 dias.
+
 ### Usar o recomendado
 
 Não sabe por onde começar? O botão **Usar o recomendado** liga de uma vez os cinco filtros que a maioria dos servidores usa:
@@ -71,7 +89,7 @@ Antes de gravar, o Delfus pergunta como você quer:
 - **Aplicar agora:** os filtros passam a apagar e punir na hora.
 - **Só observar por uma semana:** nada é apagado nem punido. O Delfus avisa no canal de registro o que teria feito. Depois de uma semana, confira o registro e desligue o **Só observar** dos filtros que acertaram.
 
-Os filtros que você já tinha ligado ficam como estão. O botão fica travado se a tela tiver alteração não salva: salve ou use **Descartar alterações** antes.
+Os filtros que você já tinha ligado ficam como estão. Enquanto os filtros observam por padrão, o botão não aparece: os caminhos ficam no cartão **Observando por padrão**. O botão fica travado se a tela tiver alteração não salva: salve ou use **Descartar alterações** antes.
 
 ### AutoMod do Discord junto com o Delfus
 
@@ -79,7 +97,7 @@ O Discord tem o próprio filtro, o AutoMod. A diferença é o momento: o AutoMod
 
 No cartão **AutoMod do Discord**, na mesma tela, você tem duas coisas:
 
-**1. Punir quem o AutoMod do Discord barra várias vezes.** O Delfus conta cada mensagem que o AutoMod barrou e aplica a punição a cada vez, do mesmo jeito dos filtros. Só conta regra que barra a mensagem (a que só alerta não conta). Mensagens barradas com menos de 10 segundos de diferença contam uma vez só, e quem fica de fora dos filtros não é punido. Ao ligar, essa parte começa em **Só observar**. Para passar a punir, o Delfus pede confirmação (**Passar a punir?**) e mostra o que vai acontecer.
+**1. Punir quem o AutoMod do Discord barra várias vezes.** O Delfus conta cada mensagem que o AutoMod barrou e aplica a punição a cada vez, do mesmo jeito dos filtros. Só conta regra que barra a mensagem (a que só alerta não conta). Mensagens barradas com menos de 10 segundos de diferença contam uma vez só, e quem fica de fora dos filtros não é punido. Sem nada salvo, essa parte já vem observando por padrão: o Discord continua barrando como sempre, e o Delfus só conta quem foi barrado e quantas vezes, sem punir nem avisar. Se você salvou os filtros sem mexer neste cartão, ele continua observando por padrão e mostra os próprios caminhos. Ao ligar, essa parte começa em **Só observar**. Para passar a punir, o Delfus pede confirmação (**Passar a punir?**) e mostra o que vai acontecer.
 
 **2. Regras prontas em um clique.** O Delfus cria as regras no AutoMod do Discord por você:
 
@@ -108,8 +126,7 @@ Os filtros não têm comando de barra. Eles agem sozinhos sobre as mensagens, e 
 
 Abra o [Dashboard](https://admin.delfus.app) e vá em **Proteções > Mensagens**. Ajuste e clique em **Salvar alterações** na barra do rodapé.
 
-<!-- TODO observação padrão -->
-Enquanto você não liga e salva um filtro, ele não apaga nem pune ninguém.
+Se você nunca salvou esta tela, os filtros já estão observando por padrão: contam o que fariam, sem apagar, punir nem avisar ninguém (veja [Observando por padrão](#observando-por-padrao)). Nada é apagado nem punido até você escolher **Passar a agir** ou salvar um filtro com **Só observar** desligado.
 
 **Geral** (vale para todos os filtros):
 
@@ -144,7 +161,7 @@ Em **Punições > Defesas do bot** você vê o que os filtros fizeram: o que foi
 ## Exemplos
 
 !!! example "Começar sem medo de errar"
-    Clique em **Usar o recomendado** e escolha **Só observar por uma semana**. Escolha um **Canal de registro** só da equipe. Uma semana depois, leia o canal: se os filtros pegaram só quem devia, desligue o **Só observar** de cada um e salve.
+    Não precisa fazer nada: os filtros já começam observando. Para ver cada caso, clique em **Receber os avisos** e escolha um canal só da equipe. Uma semana depois, confira **O que ele teria feito nos últimos 7 dias** e o canal: se os filtros pegaram só quem devia, clique em **Passar a agir**.
 
 !!! example "Palavras proibidas antes de aparecerem"
     Ligue **Palavras proibidas**, escreva a lista e salve. No cartão **AutoMod do Discord**, clique em **Levar minha lista para o AutoMod do Discord**. Agora o Discord barra a palavra antes de ela aparecer, e o filtro do Delfus pega os disfarces que o Discord deixa passar.
@@ -166,7 +183,7 @@ Em **Punições > Defesas do bot** você vê o que os filtros fizeram: o que foi
 ## Perguntas frequentes
 
 ### Algum filtro vem ligado?
-Não. Cada filtro só apaga ou pune depois que você liga e salva. O jeito mais rápido de começar é o **Usar o recomendado**.
+Nove filtros vêm ligados, só observando: eles contam o que fariam, sem apagar, punir nem avisar ninguém. Nenhum apaga ou pune até você escolher **Passar a agir** ou salvar um filtro com **Só observar** desligado. Veja [Observando por padrão](#observando-por-padrao).
 
 ### A tela diz "Ainda não está protegendo". O que é isso?
 Os filtros precisam que o Discord libere a leitura das mensagens para o Delfus. Enquanto essa liberação estiver em análise, a tela mostra o aviso. Você pode ligar e salvar agora: os filtros passam a valer sozinhos quando o Discord aprovar.
