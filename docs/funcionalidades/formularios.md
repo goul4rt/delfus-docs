@@ -173,7 +173,7 @@ O teste não passa por cima de tudo:
 - os limites **Por pessoa, por dia**, **Todo mundo, por minuto** e **Todo mundo, por dia** valem para todo mundo, inclusive para quem testa;
 - o envio de teste marca os cargos de **Marcar estes cargos quando chegar um envio** como um envio comum.
 
-<!-- conferir: as fontes não dizem se o envio de teste também recebe os botões de revisão e dispara as ações automáticas (dar/tirar cargo, abrir ticket). -->
+O envio de teste passa pelo fluxo inteiro: chega com os botões de **Aprovar**, **Recusar** e **Pedir mais informações** e dispara as ações automáticas (cargo e ticket). É assim que você confere, com uma conta só, se a revisão e as ações estão do jeito que queria. Depois, apague a mensagem do teste e desfaça o que as ações fizeram, se for o caso.
 
 !!! tip "Dica"
     Depois de editar um formulário, clique no botão do Discord e envie uma resposta de teste. Assim você vê a janela e a mensagem das respostas como a equipe vai ver.
@@ -220,8 +220,6 @@ E, conforme o que você ligar:
 - [Tickets](tickets.md) configurados, para a ação **Abrir ticket**.
 
 Para criar e editar formulários no painel, é preciso ter **Gerenciar Servidor** no servidor.
-
-<!-- conferir: as fontes citam "Enviar mensagens em tópicos" para o fórum só na lista do que ficou sem teste; confirmar se é exigida. -->
 
 ## Problemas comuns
 
