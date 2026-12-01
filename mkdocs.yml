@@ -122,6 +122,7 @@ nav:
           - Recompensas de boost: funcionalidades/boost.md
       - Engajamento:
           - Starboard: funcionalidades/starboard.md
+          - Sequência: funcionalidades/sequencia.md
           - Eventos com drops: funcionalidades/eventos-drops.md
           - Mensagens e embeds: funcionalidades/mensagens.md
           - Alertas sociais: funcionalidades/alertas-sociais.md

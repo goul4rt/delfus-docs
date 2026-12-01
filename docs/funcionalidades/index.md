@@ -48,7 +48,7 @@ Todos os módulos, por área — tudo configurado no painel:
 - **Segurança**: [Comandos da equipe](comandos-equipe.md), [Filtros de mensagem](filtros-mensagem.md), [Anti-raid](anti-raid.md), [Modo raid](modo-raid.md), [Anti-invite](anti-invite.md), [Honeypot](honeypot.md), [Equipe invadida](equipe-invadida.md) e [Backups](backup.md)
 - **Recepção e cargos**: [Cargos automáticos](auto-roles.md) e [Cargos por reação](reaction-roles.md)
 - **Monetização**: [Recompensas de boost](boost.md) e [Famílias](familia.md)
-- **Engajamento**: [Mensagens e embeds](mensagens.md), [Alertas sociais](alertas-sociais.md), [Emojis](emojis.md), [Eventos com drops](eventos-drops.md), [Aniversários](aniversarios.md), [Correio elegante](correio.md), [Automações de canal](automacoes.md) e [Voz dinâmica](voz-dinamica.md)
+- **Engajamento**: [Sequência](sequencia.md), [Mensagens e embeds](mensagens.md), [Alertas sociais](alertas-sociais.md), [Emojis](emojis.md), [Eventos com drops](eventos-drops.md), [Aniversários](aniversarios.md), [Correio elegante](correio.md), [Automações de canal](automacoes.md) e [Voz dinâmica](voz-dinamica.md)
 - **Operação**: [Gestão de equipe](equipe.md), [Tickets](tickets.md), [Formulários](formularios.md) e [Oráculo](oraculo.md)
 - **Utilidades**: [Encurtador de links](links.md), [Download de vídeos](video.md) e [Transcrição de áudio](transcricao.md)
 
