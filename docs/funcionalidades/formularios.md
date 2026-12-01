@@ -33,7 +33,7 @@ No editor, preencha:
 - **Nome (só a equipe vê):** para você achar o formulário na lista, como "Inscrição na staff de dezembro".
 - **Título da janela:** aparece no alto da janela que abre no Discord. Até 45 caracteres.
 - **Ligado:** desligado, quem clica no botão lê que o formulário está desligado.
-- **Campos:** as perguntas. Escolha o tipo e clique em **Adicionar campo**. Cada campo tem a **Pergunta**, uma **Explicação embaixo da pergunta (opcional)** e, na maioria dos tipos, a chave **Obrigatória**.
+- **Campos:** as perguntas. Escolha o tipo em **Tipo do novo campo** e clique no botão ao lado, que diz o tipo que vai criar (por exemplo, **Adicionar campo: Texto**). Cada campo tem a **Pergunta**, uma **Explicação embaixo da pergunta (opcional)** e, na maioria dos tipos, a chave **Obrigatória**.
 
 Ao lado, a **Prévia da janela** mostra como a janela vai ficar. Clique em **Salvar formulário** no fim.
 
@@ -80,7 +80,7 @@ Vários botões podem abrir o mesmo formulário. As perguntas, o canal das respo
 Em **Para onde vão as respostas**, escolha entre **Canal** e **Fórum**:
 
 - **Canal:** cada envio vira uma mensagem no canal escolhido.
-- **Fórum:** cada envio abre um post no fórum, com o título do formulário e o nome de quem enviou. Você pode marcar até 5 tags para esses posts. Se o fórum exige tag, marque pelo menos uma.
+- **Fórum:** cada envio abre um post no fórum, com o título do formulário e o nome de quem enviou. Você pode marcar até 5 tags para esses posts. Se o fórum exige tag, marque pelo menos uma. Se o fórum ainda não tem tags, a tela avisa: crie as tags no Discord, em **Editar canal › Tags**, e elas aparecem no formulário.
 
 A mensagem traz "Enviado por" com a pessoa e a hora, e uma linha para cada pergunta com a resposta. Resposta muito longa chega cortada, e o texto completo vai num arquivo `respostas.txt` anexado. Os arquivos enviados pela pessoa vão como anexo; os grandes demais vão como link do Discord, que expira depois de um tempo.
 
@@ -121,11 +121,11 @@ Ligue **Revisar cada resposta (Aprovar, Recusar, Pedir mais informações)** par
 
 - **Aprovar:** abre uma janela com **Motivo (opcional)**. A mensagem troca os botões por "**Aprovado** por @pessoa · data", com o motivo.
 - **Recusar:** igual, com "**Recusado** por @pessoa · data".
-- **Pedir mais informações:** abre a janela **O que falta saber?**, obrigatória. A pergunta entra na mensagem e os botões continuam lá para a decisão depois.
+- **Pedir mais informações:** abre a janela **O que falta saber?**, obrigatória. A pergunta entra na mensagem, com "**Mais informações pedidas** por @pessoa · data", e os botões continuam lá para a decisão depois.
 
-**Quem pode decidir:** os cargos que você escolher (de 1 a 10). Quem tem **Gerenciar Servidor** também decide. Ninguém decide a própria resposta: quem enviou lê "Você não pode decidir a própria resposta. Outra pessoa da equipe decide." A exceção é o dono do servidor.
+**Quem pode decidir:** os cargos que você escolher (até 10). Quem tem **Gerenciar Servidor** também decide. Sem nenhum cargo escolhido, só quem tem Gerenciar Servidor decide: é o que basta quando o dono revisa sozinho. Ninguém decide a própria resposta: quem enviou lê "Você não pode decidir a própria resposta. Outra pessoa da equipe decide." A exceção é o dono do servidor.
 
-**Avisar a pessoa por DM** (vem ligado): quem enviou recebe por mensagem direta a decisão e o motivo, ou a pergunta da equipe. A DM avisa que não é lida: a pessoa responde à equipe pelo servidor. Se a DM da pessoa está fechada, nada quebra; só quem decidiu fica sabendo que o aviso não chegou.
+**Avisar a pessoa por DM** (vem ligado): quem enviou recebe por mensagem direta a decisão e o motivo, ou a pergunta da equipe. A DM avisa que não é lida: a pessoa responde à equipe pelo servidor. Por isso, ao pedir mais informações, diga na pergunta onde a pessoa deve responder (um canal, um ticket). Se o formulário abre um ticket ao enviar, a DM da pergunta já termina com o link do ticket da pessoa. Se a DM da pessoa está fechada, nada quebra; só quem decidiu fica sabendo que o aviso não chegou.
 
 Toda aprovação ou recusa é de uma pessoa da equipe. O Delfus não decide sozinho.
 
