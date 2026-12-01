@@ -63,6 +63,31 @@ Cada formulário aparece num cartão com o canal das respostas, o número de cam
 
 Se duas pessoas da equipe editam o mesmo formulário ao mesmo tempo, quem salva por último recebe um aviso, e nada do que a outra fez se perde.
 
+### Começar de um modelo
+
+Ao lado de **Novo formulário**, o botão **Começar de um modelo** monta um formulário pronto para você revisar. Por enquanto há um modelo: **Recrutamento da equipe**, para candidaturas a uma equipe do servidor.
+
+A janela do modelo pergunta quatro coisas:
+
+1. **Nome da equipe**, como "Moderação". O título da janela no Discord vira "Candidatura: Moderação". Se passar de 45 caracteres, ele é cortado, e a janela avisa.
+2. **Como a candidatura é aprovada:**
+    - **Direto: dar o cargo da equipe**, que pede o **Cargo da equipe**;
+    - **Com entrevista: abrir um ticket**, que pede a **Categoria do ticket de entrevista**. Ao aprovar, abre um ticket com as respostas para a conversa, e o cargo você dá depois, à mão. Sem [tickets](tickets.md) configurados, essa opção fica indisponível.
+3. **Quem decide (opcional):** os cargos que revisam as candidaturas. Sem nenhum, só quem tem Gerenciar Servidor decide.
+4. **Para onde vão as candidaturas:** **Canal** ou **Fórum**. Um destino por equipe, para só a equipe ver.
+
+Clique em **Montar formulário**. O editor abre com o formulário montado:
+
+- cinco perguntas: "Você tem 16 anos ou mais?" (Sim ou Não, sem precisar dizer a idade), "Quando você costuma estar on-line?" (Manhã, Tarde, Noite, Madrugada), "Já participou de alguma equipe?", "Por que quer entrar na equipe ...?" e "Um amigo quebra uma regra. O que você faz?";
+- **Cada pessoa responde uma vez só** ligado;
+- revisão ligada, com **Avisar a pessoa por DM**, e os cargos de quem decide marcados quando chega uma candidatura;
+- ao aprovar, o cargo da equipe ou o ticket de entrevista, conforme o que você escolheu; ao recusar, nada;
+- a mensagem para quem enviou: "Recebemos sua candidatura para a equipe ... A resposta chega por DM, então deixe a DM do servidor aberta."
+
+O modelo não pede arquivo, nome real, contato nem data de nascimento.
+
+**O formulário nasce desligado e nada é salvo antes de você clicar em Salvar formulário.** Revise as perguntas (todas são editáveis), preencha **Fecha em** se as inscrições têm data para fechar, ligue e salve. Depois, ligue o formulário a um botão. O passo a passo completo, com a mensagem de cada equipe e o menu de entrada, está em [Como montar um recrutamento](recrutamento.md).
+
 ## Ligar a um botão ou menu
 
 O formulário só aparece no Discord quando um botão ou opção de menu o abre:
@@ -80,7 +105,7 @@ Vários botões podem abrir o mesmo formulário. As perguntas, o canal das respo
 Em **Para onde vão as respostas**, escolha entre **Canal** e **Fórum**:
 
 - **Canal:** cada envio vira uma mensagem no canal escolhido.
-- **Fórum:** cada envio abre um post no fórum, com o título do formulário e o nome de quem enviou. Você pode marcar até 5 tags para esses posts. Se o fórum exige tag, marque pelo menos uma. Se o fórum ainda não tem tags, a tela avisa: crie as tags no Discord, em **Editar canal › Tags**, e elas aparecem no formulário.
+- **Fórum:** cada envio abre um post no fórum, com o título do formulário e o nome de quem enviou. Você pode marcar até 5 tags para esses posts (até 4, se usar [tags que acompanham a decisão](#tags-que-acompanham-a-decisao)). Se o fórum exige tag, marque pelo menos uma. Se o fórum ainda não tem tags, a tela avisa: crie as tags no Discord, em **Editar canal › Tags**, e elas aparecem no formulário.
 
 A mensagem traz "Enviado por" com a pessoa e a hora, e uma linha para cada pergunta com a resposta. Resposta muito longa chega cortada, e o texto completo vai num arquivo `respostas.txt` anexado. Os arquivos enviados pela pessoa vão como anexo; os grandes demais vão como link do Discord, que expira depois de um tempo.
 
@@ -128,6 +153,20 @@ Ligue **Revisar cada resposta (Aprovar, Recusar, Pedir mais informações)** par
 **Avisar a pessoa por DM** (vem ligado): quem enviou recebe por mensagem direta a decisão e o motivo, ou a pergunta da equipe. A DM avisa que não é lida: a pessoa responde à equipe pelo servidor. Por isso, ao pedir mais informações, diga na pergunta onde a pessoa deve responder (um canal, um ticket). Se o formulário abre um ticket ao enviar, a DM da pergunta já termina com o link do ticket da pessoa. Se a DM da pessoa está fechada, nada quebra; só quem decidiu fica sabendo que o aviso não chegou.
 
 Toda aprovação ou recusa é de uma pessoa da equipe. O Delfus não decide sozinho.
+
+### Tags que acompanham a decisão
+
+Com o destino em **Fórum** e a revisão ligada, o post pode mostrar em que pé está a decisão. Em **Tags que acompanham a decisão**, escolha tags do fórum para:
+
+- **Tag enquanto aguarda decisão:** o post já nasce com ela.
+- **Tag ao aprovar:** ao aprovar, o Delfus tira a tag de aguardando e põe esta.
+- **Tag ao recusar:** o mesmo, ao recusar.
+
+Cada uma é opcional (**Nenhuma**). As três precisam ser diferentes entre si e diferentes das tags que todo post leva. Com alguma tag de decisão escolhida, as tags fixas do post vão até 4, porque o Discord aceita no máximo 5 tags por post. **Pedir mais informações** não mexe em tag.
+
+Para achar no fórum o que falta decidir, filtre pela tag de aguardando.
+
+As tags vêm do próprio fórum: crie-as no Discord, em **Editar canal › Tags**, antes de escolher.
 
 ## Ações automáticas
 
@@ -197,7 +236,7 @@ Por isso, escolha bem o canal das respostas: quem vê o canal vê as respostas.
 ## Exemplos
 
 !!! example "Candidatura à equipe com revisão"
-    Crie "Vaga na equipe" com idade, experiência (texto longo), horários (caixas de seleção) e um print do perfil (arquivo). Mande para um fórum privado da staff, ligue a revisão com o cargo "Admin" e, em **Quando aprovar**, **Dar cargo** "Moderador em teste" e **Abrir ticket** na categoria "Entrevista". Ligue **Cada pessoa responde uma vez só** e **Fecha em** no fim do mês. Cada candidatura vira um post; o admin aprova, a pessoa ganha o cargo, recebe a DM e o ticket da entrevista já abre com as respostas.
+    Crie "Vaga na equipe" com idade, experiência (texto longo), horários (caixas de seleção) e um print do perfil (arquivo). Mande para um fórum privado da staff, ligue a revisão com o cargo "Admin" e, em **Quando aprovar**, **Dar cargo** "Moderador em teste" e **Abrir ticket** na categoria "Entrevista". Ligue **Cada pessoa responde uma vez só** e **Fecha em** no fim do mês. Cada candidatura vira um post; o admin aprova, a pessoa ganha o cargo, recebe a DM e o ticket da entrevista já abre com as respostas. Para montar isso mais rápido, use o modelo **Recrutamento da equipe** e siga [Como montar um recrutamento](recrutamento.md).
 
 !!! example "Denúncia"
     Crie "Denúncia" com **Pessoas do servidor** (quem), **Canais** (onde), **Texto** longo (o que aconteceu) e **Arquivo** (print). Mande para o canal privado da moderação e marque o cargo "Moderação" em **Marcar estes cargos quando chegar um envio**. Num painel de regras, adicione um botão "Denunciar" com **Abrir formulário**.
@@ -241,4 +280,4 @@ Ela está com as mensagens diretas fechadas para o Delfus. A decisão fica regis
 ### O canal das respostas foi apagado
 Quem envia lê que as respostas não foram entregues, e recebe o que escreveu de volta. O dono do servidor recebe um aviso por mensagem direta, uma vez por dia. Escolha outro canal no formulário.
 
-Veja também: [Mensagens e embeds](mensagens.md), [Tickets](tickets.md), [Gestão de equipe](equipe.md).
+Veja também: [Como montar um recrutamento](recrutamento.md), [Mensagens e embeds](mensagens.md), [Tickets](tickets.md), [Gestão de equipe](equipe.md).
