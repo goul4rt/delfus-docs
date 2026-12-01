@@ -61,6 +61,7 @@ Suporte (Discord): https://discord.gg/mTjZg95UJV
 - [Gestão de equipe (staff)](https://docs.delfus.app/funcionalidades/equipe/): papéis, permissões e controle da equipe de moderação
 - [Tickets](https://docs.delfus.app/funcionalidades/tickets/): atendimento privado com painel de abertura, registro das transcrições em canal ou tópico privado e pedido de fechamento que trava o chat
 - [Formulários](https://docs.delfus.app/funcionalidades/formularios/): botão que abre uma janela com perguntas (candidatura, denúncia, inscrição), respostas num canal ou fórum da equipe, revisão com Aprovar/Recusar/Pedir mais informações, ações automáticas de cargo e ticket; o Delfus não guarda as respostas
+- [Como montar um recrutamento](https://docs.delfus.app/funcionalidades/recrutamento/): roteiro de candidatura por equipe com o modelo Recrutamento da equipe, revisão, tags de decisão no fórum e cargo ou entrevista em ticket ao aprovar
 
 ### Análise
 

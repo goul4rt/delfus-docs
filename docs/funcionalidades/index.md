@@ -49,7 +49,7 @@ Todos os módulos, por área — tudo configurado no painel:
 - **Recepção e cargos**: [Cargos automáticos](auto-roles.md) e [Cargos por reação](reaction-roles.md)
 - **Monetização**: [Recompensas de boost](boost.md) e [Famílias](familia.md)
 - **Engajamento**: [Sequência](sequencia.md), [Mensagens e embeds](mensagens.md), [Alertas sociais](alertas-sociais.md), [Emojis](emojis.md), [Eventos com drops](eventos-drops.md), [Aniversários](aniversarios.md), [Correio elegante](correio.md), [Automações de canal](automacoes.md) e [Voz dinâmica](voz-dinamica.md)
-- **Operação**: [Gestão de equipe](equipe.md), [Tickets](tickets.md), [Formulários](formularios.md) e [Oráculo](oraculo.md)
+- **Operação**: [Gestão de equipe](equipe.md), [Tickets](tickets.md), [Formulários](formularios.md), [Como montar um recrutamento](recrutamento.md) e [Oráculo](oraculo.md)
 - **Utilidades**: [Encurtador de links](links.md), [Download de vídeos](video.md) e [Transcrição de áudio](transcricao.md)
 
 <div class="dx-band" markdown>
