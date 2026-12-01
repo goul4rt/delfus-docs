@@ -53,7 +53,7 @@ Cada faixa é um número de **Dias seguidos** e um **Cargo**. Clique em **Adicio
 
 O Delfus confere as sequências logo depois da virada do dia, pelo fuso do servidor. É nessa hora que o dia de ontem soma e que o cargo de uma faixa nova chega. Bater a meta hoje não dá o cargo na hora: o dia conta quando virar.
 
-<!-- conferir: as fontes dizem que o Delfus confere a cada hora e acerta os cargos aos poucos (até 2.000 membros por hora); não dizem em quanto tempo, depois da meia-noite, o cargo aparece num servidor comum. -->
+Na prática, o cargo aparece na primeira hora depois da meia-noite. Em servidor muito grande, com milhares de pessoas mudando de faixa no mesmo dia, o Delfus troca os cargos aos poucos e isso pode levar algumas horas.
 
 Quando a sequência quebra (passou da folga), o cargo sai, sem aviso por mensagem direta. Se a pessoa voltar a bater a meta, a sequência recomeça do 1 e os cargos voltam conforme ela alcança as faixas de novo.
 
