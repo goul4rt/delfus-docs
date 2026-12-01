@@ -82,6 +82,7 @@ Cada botão ou opção de menu tem um **Tipo de ação**:
 | **Responder com um embed** | O bot responde com um embed que você criou em Mensagens. O mesmo embed serve para vários botões. |
 | **Dar/remover cargo** | O bot dá ou tira um cargo de quem clicou. |
 | **Abrir ticket** | Abre um ticket na categoria que você escolher (veja [Tickets](tickets.md)). |
+| **Abrir formulário** | Abre uma janela com as perguntas de um formulário. As respostas vão para o canal da equipe (veja [Formulários](formularios.md)). |
 
 Uma mensagem com botões com ação vira um **painel de botões** e fica fixa num canal. Para colocá-la no Discord, você publica o painel num canal.
 

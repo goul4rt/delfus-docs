@@ -142,4 +142,4 @@ Clique em **Cancelar pedido** no Painel da staff ou peça para ele clicar em **A
 !!! tip "Dica"
     Deixe um **Canal de avisos** separado do registro. É por ali que chegam os avisos de ticket sem resposta e de registro quebrado, e eles não se perdem no meio das transcrições.
 
-Veja também: [Gestão de equipe](equipe.md), [Moderação e punições](moderacao.md), [Comandos da equipe](comandos-equipe.md).
+Veja também: [Gestão de equipe](equipe.md), [Moderação e punições](moderacao.md), [Comandos da equipe](comandos-equipe.md), [Formulários](formularios.md) (abrem um ticket com as respostas, na aprovação ou ao enviar).
