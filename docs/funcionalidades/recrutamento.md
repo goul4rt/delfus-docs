@@ -50,7 +50,7 @@ Crie uma mensagem com um **Menu** "Para qual equipe você quer entrar?", com uma
 !!! tip "Atalho"
     A opção do menu pode usar **Abrir formulário** direto, sem a mensagem da equipe. Nesse caso, ponha a descrição da equipe como **Texto de instrução** dentro do formulário. Ele conta como um dos 5 campos, então sobram 4 perguntas.
 
-<!-- conferir: as fontes não confirmam que o embed usado em "Responder com um embed" pode levar o botão "Abrir formulário" da mensagem da equipe. -->
+<!-- sem teste real em 02/12/2026: o botão "Abrir formulário" dentro de uma resposta escondida ("Responder com um embed" apontando para um painel de botões). O código trata esse botão como qualquer outro, mas ninguém clicou de verdade; testar antes de publicar esta página. -->
 
 ## 5. Teste antes de divulgar
 
