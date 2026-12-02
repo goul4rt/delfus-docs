@@ -6,6 +6,13 @@ description: "Automações de canal do Delfus para Discord: regras de só mídia
 
 Trave cada canal do seu servidor Discord numa regra ("aqui só entra imagem", "aqui é só comando") e o Delfus aplica em tempo real, sem moderador online. Ele também abre um tópico de discussão por post e publica seus anúncios sozinho. Tudo fica registrado pra você acompanhar pelo painel.
 
+No painel, tudo fica em **Engajamento > Automações**, com estas abas:
+
+- **Visão geral:** o que dá para montar, com modelos prontos.
+- **Regras de canal:** as regras de cada canal, explicadas nesta página.
+- **Respostas automáticas:** o bot responde quando alguém escreve uma palavra, ou a equipe usa um atalho com `/m`.
+- **Mensagens agendadas:** o bot posta sozinho em horários marcados (veja [Mensagens agendadas](#mensagens-agendadas)).
+
 ## Como funciona
 
 Cada canal pode ter uma ou mais automações. A cada mensagem, o Delfus confere as regras e age na hora. Canal sem automação não muda nada: as regras só valem onde você liga.
@@ -49,11 +56,11 @@ São cinco "modos" de canal:
 
 ## Comandos
 
-Esta funcionalidade é configurada só pelo painel. Não tem comando no Discord.
+As regras de canal e as mensagens agendadas são configuradas só pelo painel. Não têm comando no Discord.
 
 ## Configuração
 
-Tudo acontece no Dashboard, em [admin.delfus.app](https://admin.delfus.app), na seção **Automações de canal**. Cada automação tem campos comuns e campos do tipo escolhido.
+Tudo acontece no Dashboard, em [admin.delfus.app](https://admin.delfus.app), em **Engajamento > Automações**, aba **Regras de canal**. Cada automação tem campos comuns e campos do tipo escolhido.
 
 Em toda automação você define:
 
@@ -79,6 +86,38 @@ E os campos de cada tipo:
 
 A página tem ainda uma aba de **estatísticas**, com os totais de mensagens apagadas, tópicos criados, publicações e avisos do servidor.
 
+## Mensagens agendadas
+
+Na aba **Mensagens agendadas**, o bot posta uma mensagem sozinho num canal, nos horários que você escolher. Serve para o "bom dia" de todo dia, um lembrete semanal ou um aviso de evento.
+
+Para criar:
+
+1. Em **Engajamento > Automações**, abra a aba **Mensagens agendadas** e clique em **Nova mensagem agendada**.
+2. Em **Quando enviar**, escolha o horário: **A cada X minutos**, **A cada X horas**, **Todos os dias**, **Dias da semana**, **Data e hora específica (uma vez)** ou **Avançado (cron)**. Os horários seguem o fuso do bot no servidor, que você muda em **Configurações do Bot**.
+3. Em **Canal onde a mensagem será postada**, escolha o canal. Se for um canal de anúncio, dá para ligar **Publicar para quem segue este canal**.
+4. Em **O que o bot responde**, escreva a mensagem.
+5. Salve.
+
+Existe também o tipo **Ao vivo**: o bot posta uma mensagem só e vai editando ela no lugar a cada atualização, sem encher o canal.
+
+### Versões da mensagem
+
+Uma agendada que se repete pode ter até **10 versões**. A cada horário, o bot posta só uma delas. Assim o "bom dia" não sai igual todo dia.
+
+1. No editor da agendada, em **Versões da mensagem**, clique em **Adicionar versão**. A nova versão começa como cópia da que está aberta.
+2. Clique numa versão da lista para editá-la no editor logo abaixo.
+3. Com duas ou mais versões, escolha como o bot escolhe a versão a cada horário:
+    - **Aleatória:** o bot sorteia uma a cada horário, sem repetir a que saiu da última vez.
+    - **Em sequência:** uma depois da outra, na ordem da lista. Depois da última, volta à primeira.
+4. Use as setas para mudar a ordem e a lixeira para remover uma versão.
+
+Na lista de agendadas, cada linha mostra quantas versões a mensagem tem e o modo (por exemplo, "3 versões · em sequência").
+
+Os botões com ação da mensagem valem para todas as versões. Numa versão em que você não colocou o botão nos blocos, ele aparece no fim da mensagem. Para apagar um botão de vez, use a lista **Botões com ação**: tirar o botão dos blocos de uma versão não apaga.
+
+!!! note "Só na agendada que se repete"
+    As versões existem só na agendada com horário que se repete. A de **Data e hora específica (uma vez)** e a **Ao vivo** usam uma mensagem só. Se você trocar uma agendada com versões para um desses tipos, o painel pede confirmação antes de apagar as versões extras.
+
 ## Exemplos
 
 !!! example "Canal de memes só com imagem e votação automática"
@@ -93,6 +132,9 @@ A página tem ainda uma aba de **estatísticas**, com os totais de mensagens apa
 !!! example "Canal de anúncios que se espalha sozinho"
     Num canal de anúncio seguido por outros servidores, ligue **Publicação automática** exigindo conteúdo rico e limitando aos cargos da equipe. Cada anúncio oficial vai automaticamente pra todos os seguidores.
 
+!!! example "Bom dia que muda todo dia"
+    Crie uma mensagem agendada **Todos os dias** às 9h no `#geral`. Escreva cinco versões de "bom dia" e escolha **Aleatória**. Todo dia sai um bom dia diferente, e nunca o mesmo de ontem.
+
 ## Perguntas frequentes
 
 ### A regra apaga as mensagens da minha equipe também?
@@ -106,6 +148,9 @@ Por segurança. Os avisos automáticos nunca dão ping em @everyone, cargos ou p
 
 ### A publicação automática não funciona no meu canal. Por quê?
 Ela só vale em canais de anúncio. Confira também se a mensagem passou nos filtros (cargo, conteúdo rico, tamanho mínimo de texto) e se o bot tem permissão pra publicar ali.
+
+### Posso pôr versões numa mensagem que sai uma vez só?
+Não. As versões só existem na agendada com horário que se repete. Na de data e hora específica e na **Ao vivo**, o bot usa uma mensagem só.
 
 !!! tip "Dica"
     Em canal de mídia movimentado, ligue o **tamanho mínimo de imagem** (uns 64 a 100px) no "Somente mídia". Isso barra emoji salvo e miniatura minúscula, que tecnicamente são "imagens", e deixa o canal só com print e foto de verdade.

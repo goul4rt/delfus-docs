@@ -11,7 +11,7 @@ principais módulos. Cada um é ativado e configurado pelo [Dashboard](https://a
 
 -   :material-shield-check: **Moderação e segurança**
 
-    Punições, logs de ação, anti-raid, anti-invite e backups.
+    Punições, comandos da equipe, filtros de mensagem, modo raid, anti-raid, proteção contra equipe invadida e backups.
 
     [:octicons-arrow-right-24: Detalhes](moderacao.md)
 
@@ -45,11 +45,11 @@ principais módulos. Cada um é ativado e configurado pelo [Dashboard](https://a
 
 Todos os módulos, por área — tudo configurado no painel:
 
-- **Segurança**: [Anti-raid](anti-raid.md), [Anti-invite](anti-invite.md), [Honeypot](honeypot.md) e [Backups](backup.md)
+- **Segurança**: [Comandos da equipe](comandos-equipe.md), [Filtros de mensagem](filtros-mensagem.md), [Anti-raid](anti-raid.md), [Modo raid](modo-raid.md), [Anti-invite](anti-invite.md), [Honeypot](honeypot.md), [Equipe invadida](equipe-invadida.md) e [Backups](backup.md)
 - **Recepção e cargos**: [Cargos automáticos](auto-roles.md) e [Cargos por reação](reaction-roles.md)
 - **Monetização**: [Recompensas de boost](boost.md) e [Famílias](familia.md)
-- **Engajamento**: [Mensagens e embeds](mensagens.md), [Emojis](emojis.md), [Eventos com drops](eventos-drops.md), [Aniversários](aniversarios.md), [Correio elegante](correio.md), [Automações de canal](automacoes.md) e [Voz dinâmica](voz-dinamica.md)
-- **Operação**: [Gestão de equipe](equipe.md) e [Oráculo](oraculo.md)
+- **Engajamento**: [Sequência](sequencia.md), [Mensagens e embeds](mensagens.md), [Alertas sociais](alertas-sociais.md), [Emojis](emojis.md), [Eventos com drops](eventos-drops.md), [Aniversários](aniversarios.md), [Correio elegante](correio.md), [Automações de canal](automacoes.md) e [Voz dinâmica](voz-dinamica.md)
+- **Operação**: [Gestão de equipe](equipe.md), [Tickets](tickets.md), [Formulários](formularios.md), [Como montar um recrutamento](recrutamento.md) e [Oráculo](oraculo.md)
 - **Utilidades**: [Encurtador de links](links.md), [Download de vídeos](video.md) e [Transcrição de áudio](transcricao.md)
 
 <div class="dx-band" markdown>

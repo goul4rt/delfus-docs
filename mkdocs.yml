@@ -105,9 +105,13 @@ nav:
       - Visão geral: funcionalidades/index.md
       - Segurança:
           - Moderação e punições: funcionalidades/moderacao.md
+          - Comandos da equipe: funcionalidades/comandos-equipe.md
+          - Filtros de mensagem: funcionalidades/filtros-mensagem.md
           - Anti-raid: funcionalidades/anti-raid.md
+          - Modo raid: funcionalidades/modo-raid.md
           - Anti-invite: funcionalidades/anti-invite.md
           - Honeypot: funcionalidades/honeypot.md
+          - Equipe invadida: funcionalidades/equipe-invadida.md
           - Backups: funcionalidades/backup.md
       - Recepção e cargos:
           - Boas-vindas e despedida: funcionalidades/recepcao.md
@@ -118,8 +122,10 @@ nav:
           - Recompensas de boost: funcionalidades/boost.md
       - Engajamento:
           - Starboard: funcionalidades/starboard.md
+          - Sequência: funcionalidades/sequencia.md
           - Eventos com drops: funcionalidades/eventos-drops.md
           - Mensagens e embeds: funcionalidades/mensagens.md
+          - Alertas sociais: funcionalidades/alertas-sociais.md
           - Emojis: funcionalidades/emojis.md
           - Aniversários: funcionalidades/aniversarios.md
           - Famílias: funcionalidades/familia.md
@@ -128,6 +134,9 @@ nav:
           - Voz dinâmica: funcionalidades/voz-dinamica.md
       - Operação:
           - Gestão de equipe: funcionalidades/equipe.md
+          - Tickets: funcionalidades/tickets.md
+          - Formulários: funcionalidades/formularios.md
+          - Montar um recrutamento: funcionalidades/recrutamento.md
       - Análise:
           - Análise e insights: funcionalidades/analise.md
       - Utilidades:
