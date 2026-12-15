@@ -10,10 +10,14 @@ Convide o Delfus para o seu servidor Discord e dê as permissões certas. Em pou
 
 Abra o link de convite e escolha o servidor. Você precisa ter a permissão **Gerenciar Servidor** nesse servidor.
 
-[Convidar o Delfus](https://admin.delfus.app){ .md-button .md-button--primary }
+[Convidar o Delfus](https://discord.com/oauth2/authorize?client_id=1401773694711369801&scope=bot%20applications.commands&permissions=8&response_type=code&redirect_uri=https%3A%2F%2Fadmin.delfus.app%2Fapi%2Finstall%2Fcallback&state=docs_guia){ .md-button .md-button--primary }
+
+Depois de autorizar, você volta para o painel, já no seu servidor, com os primeiros passos.
 
 !!! tip "Permissões"
-    Mantenha as permissões sugeridas no convite. Vários módulos dependem delas: moderação usa **Banir Membros**, cargos usa **Gerenciar Cargos**, boas-vindas usa **Gerenciar Mensagens**. Sem a permissão, o módulo não funciona.
+    O convite pede **Administrador**. É o que deixa o Delfus criar o canal de registro, dar cargos, apagar golpe e aplicar punições sem você ajustar permissão por permissão.
+
+    Prefere controlar? Depois de instalar, tire o Administrador em **Configurações do servidor → Cargos → Delfus** e dê só o que quiser: moderação usa **Banir Membros**, cargos usa **Gerenciar Cargos**, boas-vindas usa **Gerenciar Mensagens**. Sem a permissão, o módulo não funciona.
 
 ## 2. Mensagem de boas-vindas
 
@@ -24,7 +28,7 @@ Quando o Delfus entra, ele manda uma mensagem no servidor e uma DM para o dono, 
 Os dois tropeços mais comuns na instalação:
 
 - **"Você precisa de permissão" ao abrir o convite** — só quem tem **Gerenciar Servidor** no servidor de destino consegue adicionar bots. Se o servidor não aparece na lista do convite, é isso.
-- **O bot entrou mas não age (não dá cargo, não apaga mensagem)** — quase sempre é hierarquia: o Discord só deixa o bot mexer em cargos **abaixo** do cargo dele. Abra **Configurações do servidor → Cargos** e arraste o cargo do Delfus para cima dos cargos que ele vai gerenciar. Confira também se as permissões do convite não foram desmarcadas.
+- **O bot entrou mas não age (não dá cargo, não apaga mensagem)** — quase sempre é hierarquia: o Discord só deixa o bot mexer em cargos **abaixo** do cargo dele. Abra **Configurações do servidor → Cargos** e arraste o cargo do Delfus para cima dos cargos que ele vai gerenciar. Se você tirou o Administrador, confira também se o cargo do Delfus tem a permissão que o módulo usa.
 
 ## 3. Próximos passos
 
