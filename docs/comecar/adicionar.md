@@ -17,7 +17,9 @@ Depois de autorizar, você volta para o painel, já no seu servidor, com os prim
 !!! tip "Permissões"
     O convite pede **Administrador**. É o que deixa o Delfus criar o canal de registro, dar cargos, apagar golpe e aplicar punições sem você ajustar permissão por permissão.
 
-    Prefere controlar? Depois de instalar, tire o Administrador em **Configurações do servidor → Cargos → Delfus** e dê só o que quiser: moderação usa **Banir Membros**, cargos usa **Gerenciar Cargos**, boas-vindas usa **Gerenciar Mensagens**. Sem a permissão, o módulo não funciona.
+    Prefere controlar? Depois de instalar, tire o Administrador em **Configurações do servidor → Cargos → Delfus** e dê só o que cada módulo usa: punições usam **Banir**, **Expulsar** e **Castigar Membros**, cargos usam **Gerenciar Cargos**, apagar mensagens usa **Gerenciar Mensagens**, e registro, tickets e voz usam **Gerenciar Canais**. Sem a permissão, o módulo não funciona.
+
+    Com ou sem Administrador, o cargo do Delfus precisa ficar **acima** dos cargos que ele dá e de quem ele pune: o Discord não deixa nenhum bot mexer em quem está acima dele.
 
 ## 2. Mensagem de boas-vindas
 
