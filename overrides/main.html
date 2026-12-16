@@ -54,10 +54,12 @@
     {% else %}
       {% set topo = [{"type": 9, "components": texto, "accessory": {"type": 11, "media": {"url": "https://delfus.app/fig/" ~ fig ~ ".webp"}}}] %}
     {% endif %}
+    {# Botão "Adicionar": pede Administrador e volta pelo painel (redirect_uri), com a origem em state.
+       Formato combinado com o painel (delfus-v2: src/lib/bot-invite.ts) e a landing (components/landing/constants.ts). #}
     {% set card = {"component": {"type": 17, "accent_color": 7097033, "components": topo + [
       {"type": 14, "divider": true, "spacing": 1},
       {"type": 1, "components": [
-        {"type": 2, "style": 5, "label": "Adicionar", "url": "https://discord.com/oauth2/authorize?client_id=1401773694711369801&scope=bot%20applications.commands&permissions=0"},
+        {"type": 2, "style": 5, "label": "Adicionar", "url": "https://discord.com/oauth2/authorize?client_id=1401773694711369801&scope=bot%20applications.commands&permissions=8&response_type=code&redirect_uri=https%3A%2F%2Fadmin.delfus.app%2Fapi%2Finstall%2Fcallback&state=docs_cartao"},
         {"type": 2, "style": 5, "label": "Painel", "url": "https://admin.delfus.app/"},
         {"type": 2, "style": 5, "label": "Suporte", "url": "https://delfus.app/discord"}
       ]}
