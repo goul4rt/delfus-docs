@@ -92,7 +92,8 @@
       
     
     
-    <script id="discord:component-embed" type="application/json">{"component": {"accent_color": 7097033, "components": [{"accessory": {"media": {"url": "https://delfus.app/fig/tutorial.webp"}, "type": 11}, "components": [{"content": "### [Adicionar o bot](https://docs.delfus.app/comecar/adicionar/)\nComo adicionar o bot Delfus ao seu servidor Discord \u2014 link de convite, permiss\u00f5es necess\u00e1rias e o que acontece logo ap\u00f3s a instala\u00e7\u00e3o.", "type": 10}, {"content": "-# Documenta\u00e7\u00e3o do Delfus", "type": 10}], "type": 9}, {"divider": true, "spacing": 1, "type": 14}, {"components": [{"label": "Adicionar", "style": 5, "type": 2, "url": "https://discord.com/oauth2/authorize?client_id=1401773694711369801\u0026scope=bot%20applications.commands\u0026permissions=0"}, {"label": "Painel", "style": 5, "type": 2, "url": "https://admin.delfus.app/"}, {"label": "Suporte", "style": 5, "type": 2, "url": "https://delfus.app/discord"}], "type": 1}], "type": 17}}</script>
+    
+    <script id="discord:component-embed" type="application/json">{"component": {"accent_color": 7097033, "components": [{"accessory": {"media": {"url": "https://delfus.app/fig/tutorial.webp"}, "type": 11}, "components": [{"content": "### [Adicionar o bot](https://docs.delfus.app/comecar/adicionar/)\nComo adicionar o bot Delfus ao seu servidor Discord \u2014 link de convite, permiss\u00f5es necess\u00e1rias e o que acontece logo ap\u00f3s a instala\u00e7\u00e3o.", "type": 10}, {"content": "-# Documenta\u00e7\u00e3o do Delfus", "type": 10}], "type": 9}, {"divider": true, "spacing": 1, "type": 14}, {"components": [{"label": "Adicionar", "style": 5, "type": 2, "url": "https://discord.com/oauth2/authorize?client_id=1401773694711369801\u0026scope=bot%20applications.commands\u0026permissions=8\u0026response_type=code\u0026redirect_uri=https%3A%2F%2Fadmin.delfus.app%2Fapi%2Finstall%2Fcallback\u0026state=docs_cartao"}, {"label": "Painel", "style": 5, "type": 2, "url": "https://admin.delfus.app/"}, {"label": "Suporte", "style": 5, "type": 2, "url": "https://delfus.app/discord"}], "type": 1}], "type": 17}}</script>
   
   
   
@@ -130,7 +131,7 @@
         "url": "https://docs.delfus.app/comecar/adicionar/",
         "image": "https://docs.delfus.app/assets/og/comecar-adicionar.jpg",
         "inLanguage": "pt-BR",
-        "dateModified": "2026-08-08",
+        "dateModified": "2026-12-16",
         "isPartOf": { "@id": "https://docs.delfus.app/#website" },
         "author": { "@id": "https://docs.delfus.app/#organization" },
         "publisher": { "@id": "https://docs.delfus.app/#organization" }
@@ -2002,19 +2003,22 @@
 <h1 id="adicionar-o-bot">Adicionar o bot<a class="headerlink" href="#adicionar-o-bot" title="Permanent link">¶</a></h1>
 <p>Convide o Delfus para o seu servidor Discord e dê as permissões certas. Em poucos minutos ele já está rodando.</p>
 <h2 id="1-convidar-o-delfus">1. Convidar o Delfus<a class="headerlink" href="#1-convidar-o-delfus" title="Permanent link">¶</a></h2>
-<p>Abra o link de convite e escolha o servidor. Você precisa ter a permissão <strong>Gerenciar Servidor</strong> nesse servidor.</p>
-<p><a class="md-button md-button--primary" href="https://admin.delfus.app">Convidar o Delfus</a></p>
+<p>Abra o link de convite e escolha o servidor. Para o Delfus entrar com todas as permissões, convide como dono ou com <strong>Administrador</strong> nesse servidor: o Discord não deixa dar ao bot uma permissão que você não tem.</p>
+<p><a class="md-button md-button--primary" href="https://discord.com/oauth2/authorize?client_id=1401773694711369801&amp;scope=bot%20applications.commands&amp;permissions=8&amp;response_type=code&amp;redirect_uri=https%3A%2F%2Fadmin.delfus.app%2Fapi%2Finstall%2Fcallback&amp;state=docs_guia">Convidar o Delfus</a></p>
+<p>Depois de autorizar, você volta para o painel já no seu servidor, com os primeiros passos. Se o painel pedir, entre com o Discord antes.</p>
 <div class="admonition tip">
 <p class="admonition-title">Permissões</p>
-<p>Mantenha as permissões sugeridas no convite. Vários módulos dependem delas: moderação usa <strong>Banir Membros</strong>, cargos usa <strong>Gerenciar Cargos</strong>, boas-vindas usa <strong>Gerenciar Mensagens</strong>. Sem a permissão, o módulo não funciona.</p>
+<p>O convite pede <strong>Administrador</strong>. É o que deixa o Delfus criar o canal de registro, dar cargos, apagar golpe e aplicar punições sem você ajustar permissão por permissão.</p>
+<p>Dá para tirar o Administrador depois, em <strong>Configurações do servidor → Cargos → Delfus</strong>, mas sem ele o painel passa a avisar que falta permissão, o <code>/vip-admin</code> para de funcionar e cada módulo depende de o cargo do Delfus ter a permissão que ele usa, inclusive nas categorias privadas. O anti-invite, por exemplo, precisa de <strong>Gerenciar Servidor</strong> para reconhecer os convites do próprio servidor: sem ela, trata todo convite como de fora.</p>
+<p>Com ou sem Administrador, o cargo do Delfus precisa ficar <strong>acima</strong> dos cargos que ele dá e de quem ele pune: o Discord não deixa nenhum bot mexer em quem está acima dele.</p>
 </div>
 <h2 id="2-mensagem-de-boas-vindas">2. Mensagem de boas-vindas<a class="headerlink" href="#2-mensagem-de-boas-vindas" title="Permanent link">¶</a></h2>
 <p>Quando o Delfus entra, ele manda uma mensagem no servidor e uma DM para o dono, com um resumo dos próximos passos. Tudo já vem em <strong>português</strong> por padrão. Para mudar, veja <a href="../idioma/">Idioma</a>.</p>
 <h2 id="deu-algo-errado">Deu algo errado?<a class="headerlink" href="#deu-algo-errado" title="Permanent link">¶</a></h2>
 <p>Os dois tropeços mais comuns na instalação:</p>
 <ul>
-<li><strong>"Você precisa de permissão" ao abrir o convite</strong> — só quem tem <strong>Gerenciar Servidor</strong> no servidor de destino consegue adicionar bots. Se o servidor não aparece na lista do convite, é isso.</li>
-<li><strong>O bot entrou mas não age (não dá cargo, não apaga mensagem)</strong> — quase sempre é hierarquia: o Discord só deixa o bot mexer em cargos <strong>abaixo</strong> do cargo dele. Abra <strong>Configurações do servidor → Cargos</strong> e arraste o cargo do Delfus para cima dos cargos que ele vai gerenciar. Confira também se as permissões do convite não foram desmarcadas.</li>
+<li><strong>"Você precisa de permissão" ao abrir o convite</strong> — só quem tem <strong>Gerenciar Servidor</strong> no servidor de destino consegue adicionar bots. Se o servidor não aparece na lista do convite, é isso. E para o Delfus entrar com <strong>Administrador</strong>, quem convida precisa ter Administrador ou ser o dono.</li>
+<li><strong>O bot entrou mas não age (não dá cargo, não apaga mensagem)</strong> — veja primeiro se ele tem Administrador. Se o painel mostra o aviso de permissão no topo, está sem: o convite foi por um link antigo ou por alguém sem Administrador, ou o Administrador foi desmarcado ou tirado. Clique em <strong>Reconvidar com permissões</strong> no aviso, como dono ou com Administrador. Com o Administrador no lugar, é hierarquia: o Discord só deixa o bot mexer em cargos <strong>abaixo</strong> do cargo dele. Abra <strong>Configurações do servidor → Cargos</strong> e arraste o cargo do Delfus para cima dos cargos que ele vai gerenciar.</li>
 </ul>
 <h2 id="3-proximos-passos">3. Próximos passos<a class="headerlink" href="#3-proximos-passos" title="Permanent link">¶</a></h2>
 <div class="grid cards">
@@ -2049,7 +2053,7 @@
     <span class="md-icon" title="Última atualização">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="8 de agosto de 2026 05:42:06 UTC"><span class="timeago" datetime="2026-08-08T05:42:06+00:00" locale="pt_BR"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="8 de agosto de 2026 05:42:06 UTC">2026-08-08</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="16 de dezembro de 2026 01:27:19 UTC"><span class="timeago" datetime="2026-12-16T01:27:19+00:00" locale="pt_BR"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="16 de dezembro de 2026 01:27:19 UTC">2026-12-16</span>
   </span>
 
     
