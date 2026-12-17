@@ -22,10 +22,14 @@ Suporte (Discord): https://discord.gg/mTjZg95UJV
 
 ### Segurança
 
-- [Moderação e punições](https://docs.delfus.app/funcionalidades/moderacao/): warns, mutes, kicks e bans com escalonamento automático
+- [Moderação e punições](https://docs.delfus.app/funcionalidades/moderacao/): warns, mutes, kicks e bans com escalonamento automático, cargos imunes, motivos prontos e edição de punição já aplicada
+- [Comandos da equipe](https://docs.delfus.app/funcionalidades/comandos-equipe/): trancar canais, bloqueio de vários canais, limpar mensagens, modo lento e expulsar ou banir quem acabou de entrar
+- [Filtros de mensagem](https://docs.delfus.app/funcionalidades/filtros-mensagem/): dez filtros (flood, repetida, marcações, palavras, links…) com punição em degraus, modo só observar e AutoMod do Discord junto
 - [Anti-raid](https://docs.delfus.app/funcionalidades/anti-raid/): detecção de entrada em massa e ataques coordenados
+- [Modo raid](https://docs.delfus.app/funcionalidades/modo-raid/): estado de emergência quando entram muitas contas de uma vez: pausa convites, trata quem entra, protege canais e volta sozinho; comando /anti-raid
 - [Anti-invite](https://docs.delfus.app/funcionalidades/anti-invite/): bloqueio automático de links de convite de outros servidores
 - [Honeypot (canal isca)](https://docs.delfus.app/funcionalidades/honeypot/): canal armadilha para banir bots e invasores automaticamente
+- [Equipe invadida](https://docs.delfus.app/funcionalidades/equipe-invadida/): anti-nuke: conta o que a equipe apaga, bane e concede, tira os cargos de quem passa do limite e devolve por botão no alerta
 - [Backups](https://docs.delfus.app/funcionalidades/backup/): backup e restauração automática da estrutura do servidor
 
 ### Recepção e cargos
@@ -42,17 +46,22 @@ Suporte (Discord): https://discord.gg/mTjZg95UJV
 ### Engajamento
 
 - [Starboard](https://docs.delfus.app/funcionalidades/starboard/): mural de mensagens em destaque por reação
+- [Sequência](https://docs.delfus.app/funcionalidades/sequencia/): cargos para quem bate uma meta de mensagens por dia, vários dias seguidos, com folga e o comando /sequencia; sem ranking público
 - [Eventos com drops](https://docs.delfus.app/funcionalidades/eventos-drops/): drops no chat que premiam com cargo e pontos, com gatilhos, fórum e antiabuso
-- [Mensagens e embeds](https://docs.delfus.app/funcionalidades/mensagens/): embeds e mensagens customizadas com variáveis
+- [Mensagens e embeds](https://docs.delfus.app/funcionalidades/mensagens/): embeds e mensagens customizadas com variáveis, botões com ação, resposta por DM e troca de cargo
+- [Alertas sociais](https://docs.delfus.app/funcionalidades/alertas-sociais/): aviso automático de YouTube, Bluesky (com a foto do post), Reddit, podcast e RSS, com mensagem personalizada
 - [Emojis](https://docs.delfus.app/funcionalidades/emojis/): gestão e estatísticas de emojis do servidor
 - [Aniversários](https://docs.delfus.app/funcionalidades/aniversarios/): celebração automática de aniversário dos membros
 - [Famílias](https://docs.delfus.app/funcionalidades/familia/): sistema de famílias com cargo próprio (benefício VIP)
 - [Correio Elegante](https://docs.delfus.app/funcionalidades/correio/): envio de mensagens anônimas entre membros
-- [Automações de canal](https://docs.delfus.app/funcionalidades/automacoes/): regras automáticas de canal (limpeza, slowmode, etc.)
+- [Automações de canal](https://docs.delfus.app/funcionalidades/automacoes/): regras automáticas de canal e mensagens agendadas com várias versões
 
 ### Operação
 
 - [Gestão de equipe (staff)](https://docs.delfus.app/funcionalidades/equipe/): papéis, permissões e controle da equipe de moderação
+- [Tickets](https://docs.delfus.app/funcionalidades/tickets/): atendimento privado com painel de abertura, registro das transcrições em canal ou tópico privado e pedido de fechamento que trava o chat
+- [Formulários](https://docs.delfus.app/funcionalidades/formularios/): botão que abre uma janela com perguntas (candidatura, denúncia, inscrição), respostas num canal ou fórum da equipe, revisão com Aprovar/Recusar/Pedir mais informações, ações automáticas de cargo e ticket; o Delfus não guarda as respostas
+- [Como montar um recrutamento](https://docs.delfus.app/funcionalidades/recrutamento/): roteiro de candidatura por equipe com o modelo Recrutamento da equipe, revisão, tags de decisão no fórum e cargo ou entrevista em ticket ao aprovar
 
 ### Análise
 

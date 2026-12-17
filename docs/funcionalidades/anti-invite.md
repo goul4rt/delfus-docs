@@ -35,13 +35,17 @@ Na violação, o bot faz quatro coisas independentes. Se uma falhar, as outras s
 3. **Registra um log** no canal que você escolher, com embed detalhado: quem foi, em qual canal, a ação aplicada e os códigos detectados.
 4. **Pune o membro** conforme você configurou: nada, advertência, silêncio temporário, expulsão ou banimento.
 
+### Rajada de convites
+
+O filtro vale também no meio de uma rajada: se alguém cola dezenas de convites seguidos, todos são apagados. Para não virar spam de moderação, depois da primeira violação o Delfus passa 10 segundos só apagando os convites seguintes da mesma pessoa. Resultado: uma punição, um aviso no canal e um registro, não um para cada mensagem.
+
 ## Comandos
 
 Não há comando de barra. O Anti-invite roda 100% automático e todos os ajustes ficam no painel.
 
 ## Configuração
 
-Configure pelo painel em [admin.delfus.app](https://admin.delfus.app), na seção **Anti-invite**. As opções principais:
+Configure pelo painel em [admin.delfus.app](https://admin.delfus.app), em **Proteções > Convites**. As opções principais:
 
 - **Ativar/desativar:** liga ou desliga o módulo. Vem desligado por padrão.
 - **Permitir convites do próprio servidor:** ligado por padrão, libera seus links e a URL personalizada. Desligue pra bloquear **qualquer** convite, inclusive os seus.
@@ -96,4 +100,4 @@ Pega tudo. Reconhece `discord.gg`, `discord.com/invite` e `discordapp.com/invite
 !!! tip "Dica"
     Combine as duas listas: **cargos liberados** pra equipe e parceiros oficiais, **canais liberados** pra áreas de divulgação. Você bloqueia convites externos no servidor inteiro sem atrapalhar quem precisa compartilhar links.
 
-Veja também: [Anti-raid](anti-raid.md), [Honeypot](honeypot.md), [Encurtador de links](links.md).
+Veja também: [Anti-raid](anti-raid.md), [Filtros de mensagem](filtros-mensagem.md), [Honeypot](honeypot.md), [Encurtador de links](links.md).

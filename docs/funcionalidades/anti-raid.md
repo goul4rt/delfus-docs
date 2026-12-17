@@ -6,6 +6,8 @@ description: "Como o anti-raid do Delfus detecta golpes em massa no seu servidor
 
 O Anti-raid do Delfus bloqueia ataques de golpe em massa: dezenas de contas despejando a mesma arte ("sorteio do MrBeast", "código promocional de crypto", "resgate seu prêmio em USDT") em vários canais do seu servidor Discord. Ele detecta, apaga a mensagem, pune o autor, limpa o rastro e avisa a moderação. Automático, em segundos.
 
+No painel, ele fica em **Proteções > Ataques e golpes**. Não confunda com o [Modo raid](modo-raid.md): o anti-raid olha as **mensagens** (golpe em imagem e flood), e o modo raid olha as **entradas** no servidor, pausando convites e protegendo canais enquanto a onda de contas dura.
+
 ![Configuração do anti-raid no painel do Delfus](../assets/dashboard/anti-raid.webp){ .dx-shot width="1200" height="1227" fetchpriority=high }
 
 *Configuração do anti-raid no [Dashboard](https://admin.delfus.app) (exemplo com dados de demonstração).*
@@ -60,7 +62,7 @@ O Anti-raid não tem comandos de barra. Ele age sozinho sobre as mensagens dos c
 
 ## Configuração
 
-Tudo pelo Dashboard, em [admin.delfus.app](https://admin.delfus.app), na seção **Anti-Raid**. Selecione o servidor, ajuste as opções e clique em **Salvar**. Para desligar tudo de uma vez, use **Remover Anti-Raid**.
+Tudo pelo Dashboard, em [admin.delfus.app](https://admin.delfus.app), em **Proteções > Ataques e golpes**. Selecione o servidor, ajuste as opções e clique em **Salvar**. Para desligar tudo de uma vez, use **Remover Anti-Raid**.
 
 **Configuração global**
 
@@ -117,4 +119,4 @@ Ao pegar o golpista, o bot varre os canais e apaga tudo que ele postou nos últi
 !!! tip "Dica"
     Aponte o **Canal de Alerta** para um canal exclusivo da moderação e fique de olho nele. É por ali que cada bloqueio e alerta chega, o que te deixa confirmar ataques, revisar rápido e reverter na mão caso um membro legítimo seja afetado.
 
-Veja também: [Anti-invite](anti-invite.md), [Honeypot](honeypot.md), [Backups](backup.md).
+Veja também: [Modo raid](modo-raid.md), [Anti-invite](anti-invite.md), [Honeypot](honeypot.md), [Backups](backup.md).

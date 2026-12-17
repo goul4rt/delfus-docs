@@ -6,7 +6,7 @@ description: "Editor de mensagens e embeds do Delfus: monte, salve e publique me
 
 Monte mensagens e embeds completos num editor visual, salve como modelos reutilizáveis e publique no canal do Discord que quiser. O Delfus envia como ele mesmo ou através de um webhook com nome e avatar personalizados. Depois de publicar, dá para editar a mensagem já enviada sem apagar e repostar.
 
-A rota fica em `/dashboard/messages` no painel.
+No painel, fica em **Engajamento > Mensagens & cargos** (`/dashboard/messages`).
 
 ![Editor de mensagens e embeds no painel do Delfus](../assets/dashboard/mensagens.webp){ .dx-shot width="1200" height="934" fetchpriority=high }
 
@@ -16,13 +16,13 @@ A rota fica em `/dashboard/messages` no painel.
 
 O fluxo tem três etapas: você edita, salva e envia.
 
-**Editar.** O editor é dividido em duas colunas: o formulário à esquerda e uma prévia ao vivo à direita (no desktop; no mobile a prévia abre num painel lateral). Cada alteração no formulário aparece na prévia na hora. O editor tem desfazer/refazer e um contador de caracteres dos embeds. O formulário se divide em quatro seções: Remetente, Conteúdo, Embeds e Botões.
+**Editar.** O editor é dividido em duas colunas: o formulário à esquerda e uma prévia ao vivo à direita (no desktop; no mobile a prévia abre num painel lateral). Cada alteração no formulário aparece na prévia na hora. O editor tem desfazer/refazer e um contador de caracteres dos embeds. O formulário se divide em seções: Remetente, Conteúdo, Embeds, Botões de link e Botões com ação.
 
 **Salvar.** Toda mensagem é salva com um nome (ex.: "Boas-vindas", "Regras", "Anúncio"). O modelo salvo guarda todo o conteúdo e fica disponível para reenviar ou editar depois. Você precisa salvar antes de poder enviar.
 
 **Enviar.** Ao enviar, você escolhe o canal de destino e o modo (Bot ou Webhook). O painel chama o bot, que entrega a mensagem no canal e devolve o link do Discord. Cada envio vira um registro na lista "Envios" da mensagem, com canal, modo e data. A partir desse registro você consegue reenviar para atualizar a mensagem publicada.
 
-Não há agendamento. O envio é imediato: você clica em Enviar e a mensagem aparece no canal.
+O envio é imediato: você clica em Enviar e a mensagem aparece no canal. Para o bot postar sozinho em horários marcados, use as [mensagens agendadas](automacoes.md#mensagens-agendadas).
 
 ### Modos de envio
 
@@ -63,9 +63,75 @@ Até 10 embeds por mensagem. Cada embed pode ter:
 
 A soma de todos os textos dos embeds (títulos, descrições, rodapés, nomes de autor, nomes e valores de campos) não pode passar de 6000 caracteres no total. O contador no topo do editor mostra esse valor e fica vermelho quando estoura.
 
-### Botões
+### Botões de link
 
-Botões de link, organizados em até 5 linhas com até 5 botões cada. Cada botão tem um rótulo (até 80 caracteres), uma URL de destino e, opcionalmente, um emoji. São botões de link: levam a uma URL externa, não disparam ações no bot.
+Botões que levam a uma URL externa, organizados em até 5 linhas com até 5 botões cada. Cada botão tem um texto (até 80 caracteres), uma URL de destino (precisa começar com `https://`) e, se quiser, um emoji. Botão de link só abre o endereço: não faz nada no bot.
+
+### Botões com ação
+
+Na seção **Botões com ação**, os botões e menus fazem algo quando alguém clica. Em **+ Adicionar**, escolha (até 25 por mensagem):
+
+- **Botão:** um botão com uma ação.
+- **Menu:** uma lista de opções, cada uma com a sua ação.
+
+Cada botão ou opção de menu tem um **Tipo de ação**:
+
+| Tipo de ação | O que acontece ao clicar |
+| --- | --- |
+| **Responder com texto** | O bot responde com o texto que você escreveu. |
+| **Responder com um embed** | O bot responde com um embed que você criou em Mensagens. O mesmo embed serve para vários botões. |
+| **Dar/remover cargo** | O bot dá ou tira um cargo de quem clicou. |
+| **Abrir ticket** | Abre um ticket na categoria que você escolher (veja [Tickets](tickets.md)). |
+| **Abrir formulário** | Abre uma janela com as perguntas de um formulário. As respostas vão para o canal da equipe (veja [Formulários](formularios.md)). |
+
+Uma mensagem com botões com ação vira um **painel de botões** e fica fixa num canal. Para colocá-la no Discord, você publica o painel num canal.
+
+#### Onde a resposta aparece
+
+Nas ações de responder (texto ou embed), você escolhe onde a resposta aparece:
+
+- **Responder só para quem clicou:** a resposta aparece no canal, mas só quem clicou vê.
+- **Enviar por DM:** a resposta vai para a mensagem direta (DM) de quem clicou, com o nome do servidor no topo. No canal, só quem clicou vê o aviso "Te mandei por DM.".
+
+Com **Enviar por DM** ligado, a opção "Responder só para quem clicou" some, porque a resposta já é só da pessoa. A resposta fica no servidor, só para quem clicou, nestes casos:
+
+- a pessoa está com as mensagens diretas fechadas;
+- a pessoa pediu várias DMs seguidas (depois de um minuto, o bot volta a mandar por DM);
+- a resposta tem botões ou menus com ação, que não funcionam na DM;
+- a resposta é grande demais para caber na DM junto com o nome do servidor.
+
+Em todos esses casos, o bot diz à pessoa por que a resposta ficou ali.
+
+#### Dar, tirar e trocar cargo
+
+Na ação **Dar/remover cargo**, escolha o **Cargo** e, em **O que faz**:
+
+- **Alternar:** o primeiro clique dá o cargo e o segundo tira.
+- **Dar:** só dá o cargo; clicar de novo não tira.
+- **Tirar:** só tira o cargo de quem tem; clicar de novo não dá.
+
+Opções extras para **Alternar** e **Dar**:
+
+- **Só um por vez:** troca entre os outros botões de cargo do mesmo painel que também estão marcados assim. Ao receber este cargo, a pessoa perde o dos outros. Bom para escolher uma cor ou um pronome só.
+- **Tirar estes cargos ao dar (opcional):** escolha até 5 cargos que saem quando o botão dá o cargo, mesmo que não estejam em nenhum botão do painel. É a troca de cargo.
+
+Em qualquer modo, **Mensagem ao dar** e **Mensagem ao tirar** (opcionais) definem o texto que quem clicou vê. Use `{cargo}` para o nome do cargo. Só quem clicou vê essa resposta.
+
+!!! example "Verificação com troca de cargo"
+    Crie um botão "Verificar" com a ação **Dar/remover cargo**, cargo "Membro", **O que faz: Dar**. Em **Tirar estes cargos ao dar**, escolha "Não verificado". Quem clica ganha "Membro" e perde "Não verificado" no mesmo clique.
+
+Na troca de cargo, o bot dá o cargo primeiro e depois tira os outros. Se algum cargo não puder sair, o que deu certo fica, e a pessoa vê qual cargo não saiu e por quê. No modo **Dar**, quem já tem o cargo também perde os cargos da lista ao clicar. No modo **Alternar**, se o clique tirar o cargo, os cargos da lista não voltam: o bot não devolve cargos.
+
+!!! note "Permissões para cargos"
+    Para dar e tirar cargos, o bot precisa da permissão **Gerenciar cargos**, e o cargo do bot precisa estar **acima** de todos os cargos que ele dá ou tira. Cargos controlados por uma integração (de outro bot, por exemplo) não podem ser dados nem tirados por botão. Em **Tirar estes cargos ao dar**, o painel só oferece cargos abaixo do seu e avisa quando um cargo escolhido está acima do bot.
+
+#### Restringir quem pode usar
+
+Ligue **Restringir quem pode usar** num botão para escolher os **Cargos que podem usar**. Quem não tem um desses cargos vê o **Aviso para quem não pode**.
+
+#### Publicar o painel
+
+Ao publicar um painel de botões, aparece um aviso com o canal onde ele saiu (por exemplo, "Painel publicado em #regras.") e o atalho **Ver no Discord**, que abre a mensagem publicada. Se o painel estiver desativado, ele é salvo mas não sai no canal, e o aviso diz isso. Se o Discord recusar a publicação, o aviso diz que o painel foi salvo, mas não publicado.
 
 ### Variáveis
 
@@ -125,7 +191,7 @@ O editor tem um diálogo de JSON para colar ou copiar a estrutura completa da me
 ## Perguntas frequentes
 
 ### Consigo agendar o envio?
-Não. O envio é imediato. O fluxo é salvar o modelo e enviar quando quiser.
+Não por esta tela: aqui o envio é imediato. Para postar sozinho em horários que se repetem, crie uma [mensagem agendada](automacoes.md#mensagens-agendadas) em **Automações**.
 
 ### A mensagem publicada some se eu editar o modelo no painel?
 Não. Editar o modelo salvo não toca na mensagem já publicada. Para refletir as mudanças no Discord, use **Atualizar publicação** no card Envios.
@@ -141,6 +207,12 @@ Não. Se a mensagem original foi removida, o bot avisa que ela não existe mais.
 
 ### Qual a diferença entre Bot e Webhook?
 No modo Bot a mensagem aparece como o bot Delfus. No modo Webhook ela aparece com o nome e avatar que você definir. O conteúdo é o mesmo; muda só a identidade do remetente.
+
+### O botão que responde por DM não mandou nada no privado. Por quê?
+Quase sempre a pessoa está com as mensagens diretas fechadas. Nesse caso, a resposta aparece no canal, só para ela, com o motivo. O mesmo acontece se ela clicar muitas vezes seguidas ou se a resposta tiver botões com ação.
+
+### O botão deu o cargo, mas não tirou o outro. Por quê?
+O cargo que devia sair provavelmente está acima do cargo do bot, ou o bot está sem a permissão Gerenciar cargos. A pessoa vê na resposta qual cargo não saiu. Suba o cargo do bot acima dele e peça para clicar de novo.
 
 ### As variáveis funcionam dentro dos embeds e botões?
 Sim. O bot resolve as variáveis em qualquer campo de texto da mensagem no momento do envio.
