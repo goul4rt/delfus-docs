@@ -107,11 +107,12 @@ nav:
           - Moderação e punições: funcionalidades/moderacao.md
           - Comandos da equipe: funcionalidades/comandos-equipe.md
           - Filtros de mensagem: funcionalidades/filtros-mensagem.md
+          - AutoMod do Discord: funcionalidades/automod-discord.md
           - Anti-raid: funcionalidades/anti-raid.md
           - Modo raid: funcionalidades/modo-raid.md
           - Anti-invite: funcionalidades/anti-invite.md
           - Honeypot: funcionalidades/honeypot.md
-          - Equipe invadida: funcionalidades/equipe-invadida.md
+          - Anti-nuke: funcionalidades/equipe-invadida.md
           - Backups: funcionalidades/backup.md
       - Recepção e cargos:
           - Boas-vindas e despedida: funcionalidades/recepcao.md

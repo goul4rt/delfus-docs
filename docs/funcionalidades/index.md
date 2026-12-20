@@ -11,7 +11,7 @@ principais módulos. Cada um é ativado e configurado pelo [Dashboard](https://a
 
 -   :material-shield-check: **Moderação e segurança**
 
-    Punições, comandos da equipe, filtros de mensagem, modo raid, anti-raid, proteção contra equipe invadida e backups.
+    Punições, comandos da equipe, filtros de mensagem, AutoMod do Discord, modo raid, anti-raid, anti-nuke e backups.
 
     [:octicons-arrow-right-24: Detalhes](moderacao.md)
 
@@ -45,7 +45,7 @@ principais módulos. Cada um é ativado e configurado pelo [Dashboard](https://a
 
 Todos os módulos, por área — tudo configurado no painel:
 
-- **Segurança**: [Comandos da equipe](comandos-equipe.md), [Filtros de mensagem](filtros-mensagem.md), [Anti-raid](anti-raid.md), [Modo raid](modo-raid.md), [Anti-invite](anti-invite.md), [Honeypot](honeypot.md), [Equipe invadida](equipe-invadida.md) e [Backups](backup.md)
+- **Segurança**: [Comandos da equipe](comandos-equipe.md), [Filtros de mensagem](filtros-mensagem.md), [AutoMod do Discord](automod-discord.md), [Anti-raid](anti-raid.md), [Modo raid](modo-raid.md), [Anti-invite](anti-invite.md), [Honeypot](honeypot.md), [Anti-nuke](equipe-invadida.md) e [Backups](backup.md)
 - **Recepção e cargos**: [Cargos automáticos](auto-roles.md) e [Cargos por reação](reaction-roles.md)
 - **Monetização**: [Recompensas de boost](boost.md) e [Famílias](familia.md)
 - **Engajamento**: [Sequência](sequencia.md), [Mensagens e embeds](mensagens.md), [Alertas sociais](alertas-sociais.md), [Emojis](emojis.md), [Eventos com drops](eventos-drops.md), [Aniversários](aniversarios.md), [Correio elegante](correio.md), [Automações de canal](automacoes.md) e [Voz dinâmica](voz-dinamica.md)

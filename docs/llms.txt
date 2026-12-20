@@ -24,12 +24,13 @@ Suporte (Discord): https://discord.gg/mTjZg95UJV
 
 - [Moderação e punições](https://docs.delfus.app/funcionalidades/moderacao/): warns, mutes, kicks e bans com escalonamento automático, cargos imunes, motivos prontos e edição de punição já aplicada
 - [Comandos da equipe](https://docs.delfus.app/funcionalidades/comandos-equipe/): trancar canais, bloqueio de vários canais, limpar mensagens, modo lento e expulsar ou banir quem acabou de entrar
-- [Filtros de mensagem](https://docs.delfus.app/funcionalidades/filtros-mensagem/): dez filtros (flood, repetida, marcações, palavras, links…) com punição em degraus, modo só observar e AutoMod do Discord junto
+- [Filtros de mensagem](https://docs.delfus.app/funcionalidades/filtros-mensagem/): dez filtros (flood, repetida, marcações, palavras, links…) com punição em degraus e modos Observando e Agindo
+- [AutoMod do Discord](https://docs.delfus.app/funcionalidades/automod-discord/): o Delfus cria as regras do AutoMod do Discord (marcações em massa, spam, lista pronta, palavras proibidas), registra cada bloqueio e pune quem insiste
 - [Anti-raid](https://docs.delfus.app/funcionalidades/anti-raid/): detecção de entrada em massa e ataques coordenados
 - [Modo raid](https://docs.delfus.app/funcionalidades/modo-raid/): estado de emergência quando entram muitas contas de uma vez: pausa convites, trata quem entra, protege canais e volta sozinho; comando /anti-raid
 - [Anti-invite](https://docs.delfus.app/funcionalidades/anti-invite/): bloqueio automático de links de convite de outros servidores
 - [Honeypot (canal isca)](https://docs.delfus.app/funcionalidades/honeypot/): canal armadilha para banir bots e invasores automaticamente
-- [Equipe invadida](https://docs.delfus.app/funcionalidades/equipe-invadida/): anti-nuke: conta o que a equipe apaga, bane e concede, tira os cargos de quem passa do limite e devolve por botão no alerta
+- [Anti-nuke](https://docs.delfus.app/funcionalidades/equipe-invadida/): conta o que a equipe apaga, bane e concede, tira os cargos de quem passa do limite e devolve por botão no alerta
 - [Backups](https://docs.delfus.app/funcionalidades/backup/): backup e restauração automática da estrutura do servidor
 
 ### Recepção e cargos
