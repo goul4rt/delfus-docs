@@ -42,10 +42,10 @@ O `/historico` mostra o histórico completo de uma pessoa: quem puniu, tipo, mot
 
 Escolha cargos que o Delfus nunca pune. Quem tem um deles não é punido pelos comandos `/advertir`, `/silenciar`, `/expulsar` e `/banir`. Se alguém da equipe tentar, o bot responde que o membro está protegido pelo cargo e não aplica nada.
 
-As defesas automáticas (anti-raid, anti-invite, canal-armadilha e [filtros de mensagem](filtros-mensagem.md)) também respeitam a lista. Elas ainda apagam a mensagem problemática, mas não punem a pessoa: só registram o caso e avisam a equipe que ela foi detectada e tem cargo imune. O `/recentes` deixa os imunes de fora da lista.
+As defesas automáticas ([golpes em imagem](anti-raid.md), [convites](anti-invite.md), canal-armadilha, [filtros de mensagem](filtros-mensagem.md) e [AutoMod do Discord](automod-discord.md)) também respeitam a lista. Elas ainda apagam a mensagem problemática, mas não punem a pessoa: só registram o caso e avisam a equipe que ela foi detectada e tem cargo imune. O `/recentes` deixa os imunes de fora da lista.
 
 !!! warning "Uma exceção"
-    A proteção [Equipe invadida](equipe-invadida.md) não respeita esta lista. Se um moderador imune começar a apagar canais ou banir em massa, ela age do mesmo jeito.
+    O [Anti-nuke](equipe-invadida.md) não respeita esta lista. Se um moderador imune começar a apagar canais ou banir em massa, ela age do mesmo jeito.
 
 Use para a equipe de confiança, bots parceiros ou cargos de staff que nunca devem levar castigo por engano. Até 20 cargos.
 
@@ -166,7 +166,7 @@ A nova duração conta desde a aplicação, não a partir da correção. Um cast
 Não. A edição muda só o motivo e a duração. Para trocar o tipo, tire a punição e aplique outra.
 
 ### Cargo imune protege contra tudo?
-Contra os comandos de punição e as defesas automáticas, sim: a mensagem problemática ainda é apagada, mas a pessoa não é punida. A proteção [Equipe invadida](equipe-invadida.md) é a exceção e age mesmo contra cargos imunes.
+Contra os comandos de punição e as defesas automáticas, sim: a mensagem problemática ainda é apagada, mas a pessoa não é punida. O [Anti-nuke](equipe-invadida.md) é a exceção e age mesmo contra cargos imunes.
 
 ### O aviso de punição recente me atrapalha. Dá para desligar?
 Dá. Em **Punições > Configuração**, no cartão **Equipe**, ponha 0 em **Aviso de punição recente (minutos)** e salve.
@@ -174,4 +174,4 @@ Dá. Em **Punições > Configuração**, no cartão **Equipe**, ponha 0 em **Avi
 !!! tip "Dica"
     Combine **gatilhos** com **expiração de warns**: monte a escada (3 → mute, 5 → ban) e ative a expiração em 30 dias. A staff só precisa advertir, a punição fica consistente e quem se comporta ganha histórico limpo, incluindo a remoção automática de cargos de "observação" quando a contagem cai.
 
-Veja também: [Comandos da equipe](comandos-equipe.md), [Filtros de mensagem](filtros-mensagem.md), [Equipe invadida](equipe-invadida.md), [Anti-raid](anti-raid.md), [Gestão de equipe](equipe.md).
+Veja também: [Comandos da equipe](comandos-equipe.md), [Filtros de mensagem](filtros-mensagem.md), [Anti-nuke](equipe-invadida.md), [Anti-raid](anti-raid.md), [Gestão de equipe](equipe.md).

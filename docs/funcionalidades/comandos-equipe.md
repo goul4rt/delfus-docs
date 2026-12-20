@@ -43,7 +43,7 @@ Num canal de ticket, o bot pergunta antes, com os botões **Apagar** e **Cancela
 
 O `/modo-lento` define quantos segundos cada pessoa espera entre uma mensagem e outra (0 desliga). Com uma duração, o canal volta sozinho ao modo lento de antes quando o prazo acaba. Sem duração, fica assim até alguém mudar.
 
-O modo lento que o [Anti-raid](anti-raid.md) liga num ataque de muitas contas novas também volta sozinho ao valor de antes, depois de alguns minutos.
+O modo lento que [Golpes em imagem](anti-raid.md) liga quando várias contas são pegas ao mesmo tempo também volta sozinho ao valor de antes, depois de alguns minutos.
 
 ### Quem acabou de entrar
 
@@ -132,10 +132,10 @@ Ele não apaga fixadas nem mensagens com mais de 14 dias, e com filtro só apaga
 ### O `/recentes` mostra quem entrou antes de o bot chegar?
 Não. Ele lista quem entrou enquanto o Delfus estava no servidor.
 
-### Usar o `/recentes` para banir muita gente dispara a proteção Equipe invadida?
-Não por si só. O banimento em massa pelo `/recentes` conta como uma ação só do moderador.
+### Usar o `/recentes` para banir muita gente dispara o anti-nuke?
+Pode. Um lote pequeno conta como uma ação só do moderador, mas num lote grande cada pessoa banida ou expulsa conta para o [Anti-nuke](equipe-invadida.md). Se a confirmação passaria do limite, o Delfus avisa antes de você clicar, dizendo o que a proteção faria. Para não disparar, peça ao dono para confirmar ou para pôr você na lista de confiança. Enquanto o servidor está em modo raid, quem entrou na onda não conta.
 
 !!! tip "Dica"
     Monte a lista do `/bloqueio canais` hoje, num dia calmo. No meio de um ataque, um `/bloqueio iniciar` resolve em segundos o que levaria minutos canal por canal.
 
-Veja também: [Moderação e punições](moderacao.md), [Modo raid](modo-raid.md), [Anti-raid](anti-raid.md), [Equipe invadida](equipe-invadida.md).
+Veja também: [Moderação e punições](moderacao.md), [Modo raid](modo-raid.md), [Anti-raid](anti-raid.md), [Anti-nuke](equipe-invadida.md).
