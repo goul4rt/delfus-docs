@@ -15,11 +15,11 @@ Para cada equipe, prepare no Discord:
 - **Um cargo da equipe** (ex.: `Moderação`) e **um cargo de quem decide** (ex.: `Líder da Moderação`). O cargo do Delfus precisa ficar acima do cargo da equipe.
 - **Um fórum privado só para as candidaturas daquela equipe**, visível para quem decide. Cada candidatura vira um post. Um canal privado também serve, mas o fórum é mais organizado.
 - **Tags no fórum** para acompanhar a decisão, por exemplo `Aguardando`, `Aprovado` e `Recusado`. Crie em **Editar canal › Tags**.
-- **Se quiser entrevista:** uma categoria de ticket "Entrevista – Moderação" em **Tickets**, com o cargo de quem decide como equipe da categoria.
+- **Se quiser entrevista:** uma categoria de ticket "Entrevista – Moderação" em **Tickets**, com o cargo de quem decide em **Cargos extras de atendimento**.
 
 ## 1. Monte o formulário pelo modelo
 
-1. No [Dashboard](https://admin.delfus.app), vá em **Formulários** e clique em **Começar de um modelo**.
+1. No [Dashboard](https://admin.delfus.app), vá em **Formulários**, clique em **Novo formulário** e escolha o modelo **Recrutamento**.
 2. Em **Nome da equipe**, escreva "Moderação".
 3. Em **Como a candidatura é aprovada**, escolha **Direto: dar o cargo da equipe** (e o cargo `Moderação`) ou **Com entrevista: abrir um ticket** (e a categoria "Entrevista – Moderação").
 4. Em **Quem decide (opcional)**, escolha `Líder da Moderação`.
@@ -29,9 +29,9 @@ Para cada equipe, prepare no Discord:
 O editor abre com o formulário montado e **desligado**: nada foi salvo ainda. Antes de salvar:
 
 - Revise as cinco perguntas. Todas são editáveis.
-- Em **Para onde vão as respostas**, escolha as [tags que acompanham a decisão](formularios.md#tags-que-acompanham-a-decisao): `Aguardando` enquanto aguarda, `Aprovado` ao aprovar e `Recusado` ao recusar.
-- Se as inscrições têm data para fechar, preencha **Fecha em**.
-- Ligue o formulário e clique em **Salvar formulário**.
+- No passo **Respostas**, em **Para onde vão as respostas**, escolha as [tags que mudam com a decisão](formularios.md#tags-que-mudam-com-a-decisao): `Aguardando` enquanto aguarda, `Aprovado` ao aprovar e `Recusado` ao recusar.
+- No passo **Ajustes**, preencha **Fecha em** se as inscrições têm data para fechar, e ligue o formulário.
+- Clique em **Salvar formulário**. A janela **Publicar formulário** abre em seguida; para este roteiro, feche e siga para o passo 3, que monta a mensagem da equipe.
 
 ## 2. Repita para as outras equipes
 
@@ -42,6 +42,8 @@ Outra opção: na lista, use **Duplicar** no formulário pronto. A cópia nasce 
 ## 3. Monte a mensagem de cada equipe
 
 Em **Mensagens & cargos**, crie uma mensagem por equipe, com o que ela faz, os requisitos e quanto tempo pede por semana. Em **Botões com ação**, adicione um botão "Quero me candidatar" com a ação **Abrir formulário** e escolha o formulário da equipe. Veja [Ligar a um botão ou menu](formularios.md#ligar-a-um-botao-ou-menu).
+
+Essas mensagens não precisam ficar num canal: ao publicar, use **Salvar sem publicar**, e elas aparecem só quando alguém escolher a equipe no menu do passo 4.
 
 ## 4. Monte o menu de entrada
 

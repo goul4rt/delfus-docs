@@ -84,7 +84,7 @@ Cada botão ou opção de menu tem um **Tipo de ação**:
 | **Abrir ticket** | Abre um ticket na categoria que você escolher (veja [Tickets](tickets.md)). |
 | **Abrir formulário** | Abre uma janela com as perguntas de um formulário. As respostas vão para o canal da equipe (veja [Formulários](formularios.md)). |
 
-Uma mensagem com botões com ação vira um **painel de botões** e fica fixa num canal. Para colocá-la no Discord, você publica o painel num canal.
+Uma mensagem com botões com ação vira um **painel de botões** e fica fixa num canal. Para colocá-la no Discord, você publica o painel num canal. Se ele só deve aparecer quando alguém clicar em outro painel, use **Salvar sem publicar** na janela de publicar e escolha este painel em **Responder com um embed** no botão ou menu de lá.
 
 #### Onde a resposta aparece
 

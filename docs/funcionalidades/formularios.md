@@ -13,12 +13,12 @@ Serve, por exemplo, para:
 - **Inscrição em evento:** nick no jogo, time e horário, com data para fechar.
 - **Pedido de parceria:** link do servidor, número de membros e o que a pessoa propõe.
 
-Fica no [Dashboard](https://admin.delfus.app), em **Formulários**. Para aparecer no Discord, o formulário é ligado a um botão ou menu em **Mensagens & cargos**.
+Fica no [Dashboard](https://admin.delfus.app), em **Formulários**. Para aparecer no Discord, o formulário precisa de um botão ou menu numa mensagem: a janela **Publicar formulário** cria um na hora, ou você liga a um painel em **Mensagens & cargos**.
 
 ## Como funciona
 
 1. Você cria o formulário no painel: as perguntas, o canal que recebe as respostas e quem pode responder.
-2. Numa mensagem com botões, você cria um botão com a ação **Abrir formulário** e publica.
+2. Você publica um botão que abre o formulário: pela janela **Publicar formulário**, que abre logo depois de criar, ou numa mensagem com botões, com a ação **Abrir formulário**.
 3. Alguém clica no botão. O Delfus confere se a pessoa pode responder agora e abre a janela com as perguntas.
 4. A pessoa envia. As respostas chegam no canal da equipe, com quem enviou e a hora, e a pessoa recebe uma mensagem de confirmação que só ela vê.
 
@@ -26,16 +26,17 @@ Se algo der errado no envio (o formulário mudou, fechou ou o canal sumiu), a pe
 
 ## Criar um formulário
 
-Abra o [Dashboard](https://admin.delfus.app), vá em **Formulários** e clique em **Novo formulário**. O servidor pode ter até 25 formulários.
+Abra o [Dashboard](https://admin.delfus.app), vá em **Formulários** e clique em **Novo formulário**. Quantos formulários o servidor pode ter depende do plano.
 
-No editor, preencha:
+A janela **Novo formulário** abre a galeria: **Em branco**, para começar do zero, ou um dos modelos com as perguntas prontas (**Sugestões**, **Inscrição em evento**, **Avaliação do servidor**, **Pedido de parceria**, **Recrutamento**, **Aviso de ausência**, **Denúncia**, **Reportar problema**, **Verificação de entrada** e **Pedido de cargo**). Use **Buscar modelo** para filtrar. Os modelos que dão ou exigem um cargo perguntam qual antes de abrir o editor (**Usar este modelo**). Nada é salvo antes de você revisar.
 
-- **Nome (só a equipe vê):** para você achar o formulário na lista, como "Inscrição na staff de dezembro".
-- **Título da janela:** aparece no alto da janela que abre no Discord. Até 45 caracteres.
-- **Ligado:** desligado, quem clica no botão lê que o formulário está desligado.
-- **Campos:** as perguntas. Escolha o tipo em **Tipo do novo campo** e clique no botão ao lado, que diz o tipo que vai criar (por exemplo, **Adicionar campo: Texto**). Cada campo tem a **Pergunta**, uma **Explicação embaixo da pergunta (opcional)** e, na maioria dos tipos, a chave **Obrigatória**.
+No alto do editor ficam o **Nome (só a equipe vê)**, para você achar o formulário na lista (como "Inscrição na staff de dezembro"), e o botão **Salvar formulário**. O resto se divide em três passos:
 
-Ao lado, a **Prévia da janela** mostra como a janela vai ficar. Clique em **Salvar formulário** no fim.
+1. **Perguntas:** o **Título da janela**, que aparece no alto da janela que abre no Discord (até 45 caracteres), e os **Campos**. Clique em **Adicionar campo** e escolha o tipo no menu, que tem uma busca (**Filtrar tipos…**): o campo já é criado. Cada campo tem a **Pergunta**, uma **Explicação embaixo da pergunta (opcional)** e, na maioria dos tipos, a chave **Obrigatória**. Ao lado, a **Prévia da janela** mostra como a janela vai ficar.
+2. **Respostas:** para onde vão as respostas, quem é marcado, a mensagem para quem enviou, a [revisão pela equipe](#revisao-pela-equipe) e as [ações automáticas](#acoes-automaticas). A **Prévia do que chega** mostra a mensagem que a equipe vai receber.
+3. **Ajustes:** **Ligado (desligado, os botões avisam que o formulário está desligado)**, [quem responde e quando](#quem-responde-e-quando) e os [limites de envio](#limites-de-envio), com a **Prévia dos avisos**.
+
+Ao salvar um formulário novo, a janela **Publicar formulário** abre sozinha, para ele ganhar um botão (veja [Ligar a um botão ou menu](#ligar-a-um-botao-ou-menu)).
 
 ### Tipos de campo
 
@@ -43,7 +44,8 @@ Cada janela tem **até 5 campos**, contando o texto de instrução, e pelo menos
 
 | Tipo | O que a pessoa faz |
 | --- | --- |
-| **Texto** | Escreve a resposta, curta ou longa. |
+| **Resposta curta** | Escreve uma linha, como um nome ou uma idade. |
+| **Parágrafo** | Escreve uma resposta longa, em várias linhas. |
 | **Lista de opções** | Escolhe numa lista (até 25 opções). |
 | **Escolha única** | Marca uma opção só, entre 2 e 10. |
 | **Caixas de seleção** | Marca várias opções (até 10). |
@@ -55,19 +57,17 @@ Cada janela tem **até 5 campos**, contando o texto de instrução, e pelo menos
 | **Arquivo** | Envia prints ou outros arquivos (até 10). |
 | **Texto de instrução** | Não é pergunta: é um aviso dentro da janela, como "Leia as regras antes de responder". |
 
-Pessoas, cargos e canais escolhidos aparecem na resposta sem marcar ninguém.
+No menu do **Adicionar campo**, os tipos ficam em grupos: **Texto**, **Escolhas**, **Menus de seleção**, **Envios** e **Só para ler**. Pessoas, cargos e canais escolhidos aparecem na resposta sem marcar ninguém.
 
 ### A lista de formulários
 
-Cada formulário aparece num cartão com o canal das respostas, o número de campos e quantos botões o abrem (**Nenhum botão**, **1 botão**...). No cartão você liga e desliga (**Ligado**), **Editar**, **Duplicar** (a cópia nasce desligada) e **Excluir**.
+Cada formulário aparece num cartão com o título da janela, o canal das respostas, o número de campos e quantos botões o abrem (**Nenhum botão**, **1 botão**...). No cartão você liga e desliga (**Ligado**), **Publicar**, **Editar**, **Duplicar** (a cópia nasce desligada) e **Excluir**.
 
 Se duas pessoas da equipe editam o mesmo formulário ao mesmo tempo, quem salva por último recebe um aviso, e nada do que a outra fez se perde.
 
-### Começar de um modelo
+### O modelo de recrutamento
 
-Ao lado de **Novo formulário**, o botão **Começar de um modelo** monta um formulário pronto para você revisar. Por enquanto há um modelo: **Recrutamento da equipe**, para candidaturas a uma equipe do servidor.
-
-A janela do modelo pergunta quatro coisas:
+Na galeria do **Novo formulário**, o cartão **Recrutamento** monta uma candidatura a uma equipe do servidor, com revisão e o cargo ao aprovar. Ele abre uma janela própria, **Modelo: Recrutamento da equipe**, que pergunta quatro coisas:
 
 1. **Nome da equipe**, como "Moderação". O título da janela no Discord vira "Candidatura: Moderação". Se passar de 45 caracteres, ele é cortado, e a janela avisa.
 2. **Como a candidatura é aprovada:**
@@ -86,11 +86,19 @@ Clique em **Montar formulário**. O editor abre com o formulário montado:
 
 O modelo não pede arquivo, nome real, contato nem data de nascimento.
 
-**O formulário nasce desligado e nada é salvo antes de você clicar em Salvar formulário.** Revise as perguntas (todas são editáveis), preencha **Fecha em** se as inscrições têm data para fechar, ligue e salve. Depois, ligue o formulário a um botão. O passo a passo completo, com a mensagem de cada equipe e o menu de entrada, está em [Como montar um recrutamento](recrutamento.md).
+**O formulário nasce desligado e nada é salvo antes de você clicar em Salvar formulário.** Revise as perguntas (todas são editáveis), preencha **Fecha em**, no passo **Ajustes**, se as inscrições têm data para fechar, ligue e salve. Depois, publique o formulário num botão. O passo a passo completo, com a mensagem de cada equipe e o menu de entrada, está em [Como montar um recrutamento](recrutamento.md).
 
 ## Ligar a um botão ou menu
 
-O formulário só aparece no Discord quando um botão ou opção de menu o abre:
+O formulário só aparece no Discord quando um botão ou opção de menu o abre.
+
+Pela janela **Publicar formulário**, que abre sozinha ao criar um formulário e pelo botão **Publicar** do cartão, há três caminhos:
+
+- **Painel novo:** abre o editor de **Mensagens & cargos** já com um botão que abre o formulário.
+- **Pôr num painel existente:** leva a **Mensagens & cargos**, para você pôr o botão numa mensagem que já existe (passos abaixo).
+- **Publicar rápido:** escreva o **Texto da mensagem** e o **Texto do botão**, escolha o **Canal** e clique em **Postar**. A mensagem com o botão sai na hora e fica salva em **Mensagens & cargos**.
+
+Para pôr o botão numa mensagem pelo editor:
 
 1. No [Dashboard](https://admin.delfus.app), vá em **Mensagens & cargos** e abra a mensagem (ou crie uma).
 2. Na seção **Botões com ação**, adicione um **Botão** ou um **Menu**.
@@ -105,12 +113,12 @@ Vários botões podem abrir o mesmo formulário. As perguntas, o canal das respo
 Em **Para onde vão as respostas**, escolha entre **Canal** e **Fórum**:
 
 - **Canal:** cada envio vira uma mensagem no canal escolhido.
-- **Fórum:** cada envio abre um post no fórum, com o título do formulário e o nome de quem enviou. Você pode marcar até 5 tags para esses posts (até 4, se usar [tags que acompanham a decisão](#tags-que-acompanham-a-decisao)). Se o fórum exige tag, marque pelo menos uma. Se o fórum ainda não tem tags, a tela avisa: crie as tags no Discord, em **Editar canal › Tags**, e elas aparecem no formulário.
+- **Fórum:** cada envio abre um post no fórum, com o título do formulário e o nome de quem enviou. Você pode marcar até 5 tags para esses posts (até 4, se usar [tags que mudam com a decisão](#tags-que-mudam-com-a-decisao)). Se o fórum exige tag, marque pelo menos uma. Se o fórum ainda não tem tags, a tela avisa: crie as tags no Discord, em **Editar canal › Tags**, e elas aparecem no formulário.
 
 A mensagem traz "Enviado por" com a pessoa e a hora, e uma linha para cada pergunta com a resposta. Resposta muito longa chega cortada, e o texto completo vai num arquivo `respostas.txt` anexado. Os arquivos enviados pela pessoa vão como anexo; os grandes demais vão como link do Discord, que expira depois de um tempo.
 
 !!! warning "Use um canal privado da equipe"
-    As respostas podem ter dados pessoais. Se o canal escolhido é visto por todo mundo do servidor, o editor avisa: "Todo mundo do servidor vê este canal: as respostas (que podem ter dados pessoais) ficam à vista de todos. Prefira um canal só da equipe."
+    As respostas podem ter dados pessoais. Se o canal escolhido é visto por todo mundo do servidor, o editor avisa: "Todo mundo do servidor vê este canal: as respostas (que podem ter dados pessoais) ficam à vista de todos. Prefira um canal só da equipe. No Discord, tire Ver canal de @everyone nesse canal e dê a permissão à equipe e ao Delfus."
 
 Mais duas opções:
 
@@ -154,9 +162,9 @@ Ligue **Revisar cada resposta (Aprovar, Recusar, Pedir mais informações)** par
 
 Toda aprovação ou recusa é de uma pessoa da equipe. O Delfus não decide sozinho.
 
-### Tags que acompanham a decisão
+### Tags que mudam com a decisão
 
-Com o destino em **Fórum** e a revisão ligada, o post pode mostrar em que pé está a decisão. Em **Tags que acompanham a decisão**, escolha tags do fórum para:
+Com o destino em **Fórum** e a revisão ligada, o post pode mostrar em que pé está a decisão. Em **Tags que mudam com a decisão**, escolha tags do fórum para:
 
 - **Tag enquanto aguarda decisão:** o post já nasce com ela.
 - **Tag ao aprovar:** ao aprovar, o Delfus tira a tag de aguardando e põe esta.
@@ -236,10 +244,10 @@ Por isso, escolha bem o canal das respostas: quem vê o canal vê as respostas.
 ## Exemplos
 
 !!! example "Candidatura à equipe com revisão"
-    Crie "Vaga na equipe" com idade, experiência (texto longo), horários (caixas de seleção) e um print do perfil (arquivo). Mande para um fórum privado da staff, ligue a revisão com o cargo "Admin" e, em **Quando aprovar**, **Dar cargo** "Moderador em teste" e **Abrir ticket** na categoria "Entrevista". Ligue **Cada pessoa responde uma vez só** e **Fecha em** no fim do mês. Cada candidatura vira um post; o admin aprova, a pessoa ganha o cargo, recebe a DM e o ticket da entrevista já abre com as respostas. Para montar isso mais rápido, use o modelo **Recrutamento da equipe** e siga [Como montar um recrutamento](recrutamento.md).
+    Crie "Vaga na equipe" com idade, experiência (parágrafo), horários (caixas de seleção) e um print do perfil (arquivo). Mande para um fórum privado da staff, ligue a revisão com o cargo "Admin" e, em **Quando aprovar**, **Dar cargo** "Moderador em teste" e **Abrir ticket** na categoria "Entrevista". Ligue **Cada pessoa responde uma vez só** e **Fecha em** no fim do mês. Cada candidatura vira um post; o admin aprova, a pessoa ganha o cargo, recebe a DM e o ticket da entrevista já abre com as respostas. Para montar isso mais rápido, use o modelo **Recrutamento da equipe** e siga [Como montar um recrutamento](recrutamento.md).
 
 !!! example "Denúncia"
-    Crie "Denúncia" com **Pessoas do servidor** (quem), **Canais** (onde), **Texto** longo (o que aconteceu) e **Arquivo** (print). Mande para o canal privado da moderação e marque o cargo "Moderação" em **Marcar estes cargos quando chegar um envio**. Num painel de regras, adicione um botão "Denunciar" com **Abrir formulário**.
+    Crie "Denúncia" com **Pessoas do servidor** (quem), **Canais** (onde), **Parágrafo** (o que aconteceu) e **Arquivo** (print). Mande para o canal privado da moderação e marque o cargo "Moderação" em **Marcar estes cargos quando chegar um envio**. Num painel de regras, adicione um botão "Denunciar" com **Abrir formulário**.
 
 !!! example "Inscrição em evento"
     Crie "Campeonato de sábado" com nick, time (lista de opções) e uma **Caixa de confirmação** "Li o regulamento". Ponha **Fecha em** na sexta à noite e **Fecha com quantas respostas** em 32. Quem tenta depois lê que o formulário já fechou.
