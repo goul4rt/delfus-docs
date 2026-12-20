@@ -1,0 +1,3054 @@
+<!DOCTYPE html><html lang="pt" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Filtros de mensagem do Delfus para Discord: flood, mensagem repetida, marcação em massa, palavras proibidas, links e mais, com punição que aumenta a cada vez.">
+      
+      
+        <meta name="author" content="Delfus">
+      
+      
+        <link rel="canonical" href="https://docs.delfus.app/funcionalidades/filtros-mensagem/">
+      
+      
+        <link rel="prev" href="../comandos-equipe/">
+      
+      
+        <link rel="next" href="../automod-discord/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/favicon.ico">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+  
+    <title>Filtros de mensagem - Delfus, bot para Discord</title>
+  
+
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        
+        <link rel="stylesheet" href="../../assets/external/fonts.googleapis.com/css.cefe9b4b.css">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/timeago.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  
+    
+    
+    
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Delfus">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:title" content="Filtros de mensagem - Delfus, bot para Discord">
+    <meta property="og:description" content="Filtros de mensagem do Delfus para Discord: flood, mensagem repetida, marcação em massa, palavras proibidas, links e mais, com punição que aumenta a cada vez.">
+    <meta property="og:url" content="https://docs.delfus.app/funcionalidades/filtros-mensagem/">
+    <meta property="og:image" content="https://docs.delfus.app/assets/og/funcionalidades-filtros-mensagem.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Filtros de mensagem - Delfus, bot para Discord">
+    <meta name="twitter:description" content="Filtros de mensagem do Delfus para Discord: flood, mensagem repetida, marcação em massa, palavras proibidas, links e mais, com punição que aumenta a cada vez.">
+    <meta name="twitter:image" content="https://docs.delfus.app/assets/og/funcionalidades-filtros-mensagem.jpg">
+    
+    
+    
+    
+    
+    
+    
+    
+      
+    
+    
+    
+    <script id="discord:component-embed" type="application/json">{"component": {"accent_color": 7097033, "components": [{"accessory": {"media": {"url": "https://delfus.app/fig/tutorial.webp"}, "type": 11}, "components": [{"content": "### [Filtros de mensagem](https://docs.delfus.app/funcionalidades/filtros-mensagem/)\nFiltros de mensagem do Delfus para Discord: flood, mensagem repetida, marca\u00e7\u00e3o em massa, palavras proibidas, links e mais, com puni\u00e7\u00e3o que aumenta a cada vez.", "type": 10}, {"content": "-# Documenta\u00e7\u00e3o do Delfus", "type": 10}], "type": 9}, {"divider": true, "spacing": 1, "type": 14}, {"components": [{"label": "Adicionar", "style": 5, "type": 2, "url": "https://discord.com/oauth2/authorize?client_id=1401773694711369801\u0026scope=bot%20applications.commands\u0026permissions=8\u0026response_type=code\u0026redirect_uri=https%3A%2F%2Fadmin.delfus.app%2Fapi%2Finstall%2Fcallback\u0026state=docs_cartao"}, {"label": "Painel", "style": 5, "type": 2, "url": "https://admin.delfus.app/"}, {"label": "Suporte", "style": 5, "type": 2, "url": "https://delfus.app/discord"}], "type": 1}], "type": 17}}</script>
+  
+  
+  
+  
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://docs.delfus.app/#organization",
+        "name": "Delfus",
+        "url": "https://delfus.app",
+        "logo": "https://docs.delfus.app/assets/mascote-feliz.png"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://docs.delfus.app/#website",
+        "url": "https://docs.delfus.app/",
+        "name": "Documentação do Delfus",
+        "inLanguage": "pt-BR",
+        "publisher": { "@id": "https://docs.delfus.app/#organization" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Início", "item": "https://docs.delfus.app/" }
+          ,{ "@type": "ListItem", "position": 2, "name": "Filtros de mensagem", "item": "https://docs.delfus.app/funcionalidades/filtros-mensagem/" }
+        ]
+      },
+      {
+        "@type": "TechArticle",
+        "headline": "Filtros de mensagem",
+        "description": "Filtros de mensagem do Delfus para Discord: flood, mensagem repetida, marca\u00e7\u00e3o em massa, palavras proibidas, links e mais, com puni\u00e7\u00e3o que aumenta a cada vez.",
+        "url": "https://docs.delfus.app/funcionalidades/filtros-mensagem/",
+        "image": "https://docs.delfus.app/assets/og/funcionalidades-filtros-mensagem.jpg",
+        "inLanguage": "pt-BR",
+        "dateModified": "2026-12-20",
+        "isPartOf": { "@id": "https://docs.delfus.app/#website" },
+        "author": { "@id": "https://docs.delfus.app/#organization" },
+        "publisher": { "@id": "https://docs.delfus.app/#organization" }
+      }
+    ]
+  }
+  </script>
+  
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Algum filtro vem ligado?", "acceptedAnswer": {"@type": "Answer", "text": "Nove filtros vêm ligados, só observando: eles contam o que fariam, sem apagar, punir nem avisar ninguém. Nenhum apaga ou pune até você escolher Passar a agir ou salvar algum filtro em Agindo. Veja Observando por padrão."}}, {"@type": "Question", "name": "A tela diz \"Precisa de atenção\". O que é isso?", "acceptedAnswer": {"@type": "Answer", "text": "Os filtros de texto precisam que o Discord libere a leitura das mensagens para o Delfus. Enquanto essa liberação estiver em análise, a tela mostra o aviso. Você pode ligar e salvar agora: os filtros passam a valer sozinhos quando o Discord aprovar. Enquanto isso, o AutoMod do Discord já barra palavras e spam, porque não depende dessa leitura."}}, {"@type": "Question", "name": "Os moderadores são filtrados?", "acceptedAnswer": {"@type": "Answer", "text": "Não, se Moderadores estiver ligado em Quem fica de fora de todos os filtros (vem ligado). Moderador aqui é quem pode gerenciar mensagens no servidor."}}, {"@type": "Question", "name": "Qual a diferença entre um filtro do Delfus e uma regra do AutoMod do Discord?", "acceptedAnswer": {"@type": "Answer", "text": "A regra do Discord barra a mensagem antes de ela aparecer, mesmo com o Delfus fora do ar, mas sozinha não pune mais forte quem repete. O filtro do Delfus apaga depois que a mensagem aparece, pega disfarces e pune em degraus. Juntos, um cobre o que o outro não faz."}}, {"@type": "Question", "name": "Uma pessoa repetiu o abuso e não foi punida. Por quê?", "acceptedAnswer": {"@type": "Answer", "text": "Veja em Punições > Defesas do bot com Só o que falhou. Os motivos mais comuns: o filtro está em Observando, não há punição marcada para aquela vez, a pessoa tem cargo imune ou o cargo dela está acima do cargo do Delfus.\n\nDica\nComece observando. Uma semana de registro mostra o ritmo real do seu servidor e evita apagar a conversa animada de quem não fez nada de errado.\n\nVeja também: AutoMod do Discord, Anti-invite, Modo raid, Moderação e punições, Comandos da equipe."}}]}</script>
+  
+  
+
+  <link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#filtros-de-mensagem" class="md-skip">
+          Pular para conteúdo
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabeçalho">
+    <a href="../.." title="Delfus" class="md-header__button md-logo" aria-label="Delfus" data-md-component="logo">
+      
+  <img src="../../assets/mascote-feliz.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Delfus
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Filtros de mensagem
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="purple" aria-label="Mudar para tema claro" type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Mudar para tema claro" for="__palette_1" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="purple" aria-label="Mudar para tema escuro" type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Mudar para tema escuro" for="__palette_0" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"></path></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Buscar" placeholder="Buscar" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Pesquisar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpar" aria-label="Limpar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando busca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Abas" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Início
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../comecar/adicionar/" class="md-tabs__link">
+          
+  
+  
+  Primeiros passos
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+  Funcionalidades
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../suporte/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Suporte
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navegação" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Delfus" class="md-nav__button md-logo" aria-label="Delfus" data-md-component="logo">
+      
+  <img src="../../assets/mascote-feliz.png" alt="logo">
+
+    </a>
+    Delfus
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Início
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2">
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Primeiros passos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Primeiros passos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../comecar/adicionar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adicionar o bot
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../comecar/configuracao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuração inicial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../comecar/idioma/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Idioma
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked="">
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Funcionalidades
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Funcionalidades
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Visão geral
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" checked="">
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Segurança
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Segurança
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../moderacao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Moderação e punições
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../comandos-equipe/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comandos da equipe
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Filtros de mensagem
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Filtros de mensagem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#como-funciona" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Como funciona
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Como funciona">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#os-dez-filtros" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Os dez filtros
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#punicao-que-aumenta-a-cada-vez" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Punição que aumenta a cada vez
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#os-modos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Os modos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#observando-por-padrao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Observando por padrão
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#usar-o-recomendado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Usar o recomendado
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#o-automod-do-discord" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        O AutoMod do Discord
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#o-que-o-delfus-nao-faz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        O que o Delfus não faz
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comandos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comandos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configuracao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuração
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Configuração">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#defesas-do-bot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Defesas do bot
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exemplos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemplos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#requisitos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requisitos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#perguntas-frequentes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Perguntas frequentes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Perguntas frequentes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#algum-filtro-vem-ligado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Algum filtro vem ligado?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-tela-diz-precisa-de-atencao-o-que-e-isso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A tela diz "Precisa de atenção". O que é isso?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#os-moderadores-sao-filtrados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Os moderadores são filtrados?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#qual-a-diferenca-entre-um-filtro-do-delfus-e-uma-regra-do-automod-do-discord" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Qual a diferença entre um filtro do Delfus e uma regra do AutoMod do Discord?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#uma-pessoa-repetiu-o-abuso-e-nao-foi-punida-por-que" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Uma pessoa repetiu o abuso e não foi punida. Por quê?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../automod-discord/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AutoMod do Discord
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../anti-raid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Anti-raid
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modo-raid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modo raid
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../anti-invite/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Anti-invite
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../honeypot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Honeypot
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../equipe-invadida/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Anti-nuke
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../backup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backups
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3">
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recepção e cargos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Recepção e cargos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../recepcao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Boas-vindas e despedida
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../auto-roles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cargos automáticos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reaction-roles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cargos por reação
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4">
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monetização
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Monetização
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vip/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VIP, assinaturas e recompensas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../boost/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recompensas de boost
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5">
+        
+          
+          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Engajamento
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Engajamento
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../starboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Starboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sequencia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sequência
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../eventos-drops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Eventos com drops
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mensagens/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mensagens e embeds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../alertas-sociais/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Alertas sociais
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../emojis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Emojis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../aniversarios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aniversários
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../familia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Famílias
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../correio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Correio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../automacoes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Automações de canal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../voz-dinamica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Voz dinâmica
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6">
+        
+          
+          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operação
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Operação
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../equipe/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gestão de equipe
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tickets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tickets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../formularios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formulários
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../recrutamento/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Montar um recrutamento
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7">
+        
+          
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Análise
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Análise
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../analise/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Análise e insights
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_8">
+        
+          
+          <label class="md-nav__link" for="__nav_3_8" id="__nav_3_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Utilidades
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Utilidades
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../links/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Encurtador de links
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../video/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Download de vídeos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../transcricao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transcrição de áudio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../oraculo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Oráculo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../suporte/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Suporte
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Índice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Índice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#como-funciona" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Como funciona
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Como funciona">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#os-dez-filtros" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Os dez filtros
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#punicao-que-aumenta-a-cada-vez" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Punição que aumenta a cada vez
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#os-modos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Os modos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#observando-por-padrao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Observando por padrão
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#usar-o-recomendado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Usar o recomendado
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#o-automod-do-discord" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        O AutoMod do Discord
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#o-que-o-delfus-nao-faz" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        O que o Delfus não faz
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comandos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comandos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configuracao" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuração
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Configuração">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#defesas-do-bot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Defesas do bot
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exemplos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exemplos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#requisitos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Requisitos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#perguntas-frequentes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Perguntas frequentes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Perguntas frequentes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#algum-filtro-vem-ligado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Algum filtro vem ligado?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-tela-diz-precisa-de-atencao-o-que-e-isso" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A tela diz "Precisa de atenção". O que é isso?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#os-moderadores-sao-filtrados" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Os moderadores são filtrados?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#qual-a-diferenca-entre-um-filtro-do-delfus-e-uma-regra-do-automod-do-discord" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Qual a diferença entre um filtro do Delfus e uma regra do AutoMod do Discord?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#uma-pessoa-repetiu-o-abuso-e-nao-foi-punida-por-que" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Uma pessoa repetiu o abuso e não foi punida. Por quê?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="filtros-de-mensagem">Filtros de mensagem<a class="headerlink" href="#filtros-de-mensagem" title="Permanent link">¶</a></h1>
+<p>Os filtros de mensagem apagam flood, marcação em massa, palavras proibidas, links e outros abusos no chat do seu servidor Discord, sem ninguém da equipe precisar estar online. Quem repete leva uma punição mais forte a cada vez. E, se você quiser, o <a href="../automod-discord/">AutoMod do Discord</a> trabalha junto: ele barra a mensagem antes de ela aparecer, e o Delfus pune quem insiste.</p>
+<p>Fica no <a href="https://admin.delfus.app">Dashboard</a>, em <strong>Proteções &gt; Mensagens</strong>.</p>
+<h2 id="como-funciona">Como funciona<a class="headerlink" href="#como-funciona" title="Permanent link">¶</a></h2>
+<p>São dez filtros. Cada um olha um tipo de abuso e tem a sua própria chave. A cada mensagem, o Delfus confere os filtros ligados. O primeiro que acusar decide o que acontece:</p>
+<ol>
+<li><strong>Apaga a mensagem.</strong> Em flood e mensagem repetida, apaga a rajada inteira, não só a última.</li>
+<li><strong>Conta mais uma vez</strong> para aquela pessoa naquele filtro.</li>
+<li><strong>Aplica a punição</strong> marcada para aquela vez (se houver).</li>
+<li><strong>Avisa a pessoa no chat</strong> com uma linha que some em 8 segundos (se você ligou o aviso).</li>
+<li><strong>Registra</strong> no canal de registro: quem foi, em qual canal, qual filtro, quantas vezes e um trecho da mensagem.</li>
+</ol>
+<p>O filtro também confere mensagens editadas. Quem manda um texto limpo e depois edita para incluir uma palavra proibida é pego do mesmo jeito, e o registro diz "Pego numa mensagem editada."</p>
+<div class="admonition example">
+<p class="admonition-title">Exemplo</p>
+<p>Alguém cola a mesma propaganda seis vezes seguidas no chat geral. O filtro <strong>Mensagem repetida</strong> apaga as cópias, avisa a pessoa no chat e registra no canal da equipe. Na 3ª vez dentro do tempo que você escolheu, ela leva castigo de 10 minutos, sem ninguém da equipe clicar em nada.</p>
+</div>
+<h3 id="os-dez-filtros">Os dez filtros<a class="headerlink" href="#os-dez-filtros" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Filtro</th>
+<th>O que pega</th>
+<th>O que você ajusta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mensagens em sequência</strong></td>
+<td>Muitas mensagens seguidas em poucos segundos (o famoso flood).</td>
+<td>Quantas mensagens, em quantos segundos, e se conta <strong>Somando todos os canais</strong> ou <strong>No mesmo canal</strong>.</td>
+</tr>
+<tr>
+<td><strong>Mensagem repetida</strong></td>
+<td>A mesma mensagem mandada várias vezes em pouco tempo.</td>
+<td>Quantas vezes a mesma mensagem, em quantos segundos.</td>
+</tr>
+<tr>
+<td><strong>Marcações em massa</strong></td>
+<td>Uma mensagem que marca muita gente ou muitos cargos de uma vez.</td>
+<td><strong>Marcações numa mensagem</strong>, <strong>Contar marcação de cargo</strong> e <strong>Contar @everyone e @here</strong>.</td>
+</tr>
+<tr>
+<td><strong>Texto deformado</strong></td>
+<td>Letras com marcas empilhadas que sujam a tela (zalgo). Acentos do português não contam.</td>
+<td>Não tem ajuste.</td>
+</tr>
+<tr>
+<td><strong>Anexos</strong></td>
+<td>Programa para Windows (<code>.exe</code>, <code>.bat</code>, <code>.scr</code> e outros), que quase sempre é vírus, ou muitos arquivos em pouco tempo.</td>
+<td><strong>Sempre pegar programa para Windows</strong> e <strong>Limitar a quantidade de anexos</strong>.</td>
+</tr>
+<tr>
+<td><strong>Maiúsculas demais</strong></td>
+<td>Mensagem quase toda em CAIXA ALTA. Risada (KKKKK), menção, link e bloco de código não contam.</td>
+<td><strong>Porcentagem de maiúsculas</strong> e <strong>Mínimo de letras</strong>.</td>
+</tr>
+<tr>
+<td><strong>Palavras proibidas</strong></td>
+<td>Palavras que você não quer no servidor. A lista é sua: o Delfus não traz nenhuma pronta.</td>
+<td><strong>Palavras, uma por linha</strong> (até 500).</td>
+</tr>
+<tr>
+<td><strong>Links</strong></td>
+<td>Links para sites que você não liberou, ou que você proibiu.</td>
+<td><strong>Quais links passam</strong> (<strong>Só passam os liberados</strong> ou <strong>Tudo passa, menos os proibidos</strong>), a lista de <strong>Sites liberados</strong> ou <strong>Sites proibidos</strong> e <strong>Barrar link disfarçado</strong>.</td>
+</tr>
+<tr>
+<td><strong>Emojis demais</strong></td>
+<td>Mensagem com emojis em excesso.</td>
+<td><strong>Máximo de emojis numa mensagem</strong>.</td>
+</tr>
+<tr>
+<td><strong>Textão</strong></td>
+<td>Mensagem com linhas ou caracteres demais, que empurra a conversa para cima.</td>
+<td><strong>Máximo de linhas</strong> e <strong>Máximo de caracteres</strong>.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Palavras proibidas: escreva uma vez só</p>
+<p>A comparação ignora acento, número no lugar de letra (<code>1d10t4</code>), letras separadas (<code>i d i o t a</code>) e letra esticada (<code>idiooota</code>). Ela casa a palavra inteira: "ass" não pega "assassino". Use <code>*</code> como curinga: <code>burr*</code> pega "burro" e "burrice", e <code>*otario*</code> pega a palavra em qualquer lugar.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Links e convites</p>
+<p>Convite de servidor também é link. Se você quer deixar os convites por conta da tela <strong>Convites</strong> (<a href="../anti-invite/">Anti-invite</a>), libere <code>discord.gg</code> na lista de sites liberados do filtro <strong>Links</strong>.</p>
+</div>
+<h3 id="punicao-que-aumenta-a-cada-vez">Punição que aumenta a cada vez<a class="headerlink" href="#punicao-que-aumenta-a-cada-vez" title="Permanent link">¶</a></h3>
+<p>O Delfus conta quantas vezes a pessoa caiu em cada filtro. Em <strong>Punição a cada vez</strong>, dentro de cada filtro, você monta até quatro linhas do tipo "a partir da vez X, faça Y". As ações possíveis são <strong>Avisar (advertência)</strong>, <strong>Castigo</strong>, <strong>Expulsar</strong>, <strong>Banir</strong> e <strong>Só alertar a equipe</strong>. A tela só oferece a punição que você mesmo tem permissão de aplicar no Discord.</p>
+<p>Cada linha vale a partir da vez marcada até a vez da próxima linha. Com advertência na 1ª e castigo na 3ª, a 2ª vez leva advertência de novo e da 3ª em diante é sempre castigo. Sem nenhuma linha, o filtro só apaga a mensagem.</p>
+<p>A contagem volta a zero quando a pessoa passa um tempo sem cair no mesmo filtro. Você escolhe esse tempo em <strong>Contagem das vezes &gt; Esquecer as vezes depois de</strong>, de 5 minutos a 24 horas.</p>
+<p>Depois de pegar alguém, o Delfus segura as mensagens seguintes da mesma pessoa por 10 segundos: elas são apagadas, mas não contam outra vez nem geram outra punição. Assim, três xingamentos seguidos contam como uma vez só.</p>
+<h3 id="os-modos">Os modos<a class="headerlink" href="#os-modos" title="Permanent link">¶</a></h3>
+<p>No topo da tela, <strong>Modo de Mensagens</strong> vale para todos os filtros ligados:</p>
+<ul>
+<li><strong>Desligada:</strong> nenhum filtro roda, nem o registro do <a href="../automod-discord/">AutoMod do Discord</a>. Os ajustes e o modo de cada filtro ficam guardados.</li>
+<li><strong>Observando:</strong> os filtros ligados só contam o que fariam. Com canal de registro, avisam a equipe lá ("Nada foi apagado nem punido. No modo ativo: ..."). Nada é apagado nem punido. Serve para testar no seu servidor antes de ligar de vez e ver se o filtro pegaria quem não devia.</li>
+<li><strong>Agindo:</strong> apaga a mensagem e aplica as punições de cada filtro.</li>
+</ul>
+<p>Cada filtro também tem o próprio <strong>Modo deste filtro</strong> (<strong>Observando</strong> ou <strong>Agindo</strong>), dentro do <strong>Ajustar</strong>. Assim você deixa um filtro agindo enquanto os outros observam. Quando os filtros estão em modos diferentes, escolher um modo lá em cima vale para todos. Sem nenhum filtro ligado, escolher <strong>Observando</strong> ou <strong>Agindo</strong> liga os cinco recomendados.</p>
+<h3 id="observando-por-padrao">Observando por padrão<a class="headerlink" href="#observando-por-padrao" title="Permanent link">¶</a></h3>
+<p>Os filtros já vêm ligados, em observação silenciosa. Num servidor que nunca salvou esta tela, o Delfus confere as mensagens com a configuração padrão e só <strong>conta</strong> o que teria feito: não apaga, não pune e não avisa ninguém, nem no chat nem por mensagem direta. O <a href="../automod-discord/">AutoMod do Discord</a> entra junto: o Delfus conta quem o AutoMod barrou, sem punir.</p>
+<p>Entram nove filtros. <strong>Palavras proibidas</strong> fica de fora, porque depende da sua lista. O filtro <strong>Links</strong> só olha o link disfarçado: sem a sua lista de sites, ele acusaria qualquer link. Mensagem editada não é conferida nesse modo. Moderadores e canais de ticket ficam de fora, como de costume.</p>
+<p>Na tela, o cartão <strong>Observando por padrão</strong> (com o selo <strong>Sem avisar ninguém</strong>) mostra <strong>O que ele teria feito nos últimos 7 dias</strong>: quantas vezes cada filtro teria agido. O Delfus guarda até 100 registros por dia em cada proteção, então, num dia muito movimentado, o número real pode ser maior. No começo aparece "Nada contado ainda": os números chegam conforme o servidor é usado. Cada filtro fechado também diz "Observando por padrão: só anota, sem avisar nem apagar."</p>
+<p>Em <strong>Quando quiser mudar</strong>, o cartão tem três caminhos:</p>
+<ul>
+<li><strong>Receber os avisos:</strong> escolha um canal, de preferência privado da equipe, e clique em <strong>Salvar e receber os avisos</strong>. Os filtros continuam sem apagar nem punir, mas a equipe recebe no canal um aviso a cada vez que o Delfus teria agido. Esse canal vira o <strong>Canal de registro</strong>, e o AutoMod do Discord passa a registrar lá também.</li>
+<li><strong>Passar a agir:</strong> os filtros passam a apagar as mensagens e a punir quem repete. Antes de gravar, o Delfus mostra a lista do que cada filtro vai fazer (<strong>Passar a agir?</strong>). O AutoMod do Discord continua observando por padrão até você mexer na aba dele.</li>
+<li><strong>Desligar a observação:</strong> o Delfus para de contar, e a tela deixa de mostrar o que ele teria feito. Dá para ligar de novo quando quiser.</li>
+</ul>
+<p>Se você mudar qualquer ajuste da tela e salvar, os filtros saem do padrão e passam a seguir o que você salvou. Para desfazer, use <strong>Voltar ao padrão</strong>, no fim da tela: ele apaga os seus ajustes (dos filtros e da ponte com o AutoMod do Discord) e o Delfus volta a só contar, sem avisar ninguém. Para usar os ajustes de novo, é preciso montá-los outra vez.</p>
+<p>Em <strong>Punições &gt; Defesas do bot</strong>, o que foi só contado aparece como <strong>Contado por padrão, sem avisar</strong>, separado do que você mandou observar e do que foi feito de verdade. O Delfus não guarda o texto das mensagens nessas contagens, e elas somem depois de 30 dias.</p>
+<h3 id="usar-o-recomendado">Usar o recomendado<a class="headerlink" href="#usar-o-recomendado" title="Permanent link">¶</a></h3>
+<p>Não sabe por onde começar? O botão <strong>Usar o recomendado</strong>, ao lado do título <strong>Filtros</strong>, liga de uma vez os cinco filtros que a maioria dos servidores usa:</p>
+<ul>
+<li><strong>Mensagens em sequência</strong> e <strong>Mensagem repetida</strong>, com castigo de 10 minutos a partir da 3ª vez;</li>
+<li><strong>Marcações em massa</strong>, com castigo de 10 minutos desde a 1ª vez;</li>
+<li><strong>Texto deformado</strong> e <strong>Anexos</strong> (programa para Windows), que só apagam.</li>
+</ul>
+<p>Antes de gravar, o Delfus pergunta como você quer:</p>
+<ul>
+<li><strong>Aplicar agora:</strong> os filtros passam a apagar e punir na hora.</li>
+<li><strong>Só observar por uma semana:</strong> nada é apagado nem punido. O Delfus avisa no canal de registro o que teria feito. Depois de uma semana, confira o registro e passe para <strong>Agindo</strong> os filtros que acertaram.</li>
+</ul>
+<p>Os filtros que você já tinha ligado ficam como estão. Enquanto os filtros observam por padrão, o botão não aparece: os caminhos ficam no cartão <strong>Observando por padrão</strong>. O botão fica travado se a tela tiver alteração não salva: salve ou use <strong>Descartar alterações</strong> antes.</p>
+<h3 id="o-automod-do-discord">O AutoMod do Discord<a class="headerlink" href="#o-automod-do-discord" title="Permanent link">¶</a></h3>
+<p>O Discord tem o próprio filtro, o AutoMod, que barra a mensagem <strong>antes</strong> de ela aparecer no canal e continua barrando mesmo com o Delfus fora do ar. Ele tem aba própria, <strong>Proteções &gt; AutoMod do Discord</strong>: lá o Delfus cria as regras no Discord por você (inclusive com a sua lista de <strong>Palavras proibidas</strong>) e pune quem o AutoMod barra várias vezes. Veja <a href="../automod-discord/">AutoMod do Discord</a>.</p>
+<p>O canal de registro, os cargos e canais de <strong>Quem fica de fora</strong> e o tempo de <strong>Esquecer as vezes depois de</strong> desta tela valem também para o AutoMod do Discord.</p>
+<h3 id="o-que-o-delfus-nao-faz">O que o Delfus não faz<a class="headerlink" href="#o-que-o-delfus-nao-faz" title="Permanent link">¶</a></h3>
+<ul>
+<li>Não vem com lista de palavras pronta. A lista é sua.</li>
+<li>Não guarda o texto das mensagens. Só um trecho de até 200 caracteres vai para o canal de registro do seu servidor.</li>
+<li>Não posta o registro no canal de sistema nem em canal que você não escolheu.</li>
+<li>Não pune quem está acima do cargo dele, nem quem tem cargo imune (veja <a href="../moderacao/">Moderação e punições</a>).</li>
+</ul>
+<h2 id="comandos">Comandos<a class="headerlink" href="#comandos" title="Permanent link">¶</a></h2>
+<p>Os filtros não têm comando de barra. Eles agem sozinhos sobre as mensagens, e toda a configuração fica no painel.</p>
+<h2 id="configuracao">Configuração<a class="headerlink" href="#configuracao" title="Permanent link">¶</a></h2>
+<p>Abra o <a href="https://admin.delfus.app">Dashboard</a> e vá em <strong>Proteções &gt; Mensagens</strong>. Ajuste e clique em <strong>Salvar alterações</strong> na barra do rodapé.</p>
+<p>Se você nunca salvou esta tela, os filtros já estão observando por padrão: contam o que fariam, sem apagar, punir nem avisar ninguém (veja <a href="#observando-por-padrao">Observando por padrão</a>). Nada é apagado nem punido até você escolher <strong>Passar a agir</strong> ou salvar algum filtro em <strong>Agindo</strong>.</p>
+<p>A tela tem estas partes:</p>
+<ul>
+<li><strong>Modo de Mensagens:</strong> <strong>Desligada</strong>, <strong>Observando</strong> ou <strong>Agindo</strong>, para todos os filtros.</li>
+<li><strong>Filtros:</strong> os dez filtros, com a contagem de quantos estão ligados e o botão <strong>Usar o recomendado</strong>.</li>
+<li><strong>Quem fica de fora de todos os filtros:</strong> <strong>Moderadores</strong> (quem pode gerenciar mensagens no servidor), <strong>Canais de ticket</strong> (conversas de atendimento abertas pelo Delfus) e os <strong>Cargos</strong> e <strong>Canais</strong> que você escolher. Bots e mensagens de sistema do Discord nunca são filtrados.</li>
+<li><strong>Avisos e registro:</strong><ul>
+<li><strong>Canal de registro:</strong> onde o Delfus conta quem caiu em qual filtro, com um trecho da mensagem. Sem canal aqui, o registro vai para o canal de alerta de <a href="../anti-raid/">Golpes em imagem</a>, se houver. Sem nenhum dos dois, não é postado em lugar nenhum e aparece só em <strong>Punições &gt; Defesas do bot</strong>. Sem canal escolhido, o botão <strong>Criar #delfus-logs</strong> cria um.</li>
+<li><strong>Avisar a pessoa no chat:</strong> uma linha marcando a pessoa, que some em 8 segundos. No máximo um aviso a cada 10 segundos por pessoa. Em <strong>Texto do aviso</strong> você troca a frase; em branco, o Delfus usa o texto padrão.</li>
+</ul>
+</li>
+<li><strong>Contagem das vezes:</strong> <strong>Esquecer as vezes depois de</strong>, de 5 minutos a 24 horas (1.440 minutos).</li>
+</ul>
+<p><strong>Em cada filtro</strong>, a chave liga e desliga, e o botão <strong>Ajustar</strong> abre:</p>
+<ul>
+<li><strong>Quando pega:</strong> os ajustes próprios do filtro (tabela acima).</li>
+<li><strong>Modo deste filtro:</strong> <strong>Observando</strong> ou <strong>Agindo</strong>.</li>
+<li><strong>Quem conta:</strong> <strong>Todo mundo</strong>, <strong>Quem chegou há pouco</strong> (você escolhe quantos dias) ou <strong>Quem não tem cargo</strong>.</li>
+<li><strong>Apagar a mensagem:</strong> desligue se quiser só punir ou só registrar.</li>
+<li><strong>Punição a cada vez.</strong></li>
+<li><strong>Canais fora deste filtro.</strong> Ex.: maiúsculas liberadas em #memes, links em #divulgação.</li>
+</ul>
+<p>Cada filtro fechado mostra um resumo do que está valendo, por exemplo: "5 mensagens em 5 s. Apaga; a partir da 3ª vez, castigo de 10 min."</p>
+<h3 id="defesas-do-bot">Defesas do bot<a class="headerlink" href="#defesas-do-bot" title="Permanent link">¶</a></h3>
+<p>Em <strong>Punições &gt; Defesas do bot</strong> você vê o que os filtros fizeram: o que foi apagado, quem foi punido, o que foi só observado e, em vermelho, quando o Delfus detectou mas <strong>não conseguiu</strong> apagar ou punir. A opção <strong>Só o que falhou</strong> mostra só esses casos. No canal de registro, o mesmo aparece como "Não consegui aplicar..." com o motivo (por exemplo, o cargo da pessoa está acima do cargo do Delfus).</p>
+<h2 id="exemplos">Exemplos<a class="headerlink" href="#exemplos" title="Permanent link">¶</a></h2>
+<div class="admonition example">
+<p class="admonition-title">Começar sem medo de errar</p>
+<p>Não precisa fazer nada: os filtros já começam observando. Para ver cada caso, clique em <strong>Receber os avisos</strong> e escolha um canal só da equipe. Uma semana depois, confira <strong>O que ele teria feito nos últimos 7 dias</strong> e o canal: se os filtros pegaram só quem devia, passe para <strong>Agindo</strong>.</p>
+</div>
+<div class="admonition example">
+<p class="admonition-title">Palavras proibidas antes de aparecerem</p>
+<p>Ligue <strong>Palavras proibidas</strong>, escreva a lista e salve. Na aba <strong>AutoMod do Discord</strong>, ligue a regra <strong>Palavras proibidas</strong>. Agora o Discord barra a palavra antes de ela aparecer, e o filtro do Delfus pega os disfarces que o Discord deixa passar.</p>
+</div>
+<div class="admonition example">
+<p class="admonition-title">Links só em um canal</p>
+<p>Ligue <strong>Links</strong> com <strong>Só passam os liberados</strong> e libere <code>youtube.com</code> e <code>twitch.tv</code>. Em <strong>Canais fora deste filtro</strong>, escolha #divulgação. Fora dali, só passam os sites liberados.</p>
+</div>
+<div class="admonition example">
+<p class="admonition-title">Rigor só com quem acabou de chegar</p>
+<p>No filtro <strong>Links</strong>, em <strong>Quem conta</strong>, escolha <strong>Quem chegou há pouco</strong> com 7 dias. Membros antigos postam links à vontade; contas novas, que costumam ser as de golpe, não.</p>
+</div>
+<h2 id="requisitos">Requisitos<a class="headerlink" href="#requisitos" title="Permanent link">¶</a></h2>
+<ul>
+<li><strong>Gerenciar Mensagens</strong> nos canais filtrados, para apagar.</li>
+<li><strong>Enviar Mensagens</strong> no canal de registro e nos canais onde o aviso aparece.</li>
+<li>A permissão de cada punição que você usar: <strong>Moderar Membros</strong> (castigo), <strong>Expulsar Membros</strong> e <strong>Banir Membros</strong>.</li>
+<li>O cargo do Delfus acima do cargo de quem ele vai punir.</li>
+</ul>
+<h2 id="perguntas-frequentes">Perguntas frequentes<a class="headerlink" href="#perguntas-frequentes" title="Permanent link">¶</a></h2>
+<h3 id="algum-filtro-vem-ligado">Algum filtro vem ligado?<a class="headerlink" href="#algum-filtro-vem-ligado" title="Permanent link">¶</a></h3>
+<p>Nove filtros vêm ligados, só observando: eles contam o que fariam, sem apagar, punir nem avisar ninguém. Nenhum apaga ou pune até você escolher <strong>Passar a agir</strong> ou salvar algum filtro em <strong>Agindo</strong>. Veja <a href="#observando-por-padrao">Observando por padrão</a>.</p>
+<h3 id="a-tela-diz-precisa-de-atencao-o-que-e-isso">A tela diz "Precisa de atenção". O que é isso?<a class="headerlink" href="#a-tela-diz-precisa-de-atencao-o-que-e-isso" title="Permanent link">¶</a></h3>
+<p>Os filtros de texto precisam que o Discord libere a leitura das mensagens para o Delfus. Enquanto essa liberação estiver em análise, a tela mostra o aviso. Você pode ligar e salvar agora: os filtros passam a valer sozinhos quando o Discord aprovar. Enquanto isso, o <a href="../automod-discord/">AutoMod do Discord</a> já barra palavras e spam, porque não depende dessa leitura.</p>
+<h3 id="os-moderadores-sao-filtrados">Os moderadores são filtrados?<a class="headerlink" href="#os-moderadores-sao-filtrados" title="Permanent link">¶</a></h3>
+<p>Não, se <strong>Moderadores</strong> estiver ligado em <strong>Quem fica de fora de todos os filtros</strong> (vem ligado). Moderador aqui é quem pode gerenciar mensagens no servidor.</p>
+<h3 id="qual-a-diferenca-entre-um-filtro-do-delfus-e-uma-regra-do-automod-do-discord">Qual a diferença entre um filtro do Delfus e uma regra do AutoMod do Discord?<a class="headerlink" href="#qual-a-diferenca-entre-um-filtro-do-delfus-e-uma-regra-do-automod-do-discord" title="Permanent link">¶</a></h3>
+<p>A regra do Discord barra a mensagem antes de ela aparecer, mesmo com o Delfus fora do ar, mas sozinha não pune mais forte quem repete. O filtro do Delfus apaga depois que a mensagem aparece, pega disfarces e pune em degraus. Juntos, um cobre o que o outro não faz.</p>
+<h3 id="uma-pessoa-repetiu-o-abuso-e-nao-foi-punida-por-que">Uma pessoa repetiu o abuso e não foi punida. Por quê?<a class="headerlink" href="#uma-pessoa-repetiu-o-abuso-e-nao-foi-punida-por-que" title="Permanent link">¶</a></h3>
+<p>Veja em <strong>Punições &gt; Defesas do bot</strong> com <strong>Só o que falhou</strong>. Os motivos mais comuns: o filtro está em <strong>Observando</strong>, não há punição marcada para aquela vez, a pessoa tem cargo imune ou o cargo dela está acima do cargo do Delfus.</p>
+<div class="admonition tip">
+<p class="admonition-title">Dica</p>
+<p>Comece observando. Uma semana de registro mostra o ritmo real do seu servidor e evita apagar a conversa animada de quem não fez nada de errado.</p>
+</div>
+<p>Veja também: <a href="../automod-discord/">AutoMod do Discord</a>, <a href="../anti-invite/">Anti-invite</a>, <a href="../modo-raid/">Modo raid</a>, <a href="../moderacao/">Moderação e punições</a>, <a href="../comandos-equipe/">Comandos da equipe</a>.</p>
+
+
+
+
+
+
+
+  
+    
+  
+  
+
+
+  <aside class="md-source-file">
+    
+      
+  <span class="md-source-file__fact">
+    <span class="md-icon" title="Última atualização">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
+    </span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="20 de dezembro de 2026 16:58:28 UTC"><span class="timeago" datetime="2026-12-20T16:58:28+00:00" locale="pt_BR"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="20 de dezembro de 2026 16:58:28 UTC">2026-12-20</span>
+  </span>
+
+    
+    
+    
+    
+  </aside>
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden="">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  Voltar para o topo
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Rodapé">
+        
+          
+          <a href="../comandos-equipe/" class="md-footer__link md-footer__link--prev" aria-label="Anterior: Comandos da equipe">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Anterior
+              </span>
+              <div class="md-ellipsis">
+                Comandos da equipe
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../automod-discord/" class="md-footer__link md-footer__link--next" aria-label="Próximo: AutoMod do Discord">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Próximo
+              </span>
+              <div class="md-ellipsis">
+                AutoMod do Discord
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © Delfus
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://discord.gg/mTjZg95UJV" target="_blank" rel="noopener" title="Servidor de Suporte" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M492.5 69.8c-.2-.3-.4-.6-.8-.7-38.1-17.5-78.4-30-119.7-37.1-.4-.1-.8 0-1.1.1s-.6.4-.8.8c-5.5 9.9-10.5 20.2-14.9 30.6-44.6-6.8-89.9-6.8-134.4 0-4.5-10.5-9.5-20.7-15.1-30.6-.2-.3-.5-.6-.8-.8s-.7-.2-1.1-.2C162.5 39 122.2 51.5 84.1 69c-.3.1-.6.4-.8.7C7.1 183.5-13.8 294.6-3.6 404.2c0 .3.1.5.2.8s.3.4.5.6c44.4 32.9 94 58 146.8 74.2.4.1.8.1 1.1 0s.7-.4.9-.7c11.3-15.4 21.4-31.8 30-48.8.1-.2.2-.5.2-.8s0-.5-.1-.8-.2-.5-.4-.6-.4-.3-.7-.4c-15.8-6.1-31.2-13.4-45.9-21.9-.3-.2-.5-.4-.7-.6s-.3-.6-.3-.9 0-.6.2-.9.3-.5.6-.7c3.1-2.3 6.2-4.7 9.1-7.1.3-.2.6-.4.9-.4s.7 0 1 .1c96.2 43.9 200.4 43.9 295.5 0 .3-.1.7-.2 1-.2s.7.2.9.4c2.9 2.4 6 4.9 9.1 7.2.2.2.4.4.6.7s.2.6.2.9-.1.6-.3.9-.4.5-.6.6c-14.7 8.6-30 15.9-45.9 21.8-.2.1-.5.2-.7.4s-.3.4-.4.7-.1.5-.1.8.1.5.2.8c8.8 17 18.8 33.3 30 48.8.2.3.6.6.9.7s.8.1 1.1 0c52.9-16.2 102.6-41.3 147.1-74.2.2-.2.4-.4.5-.6s.2-.5.2-.8c12.3-126.8-20.5-236.9-86.9-334.5zm-302 267.7c-29 0-52.8-26.6-52.8-59.2s23.4-59.2 52.8-59.2c29.7 0 53.3 26.8 52.8 59.2 0 32.7-23.4 59.2-52.8 59.2m195.4 0c-29 0-52.8-26.6-52.8-59.2s23.4-59.2 52.8-59.2c29.7 0 53.3 26.8 52.8 59.2 0 32.7-23.2 59.2-52.8 59.2"></path></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://delfus.app" target="_blank" rel="noopener" title="Site" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"></path></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://admin.delfus.app" target="_blank" rel="noopener" title="Dashboard" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M0 256a256 256 0 1 1 512 0 256 256 0 1 1-512 0m320 96c0-26.9-16.5-49.9-40-59.3V120c0-13.3-10.7-24-24-24s-24 10.7-24 24v172.7c-23.5 9.5-40 32.5-40 59.3 0 35.3 28.7 64 64 64s64-28.7 64-64M144 176a32 32 0 1 0 0-64 32 32 0 1 0 0 64m-16 80a32 32 0 1 0-64 0 32 32 0 1 0 64 0m288 32a32 32 0 1 0 0-64 32 32 0 1 0 0 64m-16-144a32 32 0 1 0-64 0 32 32 0 1 0 64 0"></path></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "mais 1 nesta p\u00e1gina", "search.result.more.other": "# mais nesta p\u00e1gina", "search.result.none": "Nenhum documento encontrado", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../js/timeago.min.js"></script>
+      
+        <script src="../../js/timeago_mkdocs_material.js"></script>
+      
+        <script src="../../javascripts/home-search.js"></script>
+      
+    
+  
+<script id="init-glightbox">document.querySelectorAll('.glightbox').forEach(function(element) {
+    try {
+        var img = element.querySelector('img');
+        if (img) {
+            const imageSrc = img.dataset.src || img.src;
+            if (imageSrc) {
+                element.setAttribute('href', imageSrc);
+            } else {
+                console.log('No img element with src or data-src attribute found');
+            }
+        } else {
+            console.log('No img element found');
+        }
+    } catch (error) {
+        console.log('Error:', error);
+    }
+});
+const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>

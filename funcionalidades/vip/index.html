@@ -22,7 +22,7 @@
       
       
       <link rel="icon" href="../../assets/favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
   
@@ -56,7 +56,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -131,7 +131,7 @@
         "url": "https://docs.delfus.app/funcionalidades/vip/",
         "image": "https://docs.delfus.app/assets/og/funcionalidades-vip.jpg",
         "inLanguage": "pt-BR",
-        "dateModified": "2026-08-08",
+        "dateModified": "2026-12-20",
         "isPartOf": { "@id": "https://docs.delfus.app/#website" },
         "author": { "@id": "https://docs.delfus.app/#organization" },
         "publisher": { "@id": "https://docs.delfus.app/#organization" }
@@ -140,7 +140,7 @@
   }
   </script>
   
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Um membro pode usar o mesmo código duas vezes?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Cada pessoa resgata um código só uma vez. Mas o mesmo código pode ser usado por vários membros, até bater o limite de usos que você definiu."}}, {"@type": "Question", "name": "E se o membro já tem VIP e resgata outro código?", "acceptedAnswer": {"@type": "Answer", "text": "Se for de um nível mais alto, vira upgrade. Se for do mesmo nível ou menor, o bot soma os dias ao VIP atual (com a extensão habilitada, que é o padrão)."}}, {"@type": "Question", "name": "Tirei o cargo VIP de alguém na mão. O bot devolve?", "acceptedAnswer": {"@type": "Answer", "text": "Devolve. A cada 6 horas ele confere e restaura cargos VIP que sumiram. É só esperar o próximo ciclo."}}, {"@type": "Question", "name": "Posso apagar um nível que ainda tem assinantes?", "acceptedAnswer": {"@type": "Answer", "text": "Não. O bot bloqueia enquanto houver VIP ativo naquele nível. Espere os VIPs expirarem ou remova-os antes.\n\nDica\nCódigos podem ter validade própria, separada da duração do VIP. Use isso em promoções: duracao:30d expira:7d cria um código que dá 30 dias de VIP, mas só pode ser resgatado nos próximos 7 dias. Se você não escolher um código, o bot gera um automático no formato VIP-XXXXXX.\n\nVeja também: Recompensas de boost, Famílias, Correio elegante."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Um membro pode usar o mesmo código duas vezes?", "acceptedAnswer": {"@type": "Answer", "text": "Não. Cada pessoa resgata um código só uma vez. Mas o mesmo código pode ser usado por vários membros, até bater o limite de usos que você definiu."}}, {"@type": "Question", "name": "E se o membro já tem VIP e resgata outro código?", "acceptedAnswer": {"@type": "Answer", "text": "Se for de um nível mais alto, vira upgrade. Se for do mesmo nível ou menor, o bot soma os dias ao VIP atual (com a extensão habilitada, que é o padrão)."}}, {"@type": "Question", "name": "Tirei o cargo VIP de alguém na mão. O bot devolve?", "acceptedAnswer": {"@type": "Answer", "text": "Devolve. A cada 6 horas ele confere e restaura cargos VIP que sumiram. É só esperar o próximo ciclo."}}, {"@type": "Question", "name": "Como sei qual código uma pessoa usou?", "acceptedAnswer": {"@type": "Answer", "text": "Em VIP > VIPs ativos, a nota do código aparece ao lado de quem resgatou. Se você ligou o canal de registro dos códigos, cada resgate também aparece lá com o número do código."}}, {"@type": "Question", "name": "Por que o registro não mostra o código?", "acceptedAnswer": {"@type": "Answer", "text": "Por segurança. Quem lê o canal não consegue copiar um código ainda válido. O registro mostra o número do código, e o código completo fica só na lista de Códigos do painel."}}, {"@type": "Question", "name": "Posso apagar um nível que ainda tem assinantes?", "acceptedAnswer": {"@type": "Answer", "text": "Não. O bot bloqueia enquanto houver VIP ativo naquele nível. Espere os VIPs expirarem ou remova-os antes.\n\nDica\nCódigos podem ter validade própria, separada da duração do VIP. Use isso em promoções: duracao:30d expira:7d cria um código que dá 30 dias de VIP, mas só pode ser resgatado nos próximos 7 dias. Se você não escolher um código, o bot gera um automático no formato VIP-XXXXXX.\n\nVeja também: Recompensas de boost, Famílias, Correio elegante."}}]}</script>
   
   
 
@@ -760,6 +760,90 @@
   
   
     <li class="md-nav__item">
+      <a href="../comandos-equipe/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comandos da equipe
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../filtros-mensagem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Filtros de mensagem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../automod-discord/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AutoMod do Discord
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../anti-raid/" class="md-nav__link">
         
   
@@ -768,6 +852,34 @@
     
   
     Anti-raid
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modo-raid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modo raid
   
 
     
@@ -824,6 +936,34 @@
     
   
     Honeypot
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../equipe-invadida/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Anti-nuke
   
 
     
@@ -1230,6 +1370,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Configuração">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nota-no-codigo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nota no código
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#canal-de-registro-dos-codigos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Canal de registro dos códigos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1293,6 +1461,28 @@
     <span class="md-ellipsis">
       
         Tirei o cargo VIP de alguém na mão. O bot devolve?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#como-sei-qual-codigo-uma-pessoa-usou" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Como sei qual código uma pessoa usou?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#por-que-o-registro-nao-mostra-o-codigo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Por que o registro não mostra o código?
       
     </span>
   </a>
@@ -1450,6 +1640,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../sequencia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sequência
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../eventos-drops/" class="md-nav__link">
         
   
@@ -1486,6 +1704,34 @@
     
   
     Mensagens e embeds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../alertas-sociais/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Alertas sociais
   
 
     
@@ -1745,6 +1991,90 @@
     
   
     Gestão de equipe
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tickets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tickets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../formularios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formulários
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../recrutamento/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Montar um recrutamento
   
 
     
@@ -2179,6 +2509,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Configuração">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nota-no-codigo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nota no código
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#canal-de-registro-dos-codigos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Canal de registro dos códigos
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2242,6 +2600,28 @@
     <span class="md-ellipsis">
       
         Tirei o cargo VIP de alguém na mão. O bot devolve?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#como-sei-qual-codigo-uma-pessoa-usou" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Como sei qual código uma pessoa usou?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#por-que-o-registro-nao-mostra-o-codigo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Por que o registro não mostra o código?
       
     </span>
   </a>
@@ -2370,7 +2750,7 @@
 </tr>
 <tr>
 <td><code>/vip-admin code create</code></td>
-<td>Gera um código: nível, duração, máximo de usos e validade opcional.</td>
+<td>Gera um código: nível, duração, máximo de usos, validade opcional e uma <code>nota</code> opcional para a equipe.</td>
 </tr>
 <tr>
 <td><code>/vip-admin code list</code> / <code>delete</code></td>
@@ -2407,6 +2787,29 @@
 <p class="admonition-title">Bom saber</p>
 <p>Cada servidor pode ter até 10 níveis, 20 benefícios por nível e 100 códigos ativos. Detalhe das DMs: se o membro está com as mensagens do servidor fechadas, o aviso não chega, mas o VIP ativa normalmente.</p>
 </div>
+<h3 id="nota-no-codigo">Nota no código<a class="headerlink" href="#nota-no-codigo" title="Permanent link">¶</a></h3>
+<p>Ao gerar um código, escreva uma nota curta para a equipe lembrar de onde ele veio, como "pago em dinheiro: R$ 2" ou "sorteio de junho".</p>
+<ul>
+<li>No painel: em <strong>VIP &gt; Códigos</strong>, clique em <strong>Novo Código</strong> e preencha <strong>Nota (opcional)</strong>. Vale para código único e para lote.</li>
+<li>No Discord: use a opção <code>nota</code> do <code>/vip-admin code create</code>.</li>
+</ul>
+<p>A nota tem até 200 caracteres. Ela aparece embaixo do código na lista de <strong>Códigos</strong> e, em <strong>VIPs ativos</strong>, ao lado de quem resgatou aquele código. Também vai para o canal de registro dos códigos, se você escolher um.</p>
+<p>A nota não aparece no aviso público de VIP ativado, que continua igual. Não escreva na nota o próprio código, documento, endereço nem outro dado pessoal do membro.</p>
+<h3 id="canal-de-registro-dos-codigos">Canal de registro dos códigos<a class="headerlink" href="#canal-de-registro-dos-codigos" title="Permanent link">¶</a></h3>
+<p>Escolha um canal que só a equipe vê, e o bot anota ali cada código criado e cada código resgatado:</p>
+<ul>
+<li><strong>Código VIP criado:</strong> quem criou, plano, duração, usos, validade, o número do código e a nota.</li>
+<li><strong>Código VIP resgatado:</strong> quem resgatou, plano, até quando vai o VIP, o número do código, a nota e quantos usos sobram.</li>
+</ul>
+<p>O código em si nunca aparece no registro, nem em parte. O registro cita só o <strong>número</strong> do código (por exemplo, "nº 12"). Esse número aparece ao lado de cada código na lista de <strong>Códigos</strong> do painel, então dá para achar qual foi.</p>
+<p>Para ligar:</p>
+<ol>
+<li>No <a href="https://admin.delfus.app">Dashboard</a>, abra <strong>VIP &gt; Configuração</strong>.</li>
+<li>Em <strong>Canal de registro dos códigos</strong>, escolha o canal.</li>
+<li>Clique em <strong>Salvar canal de registro</strong>. Esse campo tem o próprio botão de salvar.</li>
+</ol>
+<p>Se o canal escolhido estiver aberto para todo mundo, o painel avisa: a nota de cada código apareceria para os membros. Escolha um canal só da equipe ou, no Discord, tire de @everyone a permissão "Ver canal". Para parar de registrar, clique em <strong>Não registrar</strong> e salve.</p>
+<p>Sem esse canal, nada muda no servidor: o bot não posta registro nenhum. O bot precisa poder ver o canal e enviar mensagens nele.</p>
 <h2 id="exemplos">Exemplos<a class="headerlink" href="#exemplos" title="Permanent link">¶</a></h2>
 <div class="admonition example">
 <p class="admonition-title">Vender um plano mensal</p>
@@ -2435,6 +2838,10 @@
 <p>Se for de um nível mais alto, vira upgrade. Se for do mesmo nível ou menor, o bot soma os dias ao VIP atual (com a extensão habilitada, que é o padrão).</p>
 <h3 id="tirei-o-cargo-vip-de-alguem-na-mao-o-bot-devolve">Tirei o cargo VIP de alguém na mão. O bot devolve?<a class="headerlink" href="#tirei-o-cargo-vip-de-alguem-na-mao-o-bot-devolve" title="Permanent link">¶</a></h3>
 <p>Devolve. A cada 6 horas ele confere e restaura cargos VIP que sumiram. É só esperar o próximo ciclo.</p>
+<h3 id="como-sei-qual-codigo-uma-pessoa-usou">Como sei qual código uma pessoa usou?<a class="headerlink" href="#como-sei-qual-codigo-uma-pessoa-usou" title="Permanent link">¶</a></h3>
+<p>Em <strong>VIP &gt; VIPs ativos</strong>, a nota do código aparece ao lado de quem resgatou. Se você ligou o canal de registro dos códigos, cada resgate também aparece lá com o número do código.</p>
+<h3 id="por-que-o-registro-nao-mostra-o-codigo">Por que o registro não mostra o código?<a class="headerlink" href="#por-que-o-registro-nao-mostra-o-codigo" title="Permanent link">¶</a></h3>
+<p>Por segurança. Quem lê o canal não consegue copiar um código ainda válido. O registro mostra o número do código, e o código completo fica só na lista de <strong>Códigos</strong> do painel.</p>
 <h3 id="posso-apagar-um-nivel-que-ainda-tem-assinantes">Posso apagar um nível que ainda tem assinantes?<a class="headerlink" href="#posso-apagar-um-nivel-que-ainda-tem-assinantes" title="Permanent link">¶</a></h3>
 <p>Não. O bot bloqueia enquanto houver VIP ativo naquele nível. Espere os VIPs expirarem ou remova-os antes.</p>
 <div class="admonition tip">
@@ -2462,7 +2869,7 @@
     <span class="md-icon" title="Última atualização">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="8 de agosto de 2026 05:42:06 UTC"><span class="timeago" datetime="2026-08-08T05:42:06+00:00" locale="pt_BR"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="8 de agosto de 2026 05:42:06 UTC">2026-08-08</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="20 de dezembro de 2026 16:58:28 UTC"><span class="timeago" datetime="2026-12-20T16:58:28+00:00" locale="pt_BR"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="20 de dezembro de 2026 16:58:28 UTC">2026-12-20</span>
   </span>
 
     

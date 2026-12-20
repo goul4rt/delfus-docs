@@ -111,6 +111,122 @@ A mensagem de boas-vindas enviada quando o bot entra traz um menu 🌐 Ver em ou
 
 ---
 
+<!-- funcionalidades/alertas-sociais.md -->
+
+# Alertas sociais
+
+O Delfus avisa num canal do seu servidor Discord quando uma fonte que você segue publica algo novo: vídeo no YouTube, post no Bluesky, post num subreddit, episódio de podcast ou item de qualquer feed RSS. O aviso sai com título, link e imagem, no formato padrão ou numa mensagem montada por você.
+
+## Como funciona
+
+Você cria um alerta por fonte: escolhe a plataforma, diz quem seguir e o canal onde o aviso cai. A cada 10 minutos, mais ou menos, o Delfus confere se a fonte publicou algo novo e posta o aviso.
+
+As fontes disponíveis:
+
+| Fonte | O que você informa | Quando avisa |
+| --- | --- | --- |
+| **YouTube** | `youtube.com/@canal`, `@handle` ou o link de um vídeo do canal | Vídeo novo no canal |
+| **Bluesky** | O handle (ex.: `fulano.bsky.social`) | Post novo da pessoa |
+| **Reddit** | O nome do subreddit (ex.: `discordapp`) | Post novo no subreddit |
+| **Podcast** | A URL do feed do podcast | Episódio novo |
+| **RSS** | A URL de qualquer feed RSS ou Atom | Item novo no feed |
+
+X (Twitter), Instagram e Kick aparecem como "ainda não disponíveis". Dá para clicar e pedir para ser avisado quando chegarem.
+
+Quando você cria o alerta, o Delfus anota o que a fonte já tinha publicado e não posta nada disso. Só o que sair depois vira aviso.
+
+### A imagem do aviso
+
+O aviso mostra a imagem do que foi publicado:
+
+- **YouTube:** a capa do vídeo.
+- **Bluesky:** a foto do post. Se o post tem vídeo, a capa do vídeo. Se tem várias fotos, a primeira. Se tem um link com cartão, a imagem do cartão. Se cita outro post e traz uma foto própria, a foto do próprio post, nunca a do post citado.
+
+O post do Bluesky sai **sem imagem** quando:
+
+- é só texto, ou só cita outro post;
+- foi apagado antes de o Delfus buscar a imagem;
+- o post ou a conta está marcado como conteúdo sensível (adulto, nudez, violência) ou a conta só mostra posts para quem tem login.
+
+Nesses casos o aviso sai normalmente, só sem a imagem. Se o Bluesky demorar a responder, o aviso também sai sem imagem, para não atrasar os outros.
+
+### Mensagem padrão ou personalizada
+
+Com **Mensagem personalizada** desligada, o Delfus posta o aviso padrão: canal, título, link e a imagem do vídeo ou do post. Nesse modo, o campo **Imagem de capa (opcional)** troca a imagem do vídeo ou do post por uma imagem fixa sua, como um banner.
+
+Ligando **Mensagem personalizada**, você monta o aviso do seu jeito, com texto, embeds e botões, e usa variáveis que o Delfus troca pelos dados de cada publicação:
+
+| Variável | Vira |
+| --- | --- |
+| `{{videoTitle}}` | Título do vídeo ou post |
+| `{{videoUrl}}` | Link do vídeo ou post |
+| `{{videoDescription}}` | Descrição do vídeo ou post |
+| `{{videoThumbnail}}` | Imagem do post: capa do vídeo no YouTube; no Bluesky, a foto, a capa do vídeo ou a imagem do link |
+| `{{channelName}}` | Nome do canal ou da fonte |
+| `{{channelUrl}}` | Link do canal ou da fonte |
+
+Use `{{videoThumbnail}}` como imagem do embed. O modelo inicial da mensagem personalizada já vem assim. Quando a publicação não tem imagem, o Delfus tira o espaço da imagem e posta o resto da mensagem.
+
+Para mencionar um cargo no aviso, use o botão de cargo no texto da mensagem.
+
+## Comandos
+
+Os alertas sociais são configurados só pelo painel. Não há comando no Discord.
+
+## Configuração
+
+No [Dashboard](https://admin.delfus.app), vá em **Engajamento › Alertas sociais**.
+
+1. Clique em **Novo alerta** (no primeiro alerta, a escolha da fonte já aparece na tela).
+2. Escolha a fonte: **YouTube**, **Reddit**, **Bluesky**, **Podcast** ou **RSS**.
+3. Preencha o campo da fonte, como **Handle do Bluesky** ou **Canal do YouTube**.
+4. Em **Canal de destino**, escolha onde o aviso cai.
+5. Se quiser ver como fica, use **Enviar alerta de teste**. A amostra aparece no canal e some em 2 minutos.
+6. Decida entre o aviso padrão (com **Imagem de capa** opcional) e a **Mensagem personalizada**.
+7. Deixe **Alerta ativado** ligado e clique em **Salvar alerta**.
+
+A lista mostra cada alerta com **Fonte**, **Feed**, **Canal**, **Banner** e **Ativado**. Dá para ligar e desligar pela chave da linha, editar ou excluir.
+
+## Exemplos
+
+!!! example "Post do Bluesky com foto"
+    Crie um alerta **Bluesky** com o handle da sua comunidade e o canal `#novidades`, com o aviso padrão. Quando sair um post com foto, o aviso chega com o texto, o link e a foto. Um post só de texto chega sem imagem.
+
+!!! example "Aviso personalizado com a imagem do post"
+    Ligue **Mensagem personalizada**, escreva no texto `📢 {{channelName}} postou!` e, no embed, ponha `{{videoTitle}}` no título, `{{videoUrl}}` no link e `{{videoThumbnail}}` na imagem. Cada post do Bluesky ou vídeo do YouTube aparece com a imagem dele.
+
+!!! example "Banner fixo em vez da capa"
+    Para todo aviso sair com a mesma arte, deixe a mensagem personalizada desligada e cole a URL do banner em **Imagem de capa**. Ela substitui a imagem do vídeo ou do post.
+
+## Requisitos
+
+No canal de destino, o Delfus precisa de **Ver canal**, **Enviar mensagens** e **Inserir links** (para o aviso sair com imagem e embed). A fonte precisa ser pública: perfil do Bluesky que só mostra posts com login não funciona.
+
+## Perguntas frequentes
+
+### Postei agora e o aviso não saiu. Por quê?
+O Delfus confere as fontes a cada 10 minutos, mais ou menos. Espere um pouco. Confira também se o alerta está ativado e se o Delfus pode escrever no canal.
+
+### Criei o alerta e ele não postou os vídeos antigos. É normal?
+É. Ao criar o alerta, o Delfus só marca o que já existia. Os avisos começam a partir da próxima publicação.
+
+### O post do Bluesky tinha foto, mas o aviso saiu sem. O que houve?
+Pode ser conteúdo marcado como sensível, post apagado logo depois de publicado ou o Bluesky demorando a responder naquela hora. O aviso sai mesmo assim, só sem a imagem.
+
+### A imagem funciona no Reddit e no podcast?
+A variável `{{videoThumbnail}}` traz imagem no YouTube e no Bluesky. Nas outras fontes ela fica vazia, e o Delfus posta o aviso sem imagem. Se quiser uma imagem fixa, use **Imagem de capa** no aviso padrão.
+
+### O Delfus posta publicações antigas que apareceram atrasadas no feed?
+Não. O que tem mais de 48 horas na hora de postar é ignorado. Isso evita uma enxurrada de avisos velhos, por exemplo depois de o bot ficar fora do ar.
+
+!!! tip "Dica"
+    Antes de salvar, use **Enviar alerta de teste**. Você vê o formato do aviso no canal real sem esperar a próxima publicação.
+
+Veja também: [Mensagens e embeds](mensagens.md), [Automações de canal](automacoes.md).
+
+
+---
+
 <!-- funcionalidades/analise.md -->
 
 # Análise e insights
@@ -409,9 +525,13 @@ Você não precisa dizer ao bot quais convites são seus. Ele monta a lista sozi
 Na violação, o bot faz quatro coisas independentes. Se uma falhar, as outras seguem:
 
 1. **Apaga a mensagem** com o convite.
-2. **Avisa no canal** (opcional, ligado por padrão) marcando o autor. O aviso some sozinho em ~8 segundos.
-3. **Registra um log** no canal que você escolher, com embed detalhado: quem foi, em qual canal, a ação aplicada e os códigos detectados.
+2. **Avisa no canal** (opcional) marcando o autor. O aviso some sozinho em ~8 segundos.
+3. **Registra** no canal de registro que você escolher, com embed detalhado: quem foi, em qual canal, a ação aplicada e os códigos detectados.
 4. **Pune o membro** conforme você configurou: nada, advertência, silêncio temporário, expulsão ou banimento.
+
+### Rajada de convites
+
+O filtro vale também no meio de uma rajada: se alguém cola dezenas de convites seguidos, todos são apagados. Para não virar spam de moderação, depois da primeira violação o Delfus passa 10 segundos só apagando os convites seguintes da mesma pessoa. Resultado: uma punição, um aviso no canal e um registro, não um para cada mensagem.
 
 ## Comandos
 
@@ -419,18 +539,16 @@ Não há comando de barra. O Anti-invite roda 100% automático e todos os ajuste
 
 ## Configuração
 
-Configure pelo painel em [admin.delfus.app](https://admin.delfus.app), na seção **Anti-invite**. As opções principais:
+Configure pelo painel em [admin.delfus.app](https://admin.delfus.app), em **Proteções > Convites**. Ajuste e clique em **Salvar**.
 
-- **Ativar/desativar:** liga ou desliga o módulo. Vem desligado por padrão.
-- **Permitir convites do próprio servidor:** ligado por padrão, libera seus links e a URL personalizada. Desligue pra bloquear **qualquer** convite, inclusive os seus.
-- **Canais liberados:** canais onde o módulo nunca atua. Útil pra áreas de divulgação ou parcerias.
-- **Cargos liberados:** membros com qualquer um desses cargos ficam isentos. Bom pra equipe e parceiros oficiais.
-- **Ação na violação:** o que fazer com quem manda convite proibido: `none` (só apaga), `warn`, `mute`, `kick` ou `ban`.
-- **Duração do silêncio:** em segundos, quando a ação é `mute`. De 1 segundo até 28 dias (limite do Discord). Sem definir, o padrão é 10 minutos.
-- **Motivo:** texto livre (até 500 caracteres) usado na punição e no aviso.
-- **Avisar no canal:** liga/desliga o aviso público ao autor. Ligado por padrão.
-- **Texto do aviso:** mensagem personalizada (até 2.000 caracteres). Em branco, usa um texto padrão.
-- **Canal de logs:** onde cada remoção fica registrada. Opcional.
+- **Modo de Convites:** **Desligada** (convites de outros servidores ficam no chat) ou **Agindo** (apaga o convite de outro servidor na hora). Vem desligado.
+- **Além de apagar:** o convite é sempre apagado; aqui você escolhe se quem mandou também leva uma punição: **Só apagar o convite (recomendado)**, **Apagar e dar um aviso (advertência)**, **Apagar e silenciar**, **Apagar e expulsar** ou **Apagar e banir**. No silêncio, escolha o tempo em **Silenciar por** (até 28 dias; sem definir, 10 minutos). O **Motivo** (até 500 caracteres) vai na mensagem privada para o membro e no registro.
+- **Quem fica de fora:**
+    - **Cargos liberados:** quem tem um desses cargos pode mandar convite. Bom para equipe e parceiros oficiais.
+    - **Canais liberados:** canais onde convite pode. Útil para áreas de divulgação ou parcerias.
+    - **Liberar convites deste servidor:** ligado por padrão, libera seus links e a URL personalizada. Desligado, até convite daqui é apagado.
+- **Aviso no chat:** **Avisar quem mandou no canal** liga o recado público ao autor, que some em 8 segundos. Em **Recado** (até 2.000 caracteres) você troca o texto; em branco, usa o recado padrão. A marcação de quem mandou entra sozinha.
+- **Registro:** o **Canal de registro**, onde cada convite apagado fica anotado. Em branco, não anota.
 
 !!! note "Aplica na hora"
     Depois de salvar, a configuração vai pro bot automaticamente. Não precisa reiniciar nada.
@@ -443,30 +561,30 @@ Configure pelo painel em [admin.delfus.app](https://admin.delfus.app), na seçã
 ## Exemplos
 
 !!! example "Bloquear concorrentes, mas liberar seus próprios links"
-    Ative o módulo, mantenha "permitir convites do próprio servidor" **ligado** e escolha `mute` com 600 segundos.
+    Escolha **Agindo**, mantenha **Liberar convites deste servidor** ligado e, em **Além de apagar**, escolha **Apagar e silenciar** por 10 minutos.
 
     Resultado: seus membros compartilham links do seu servidor à vontade, mas qualquer `discord.gg` de fora é apagado e o autor fica 10 minutos de castigo.
 
 !!! example "Tolerância zero, exceto num canal"
-    Ative o módulo, **desligue** "permitir convites do próprio servidor" e adicione o canal de parcerias aos canais liberados.
+    Escolha **Agindo**, **desligue** **Liberar convites deste servidor** e adicione o canal de parcerias aos **Canais liberados**.
 
     Agora nenhum convite passa em lugar nenhum, só naquele canal onde a equipe divulga.
 
 !!! example "Moderação suave, só pra acompanhar"
-    Use a ação `none`, mantenha o aviso ligado com um texto educado e configure um canal de logs.
+    Deixe **Só apagar o convite (recomendado)**, mantenha **Avisar quem mandou no canal** ligado com um recado educado e escolha um **Canal de registro**.
 
     O bot apaga os convites externos, avisa o autor de forma amigável e guarda o histórico pra equipe, sem punir ninguém.
 
 ## Perguntas frequentes
 
 ### Os convites do meu próprio servidor são apagados?
-Não, desde que "permitir convites do próprio servidor" esteja ligado (o padrão). O bot reconhece seus links e sua URL personalizada como internos. Se desligar, tudo é removido, inclusive os seus.
+Não, desde que **Liberar convites deste servidor** esteja ligado (o padrão). O bot reconhece seus links e sua URL personalizada como internos. Se desligar, tudo é removido, inclusive os seus.
 
 ### A equipe de moderação também é afetada?
 Não, se você colocar os cargos da equipe nos **cargos liberados**. Quem tem um cargo liberado é ignorado pelo Anti-invite. O mesmo vale pra canais inteiros, via **canais liberados**.
 
 ### Por que o aviso no canal some sozinho?
-É de propósito. O aviso marcando o autor some em ~8 segundos pra não acumular mensagens de moderação no chat. Pra registro permanente, use um **canal de logs**.
+É de propósito. O aviso marcando o autor some em ~8 segundos pra não acumular mensagens de moderação no chat. Pra registro permanente, use um **Canal de registro**.
 
 ### O bot pega convites com `https://`, `www` ou em maiúsculas?
 Pega tudo. Reconhece `discord.gg`, `discord.com/invite` e `discordapp.com/invite`, com ou sem `https://` e `www.`, sem ligar pra maiúsculas ou minúsculas.
@@ -474,7 +592,7 @@ Pega tudo. Reconhece `discord.gg`, `discord.com/invite` e `discordapp.com/invite
 !!! tip "Dica"
     Combine as duas listas: **cargos liberados** pra equipe e parceiros oficiais, **canais liberados** pra áreas de divulgação. Você bloqueia convites externos no servidor inteiro sem atrapalhar quem precisa compartilhar links.
 
-Veja também: [Anti-raid](anti-raid.md), [Honeypot](honeypot.md), [Encurtador de links](links.md).
+Veja também: [Anti-raid](anti-raid.md), [Filtros de mensagem](filtros-mensagem.md), [Honeypot](honeypot.md), [Encurtador de links](links.md).
 
 
 ---
@@ -484,6 +602,8 @@ Veja também: [Anti-raid](anti-raid.md), [Honeypot](honeypot.md), [Encurtador de
 # Anti-raid
 
 O Anti-raid do Delfus bloqueia ataques de golpe em massa: dezenas de contas despejando a mesma arte ("sorteio do MrBeast", "código promocional de crypto", "resgate seu prêmio em USDT") em vários canais do seu servidor Discord. Ele detecta, apaga a mensagem, pune o autor, limpa o rastro e avisa a moderação. Automático, em segundos.
+
+No painel, ele se chama **Golpes em imagem** e fica em **Proteções > Golpes em imagem**. Não confunda com o [Modo raid](modo-raid.md): o anti-raid olha as **mensagens** (golpe em imagem e spam de imagens), e o modo raid olha as **entradas** no servidor, pausando convites e protegendo canais enquanto a onda de contas dura.
 
 ![Configuração do anti-raid no painel do Delfus](../assets/dashboard/anti-raid.webp){ .dx-shot width="1200" height="1227" fetchpriority=high }
 
@@ -495,19 +615,21 @@ Quando alguém posta uma mensagem com imagem num servidor com o Anti-raid ligado
 
 São três:
 
-- **Reincidência.** Ao punir alguém, o bot marca a pessoa como golpista por alguns minutos. Nesse tempo, tudo que ela postar é apagado na hora, sem reanálise. Evita que ela continue espalhando durante a punição.
-- **Velocidade.** Se a mesma pessoa joga imagens em vários canais em poucos segundos, ou se um monte de contas novas posta junto, o bot trata como ataque (detalhes abaixo).
-- **Imagem conhecida.** A camada principal. O bot calcula uma impressão digital visual da imagem e compara com uma base de golpes conhecidos. Se bater, é ataque.
+- **Reincidência.** Ao pegar alguém, o bot marca a pessoa como golpista por alguns minutos. Nesse tempo, as próximas imagens dela são apagadas na hora, sem reanálise. Evita que ela continue espalhando durante a punição.
+- **Spam de imagens.** Se a mesma pessoa posta imagem em vários canais em poucos segundos, o bot trata como ataque (detalhes abaixo). Vem desligado.
+- **Imagem conhecida.** A camada principal. O bot compara a imagem com prints de golpes que já circularam. Se bater, é golpe.
+
+Na tela, **O que ele pega** lista os golpes que ele reconhece: **Sorteio falso do MrBeast**, **Cripto e airdrop**, **Cassino com código promocional**, **QR code de golpe** e **Nitro falso**.
 
 !!! example "Exemplo"
     Alguém entra no servidor e posta um print de "sorteio oficial do MrBeast: resgate seus 5 BTC". O Delfus reconhece a arte do golpe, apaga a mensagem na hora e bane o autor, antes que mais alguém clique no link.
 
-### Velocidade: flood e enxame
+### Spam de imagens e várias contas pegas
 
-Com a checagem de velocidade ligada, o bot mede o ritmo de envio numa janela curta e reage a dois cenários:
+Com **Spam de imagens** ligado, o bot mede o ritmo de envio numa janela curta e reage a dois cenários:
 
-- **Uma pessoa floodando vários canais.** Se a mesma conta espalha imagens por vários canais distintos em poucos segundos, é ataque confirmado. Aqui a punição é sempre ban, independente do que você configurou.
-- **Enxame de contas novas.** Se várias contas recém-chegadas começam a postar imagens ao mesmo tempo, o bot pisa no freio com cuidado: liga o modo lento no canal e chama a moderação. Ele nunca bane em massa nesse caso, só desacelera e pede revisão.
+- **Uma pessoa espalhando imagens.** Se a mesma conta posta imagem em vários canais diferentes em poucos segundos, que é como contas de spam agem, é ataque. Você escolhe o que acontece com ela e se o bot limpa o que ela mandou. Só mensagens com imagem contam: spam de texto fica com os [Filtros de mensagem](filtros-mensagem.md).
+- **Várias contas pegas.** Quando contas diferentes são pegas (por golpe ou spam) em 10 minutos, o bot pisa no freio com cuidado: liga o modo lento no canal e chama a moderação. Ninguém é punido por isso. Se o [Modo raid](modo-raid.md) estiver com **Enxame de golpes** ligado, ele liga junto.
 
 ### Aprendizado contínuo
 
@@ -525,8 +647,8 @@ Ao reconhecer o padrão, ele memoriza a arte para sempre. A primeira mensagem co
 Assim que qualquer camada confirma o golpe, o bot, em sequência:
 
 1. **Apaga** a mensagem.
-2. **Marca o autor como golpista por alguns minutos**, para apagar tudo que ele postar nesse intervalo.
-3. **Aplica a punição** configurada: advertir, silenciar, expulsar ou banir.
+2. **Marca o autor como golpista por alguns minutos**, para apagar o que ele postar nesse intervalo.
+3. **Aplica a punição** configurada, se a proteção estiver em **Agindo**: advertir, silenciar, expulsar ou banir. Em **Avisando**, ninguém é punido.
 4. **Avisa o canal de moderação**: qual módulo disparou, quem foi punido, qual ação e o motivo.
 5. **Limpa o rastro**: varre os canais e apaga tudo que aquele usuário postou nos últimos 10 minutos.
 
@@ -539,45 +661,47 @@ O Anti-raid não tem comandos de barra. Ele age sozinho sobre as mensagens dos c
 
 ## Configuração
 
-Tudo pelo Dashboard, em [admin.delfus.app](https://admin.delfus.app), na seção **Anti-Raid**. Selecione o servidor, ajuste as opções e clique em **Salvar**. Para desligar tudo de uma vez, use **Remover Anti-Raid**.
+Tudo pelo Dashboard, em [admin.delfus.app](https://admin.delfus.app), em **Proteções > Golpes em imagem**. Ajuste e clique em **Salvar**. Para desligar tudo de uma vez e apagar os ajustes, use **Remover** (o Delfus pede confirmação: **Remover Golpes em imagem?**).
 
-**Configuração global**
+**Modo de Golpes em imagem**
 
-- **Canal de Alerta:** onde a moderação recebe os avisos. Obrigatório: sem ele, o Anti-raid não funciona. Use um canal só da staff.
+- **Desligada:** não olha as imagens.
+- **Avisando:** apaga o golpe e avisa a equipe no canal de alerta. Ninguém é punido.
+- **Agindo:** apaga o golpe, aplica a punição escolhida e avisa a equipe.
 
-**Módulo "MrsBeast Hack" (reconhecimento de imagem)**
+**Canal de alerta:** onde a moderação recebe os avisos. Obrigatório para salvar: sem ele, o Delfus não tem onde avisar a equipe. Use um canal só da staff. Sem canal escolhido, o botão **Criar #delfus-logs** cria um.
 
-Um interruptor liga ou desliga o módulo. Com ele ativo, você define:
+Depois vêm as seções da tela:
 
-- **Ação:** o que fazer com o golpista: **Advertência**, **Mute** (duração de 60s a 28 dias; padrão 10 min), **Kick** ou **Ban** (padrão).
-- **Sensibilidade:** de 5 a 30 (padrão 12). Quanto menor, mais sensível (pega variações, mas pode dar falso-positivo). Quanto maior, mais tolerante. O recomendado fica entre 10 e 15.
-- **Mínimo de imagens:** de 1 a 10 (padrão 1). Quantas imagens a mensagem precisa ter para o bot analisar. Em 1, qualquer imagem é checada.
-- **Motivo (opcional):** texto que aparece na punição e no alerta. Vazio, o bot usa um padrão.
-
-!!! note "Limites finos"
-    As regras de velocidade (flood e enxame) fazem parte do Anti-raid, e seus números são ajustados pela equipe Delfus por servidor. Não publicamos os limites: quem sabe onde o gatilho dispara posta logo abaixo dele. Se o seu servidor precisa de outro ajuste, fale com a gente no servidor de suporte.
+- **Avisos:** o **Canal de alerta** e o **Motivo (opcional)**, texto que aparece no aviso e no histórico de punições. Vazio, o bot usa um padrão.
+- **Punição** (só em **Agindo**): o que fazer com quem manda o golpe: **Dar advertência**, **Silenciar** (com **Silenciar por**, até 28 dias), **Expulsar** ou **Banir**. A imagem é apagada em todos os casos.
+- **Como reconhece:**
+    - **Sensibilidade:** **Leve**, **Padrão** ou **Rígido**. Rígido pega mais golpes, mas às vezes pega imagem inocente; Leve erra menos e deixa passar variações. Em **Ajuste fino**, a **Margem de semelhança** dá o número exato (padrão 12): quanto menor, mais sensível.
+    - **Mínimo de imagens:** de 1 a 10. Golpes costumam vir com várias imagens juntas. Com 2, uma imagem sozinha nunca conta.
+- **Spam de imagens:** **Ligar o spam de imagens**, **Canais diferentes** e **Em quantos segundos**, o que fazer com quem faz spam (**Não punir, só avisar a equipe**, **Dar advertência**, **Silenciar**, **Expulsar** ou **Banir**) e a **Limpeza**: **Apagar a mensagem detectada**, **Limpar mensagens recentes** (com a **Janela da limpeza**) e **Apagar as próximas mensagens por** (0 desliga).
+- **Várias contas pegas:** só vale com o spam de imagens ligado. **Contas pegas** em 10 minutos para contar como ataque em grupo, e o **Modo lento no canal** (0 deixa só o aviso).
 
 ## Exemplos
 
 !!! example "Servidor grande, proteção firme"
-    Ative o **MrsBeast Hack**, deixe a ação em **Ban**, sensibilidade em torno de 12 e aponte o **Canal de Alerta** para a staff. Todo print do "sorteio do MrBeast" é apagado e o autor banido na hora, com o registro caindo no canal da moderação.
+    Escolha **Agindo**, a punição **Banir**, a sensibilidade **Padrão** e aponte o **Canal de alerta** para a staff. Todo print do "sorteio do MrBeast" é apagado e o autor banido na hora, com o registro caindo no canal da moderação.
 
 !!! example "Modo cauteloso, sem banir na hora"
-    Prefere revisar antes? Escolha a ação **Mute** com 600 segundos. O golpe ainda é apagado e o autor fica calado por 10 minutos, tempo de a moderação conferir o alerta e decidir se bane manualmente.
+    Prefere revisar antes? Comece em **Avisando**: o golpe é apagado e a equipe é avisada, sem punir ninguém. Quando confiar, passe para **Agindo** com **Silenciar** por 10 minutos, tempo de a moderação conferir o alerta e decidir se bane à mão.
 
 !!! example "Servidor de artes/memes"
-    Se membros legítimos postam imagens parecidas com golpes, suba a **Sensibilidade** para 15 e considere aumentar o **Mínimo de imagens**. O bot fica mais tolerante e foca só nos ataques óbvios.
+    Se membros legítimos postam imagens parecidas com golpes, escolha a sensibilidade **Leve** e suba o **Mínimo de imagens** para 2. O bot fica mais tolerante e foca só nos ataques óbvios.
 
 ## Requisitos
 
 Para agir, o bot precisa das permissões certas:
 
 - **Gerenciar mensagens:** para apagar o golpe e limpar o rastro.
-- **Banir** e/ou **Expulsar membros:** conforme a ação escolhida (o flood sempre bane).
-- **Moderar membros (timeout):** se a ação for silenciar.
-- **Gerenciar canais:** para ligar o slowmode num enxame.
+- **Banir** e/ou **Expulsar membros:** conforme a punição escolhida.
+- **Moderar membros (timeout):** se a punição for silenciar.
+- **Gerenciar canais:** para ligar o modo lento quando várias contas são pegas.
 
-Além disso, o cargo do bot precisa estar acima dos membros que ele vai punir, e o **Canal de Alerta** precisa estar configurado. Sem ele, o módulo nem roda.
+Além disso, o cargo do bot precisa estar acima dos membros que ele vai punir, e o **Canal de alerta** precisa estar configurado.
 
 ## Perguntas frequentes
 
@@ -585,18 +709,18 @@ Além disso, o cargo do bot precisa estar acima dos membros que ele vai punir, e
 Ele já vem com uma base de golpes de referência e barra qualquer imagem parecida. Artes totalmente novas podem passar na primeira vez, mas o bot lê o texto delas em segundo plano e, ao reconhecer o padrão, memoriza a arte para barrar na hora depois.
 
 ### O bot pode banir um membro de boa-fé por engano?
-É raro: na dúvida, ele deixa passar. Todo bloqueio fica registrado no Canal de Alerta, então dá para revisar e reverter manualmente. Se aparecerem muitos falsos positivos, aumente a Sensibilidade.
+É raro: na dúvida, ele deixa passar. Todo bloqueio fica registrado no canal de alerta, então dá para revisar e reverter à mão. Se aparecerem muitos falsos positivos, escolha a sensibilidade **Leve**.
 
 ### Ele bane todo mundo numa invasão de contas novas?
-Não. Enxame de contas novas gera só um bloqueio brando: modo lento no canal e aviso à moderação. Banimento automático rola para golpes reconhecidos individualmente e para o flood de um único usuário em vários canais.
+Não. Quando várias contas são pegas ao mesmo tempo, ele só liga o modo lento no canal e avisa a moderação. A punição vale para cada conta pega por golpe ou spam, conforme o que você escolheu. Para segurar a entrada de muitas contas de uma vez, use o [Modo raid](modo-raid.md).
 
 ### Por que o golpe sumiu de vários canais, não só do que eu vi?
-Ao pegar o golpista, o bot varre os canais e apaga tudo que ele postou nos últimos 10 minutos, removendo o que já tinha espalhado antes de ser pego.
+Ao pegar o golpista, o bot varre os canais e apaga o que ele postou nos últimos minutos, removendo o que já tinha espalhado antes de ser pego.
 
 !!! tip "Dica"
-    Aponte o **Canal de Alerta** para um canal exclusivo da moderação e fique de olho nele. É por ali que cada bloqueio e alerta chega, o que te deixa confirmar ataques, revisar rápido e reverter na mão caso um membro legítimo seja afetado.
+    Aponte o **Canal de alerta** para um canal exclusivo da moderação e fique de olho nele. É por ali que cada bloqueio e alerta chega, o que te deixa confirmar ataques, revisar rápido e reverter na mão caso um membro legítimo seja afetado.
 
-Veja também: [Anti-invite](anti-invite.md), [Honeypot](honeypot.md), [Backups](backup.md).
+Veja também: [Modo raid](modo-raid.md), [Anti-invite](anti-invite.md), [Honeypot](honeypot.md), [Backups](backup.md).
 
 
 ---
@@ -689,6 +813,13 @@ Veja também: [Boas-vindas e despedida](recepcao.md), [Cargos por reação](reac
 
 Trave cada canal do seu servidor Discord numa regra ("aqui só entra imagem", "aqui é só comando") e o Delfus aplica em tempo real, sem moderador online. Ele também abre um tópico de discussão por post e publica seus anúncios sozinho. Tudo fica registrado pra você acompanhar pelo painel.
 
+No painel, tudo fica em **Engajamento > Automações**, com estas abas:
+
+- **Visão geral:** o que dá para montar, com modelos prontos.
+- **Regras de canal:** as regras de cada canal, explicadas nesta página.
+- **Respostas automáticas:** o bot responde quando alguém escreve uma palavra, ou a equipe usa um atalho com `/m`.
+- **Mensagens agendadas:** o bot posta sozinho em horários marcados (veja [Mensagens agendadas](#mensagens-agendadas)).
+
 ## Como funciona
 
 Cada canal pode ter uma ou mais automações. A cada mensagem, o Delfus confere as regras e age na hora. Canal sem automação não muda nada: as regras só valem onde você liga.
@@ -732,11 +863,11 @@ São cinco "modos" de canal:
 
 ## Comandos
 
-Esta funcionalidade é configurada só pelo painel. Não tem comando no Discord.
+As regras de canal e as mensagens agendadas são configuradas só pelo painel. Não têm comando no Discord.
 
 ## Configuração
 
-Tudo acontece no Dashboard, em [admin.delfus.app](https://admin.delfus.app), na seção **Automações de canal**. Cada automação tem campos comuns e campos do tipo escolhido.
+Tudo acontece no Dashboard, em [admin.delfus.app](https://admin.delfus.app), em **Engajamento > Automações**, aba **Regras de canal**. Cada automação tem campos comuns e campos do tipo escolhido.
 
 Em toda automação você define:
 
@@ -762,6 +893,38 @@ E os campos de cada tipo:
 
 A página tem ainda uma aba de **estatísticas**, com os totais de mensagens apagadas, tópicos criados, publicações e avisos do servidor.
 
+## Mensagens agendadas
+
+Na aba **Mensagens agendadas**, o bot posta uma mensagem sozinho num canal, nos horários que você escolher. Serve para o "bom dia" de todo dia, um lembrete semanal ou um aviso de evento.
+
+Para criar:
+
+1. Em **Engajamento > Automações**, abra a aba **Mensagens agendadas** e clique em **Nova mensagem agendada**.
+2. Em **Quando enviar**, escolha o horário: **A cada X minutos**, **A cada X horas**, **Todos os dias**, **Dias da semana**, **Data e hora específica (uma vez)** ou **Avançado (cron)**. Os horários seguem o fuso do bot no servidor, que você muda em **Configurações do Bot**.
+3. Em **Canal onde a mensagem será postada**, escolha o canal. Se for um canal de anúncio, dá para ligar **Publicar para quem segue este canal**.
+4. Em **O que o bot responde**, escreva a mensagem.
+5. Salve.
+
+Existe também o tipo **Ao vivo**: o bot posta uma mensagem só e vai editando ela no lugar a cada atualização, sem encher o canal.
+
+### Versões da mensagem
+
+Uma agendada que se repete pode ter até **10 versões**. A cada horário, o bot posta só uma delas. Assim o "bom dia" não sai igual todo dia.
+
+1. No editor da agendada, em **Versões da mensagem**, clique em **Adicionar versão**. A nova versão começa como cópia da que está aberta.
+2. Clique numa versão da lista para editá-la no editor logo abaixo.
+3. Com duas ou mais versões, escolha como o bot escolhe a versão a cada horário:
+    - **Aleatória:** o bot sorteia uma a cada horário, sem repetir a que saiu da última vez.
+    - **Em sequência:** uma depois da outra, na ordem da lista. Depois da última, volta à primeira.
+4. Use as setas para mudar a ordem e a lixeira para remover uma versão.
+
+Na lista de agendadas, cada linha mostra quantas versões a mensagem tem e o modo (por exemplo, "3 versões · em sequência").
+
+Os botões com ação da mensagem valem para todas as versões. Numa versão em que você não colocou o botão nos blocos, ele aparece no fim da mensagem. Para apagar um botão de vez, use a lista **Botões com ação**: tirar o botão dos blocos de uma versão não apaga.
+
+!!! note "Só na agendada que se repete"
+    As versões existem só na agendada com horário que se repete. A de **Data e hora específica (uma vez)** e a **Ao vivo** usam uma mensagem só. Se você trocar uma agendada com versões para um desses tipos, o painel pede confirmação antes de apagar as versões extras.
+
 ## Exemplos
 
 !!! example "Canal de memes só com imagem e votação automática"
@@ -775,6 +938,9 @@ A página tem ainda uma aba de **estatísticas**, com os totais de mensagens apa
 
 !!! example "Canal de anúncios que se espalha sozinho"
     Num canal de anúncio seguido por outros servidores, ligue **Publicação automática** exigindo conteúdo rico e limitando aos cargos da equipe. Cada anúncio oficial vai automaticamente pra todos os seguidores.
+
+!!! example "Bom dia que muda todo dia"
+    Crie uma mensagem agendada **Todos os dias** às 9h no `#geral`. Escreva cinco versões de "bom dia" e escolha **Aleatória**. Todo dia sai um bom dia diferente, e nunca o mesmo de ontem.
 
 ## Perguntas frequentes
 
@@ -790,10 +956,141 @@ Por segurança. Os avisos automáticos nunca dão ping em @everyone, cargos ou p
 ### A publicação automática não funciona no meu canal. Por quê?
 Ela só vale em canais de anúncio. Confira também se a mensagem passou nos filtros (cargo, conteúdo rico, tamanho mínimo de texto) e se o bot tem permissão pra publicar ali.
 
+### Posso pôr versões numa mensagem que sai uma vez só?
+Não. As versões só existem na agendada com horário que se repete. Na de data e hora específica e na **Ao vivo**, o bot usa uma mensagem só.
+
 !!! tip "Dica"
     Em canal de mídia movimentado, ligue o **tamanho mínimo de imagem** (uns 64 a 100px) no "Somente mídia". Isso barra emoji salvo e miniatura minúscula, que tecnicamente são "imagens", e deixa o canal só com print e foto de verdade.
 
 Veja também: [Mensagens e embeds](mensagens.md), [Encurtador de links](links.md), [Aniversários](aniversarios.md).
+
+
+---
+
+<!-- funcionalidades/automod-discord.md -->
+
+# AutoMod do Discord
+
+O Discord tem um filtro próprio, o AutoMod, que barra a mensagem **antes** de ela aparecer no canal e continua barrando mesmo com o Delfus fora do ar. O que ele não faz sozinho é punir mais forte quem insiste. Nesta aba, o Delfus cria as regras do AutoMod por você, registra cada bloqueio no canal da equipe e aplica uma punição a cada vez que a mesma pessoa é barrada.
+
+Fica no [Dashboard](https://admin.delfus.app), em **Proteções > AutoMod do Discord**.
+
+## Como funciona
+
+São duas partes que trabalham juntas: as **regras**, que o Discord aplica, e o **registro e a punição**, que ficam com o Delfus.
+
+### Regras no Discord
+
+Ligar uma regra aqui cria a regra em Configurações do servidor > AutoMod, e ela vale na hora. Desligar apaga a regra feita pelo Delfus. O interruptor grava sozinho, sem precisar de **Salvar alterações**.
+
+| Regra | O que barra |
+| --- | --- |
+| **Marcações em massa** | A mensagem que marca gente demais de uma vez. Também liga a proteção do Discord contra ataques de marcação. Você escolhe o limite em **Marcações por mensagem** e clica em **Aplicar o limite**. |
+| **Spam** | Mensagens com cara de propaganda e golpe, pelo detector do próprio Discord. |
+| **Lista pronta do Discord** | Palavrões, conteúdo sexual e ofensas, pelas listas que o próprio Discord mantém. Ninguém precisa escrever palavras. |
+| **Palavras proibidas** | A sua lista do filtro **Palavras proibidas**, em [Mensagens](filtros-mensagem.md). |
+
+O botão **Ligar as recomendadas** liga de uma vez **Marcações em massa**, **Spam** e **Lista pronta do Discord**, que não dependem de lista sua.
+
+O Discord aceita uma regra de cada tipo por servidor nas três primeiras. Se outra pessoa ou outro bot já criou uma do mesmo tipo, a linha aparece com o selo **Criada por outra pessoa** e sem interruptor: ela só muda pelo Discord.
+
+!!! note "Palavras proibidas no Discord"
+    A regra leva a lista salva em **Mensagens**. Ao salvar a lista lá, a regra daqui recebe a nova. Se as duas ficarem diferentes, a linha mostra quantas palavras tem cada uma e o botão **Atualizar agora**. A lista vazia aparece com o link **Escrever a lista**. O AutoMod do Discord aceita até 1.000 palavras, de até 60 caracteres cada, e no máximo 6 regras de palavras por servidor.
+
+!!! note "O AutoMod do Discord compara a palavra como foi escrita"
+    Disfarces como `1d10t4` ou letras separadas passam pela regra do Discord. Quem pega esses disfarces é o filtro **Palavras proibidas** do Delfus, em [Mensagens](filtros-mensagem.md). Usar os dois juntos cobre os dois casos.
+
+Os cargos e canais de **Quem fica de fora de todos os filtros**, em Mensagens, ficam de fora destas regras também (até 20 cargos e 50 canais). Ao salvar Mensagens, as regras do Delfus recebem o canal de registro e as exceções novas, e a de palavras, a lista.
+
+### Outras regras do servidor
+
+As regras feitas por outra pessoa ou bot aparecem em **Outras regras do servidor**, com o tipo, o número de palavras e se estão ligadas. O Delfus conta e pune os bloqueios delas também, mas elas só mudam pelo Discord, em Configurações do servidor > AutoMod.
+
+### Registro e punição
+
+Cada vez que o AutoMod do Discord barra uma mensagem, o Delfus anota no canal de registro de [Mensagens](filtros-mensagem.md), sem o texto da mensagem. Em **Punições para quem repete**, você monta até quatro linhas do tipo "a partir da vez X, faça Y", como nos filtros: **Avisar (advertência)**, **Castigo**, **Expulsar**, **Banir** ou **Só alertar a equipe**.
+
+- Só conta regra que barra a mensagem: regra que só alerta não conta.
+- Bloqueios com menos de 10 segundos de diferença contam uma vez só.
+- A contagem zera com o tempo de **Esquecer as vezes depois de**, em Mensagens.
+- Quem fica de fora dos filtros não é punido.
+
+Sem nenhuma punição marcada, o Delfus só registra.
+
+### Os modos
+
+No topo da tela, **Modo de AutoMod do Discord** tem três opções. Em todas, o Discord continua barrando as mensagens pelas regras ligadas; o modo muda só o que o Delfus faz:
+
+- **Desligada:** o Delfus para de contar.
+- **Observando:** registra cada bloqueio no canal de registro e diz o que faria. Não pune.
+- **Agindo:** registra cada bloqueio e pune quem repete, com as punições marcadas. Antes, o Delfus mostra o que vai aplicar e pede confirmação (**Passar a agir?**).
+
+Escolha o modo e clique em **Salvar alterações**. **Observando** e **Agindo** ficam travados sem a permissão **Gerenciar Servidor** (veja [Requisitos](#requisitos)). Com a tela **Mensagens** desligada, o Delfus não conta nem pune nada daqui, e a tela avisa.
+
+### Observando por padrão
+
+Num servidor que nunca salvou esta parte, o Delfus já conta, em silêncio, quem o AutoMod do Discord barrou e quantas vezes. Não registra no canal, não pune e não avisa ninguém. O cartão **Observando por padrão** mostra **O que ele teria feito nos últimos 7 dias** e, em **Quando quiser mudar**, três caminhos:
+
+- **Receber os avisos:** escolha um canal, de preferência privado da equipe, e clique em **Salvar e receber os avisos**. Esse canal vira o canal de registro de Mensagens, e o Delfus passa a registrar ali cada bloqueio, ainda sem punir.
+- **Passar a agir:** o Delfus passa a registrar cada bloqueio e a punir quem repete, com as punições marcadas abaixo. Sem nenhuma punição marcada, ele só registra.
+- **Desligar a observação:** o Delfus para de contar. O Discord continua barrando.
+
+Para desfazer o que salvou aqui, use **Voltar ao padrão**, no fim da tela: o Delfus volta a só contar, sem avisar ninguém. As regras que já estão no Discord continuam lá.
+
+### O que o Delfus não faz
+
+- Não edita nem apaga regras do AutoMod criadas por outra pessoa ou outro bot.
+- Não guarda nem posta o texto das mensagens barradas.
+- Não pega disfarces de palavras: isso é com o filtro **Palavras proibidas** de Mensagens.
+
+## Comandos
+
+Esta aba não tem comando de barra. As regras ficam no Discord, e o resto é configurado no painel.
+
+## Configuração
+
+Abra o [Dashboard](https://admin.delfus.app) e vá em **Proteções > AutoMod do Discord**. A tela tem estas partes:
+
+1. **Modo de AutoMod do Discord:** **Desligada**, **Observando** ou **Agindo**.
+2. **Regras no Discord:** os interruptores das quatro regras e o botão **Ligar as recomendadas**. Se a tela tiver alteração não salva, os interruptores ficam travados: salve ou descarte antes, porque as regras usam o que está salvo.
+3. **Outras regras do servidor**, se houver.
+4. **Punições para quem repete.**
+
+O canal de registro e as exceções ficam na tela [Mensagens](filtros-mensagem.md), em **Avisos e registro** e **Quem fica de fora de todos os filtros**.
+
+## Exemplos
+
+!!! example "Começar pelo básico"
+    Clique em **Ligar as recomendadas**. O Discord passa a barrar marcações em massa, spam e as palavras da lista pronta na hora, mesmo com o Delfus fora do ar. O Delfus segue contando em silêncio quem foi barrado.
+
+!!! example "Punir quem insiste"
+    Em **Punições para quem repete**, marque advertência a partir da 1ª vez e castigo de 10 minutos a partir da 3ª. Escolha **Agindo**, confirme e salve. Quem for barrado várias vezes seguidas passa a levar castigo, sem ninguém da equipe clicar em nada.
+
+!!! example "Palavras proibidas antes de aparecerem"
+    Em **Mensagens**, ligue **Palavras proibidas**, escreva a lista e salve. Aqui, ligue a regra **Palavras proibidas**. Agora o Discord barra a palavra antes de ela aparecer, e o filtro do Delfus pega os disfarces que o Discord deixa passar.
+
+## Requisitos
+
+- **Gerenciar Servidor:** sem ela, o Discord não avisa o Delfus do que barrou e as regras não podem ser ligadas daqui. A tela mostra **Falta permissão**, explica como dar e traz o botão **Verificar de novo**.
+- **Enviar Mensagens** no canal de registro.
+- A permissão de cada punição que você usar: **Moderar Membros** (castigo), **Expulsar Membros** e **Banir Membros**.
+- O cargo do Delfus acima do cargo de quem ele vai punir.
+
+## Perguntas frequentes
+
+### O AutoMod do Discord barra mesmo com o Delfus fora do ar?
+Barra. As regras ficam no próprio Discord. Fora do ar, o Delfus só não registra nem pune.
+
+### Qual a diferença para os filtros de Mensagens?
+A regra do Discord barra a mensagem antes de ela aparecer, mas compara a palavra como foi escrita. O filtro do Delfus apaga depois que a mensagem aparece, pega disfarces e tem mais tipos de abuso (flood, textão, links...). Juntos, um cobre o que o outro não faz.
+
+### Posso mudar pelo painel uma regra que criei no Discord?
+Não. O painel só liga, atualiza e apaga as regras que o Delfus criou. As suas aparecem em **Outras regras do servidor** e mudam pelo Discord. O Delfus conta e pune os bloqueios delas do mesmo jeito.
+
+### Os filtros de texto estão esperando a liberação do Discord. Esta aba funciona?
+Funciona. O AutoMod do Discord não depende de o Delfus ler o texto das mensagens.
+
+Veja também: [Filtros de mensagem](filtros-mensagem.md), [Anti-invite](anti-invite.md), [Moderação e punições](moderacao.md).
 
 
 ---
@@ -1022,6 +1319,149 @@ Veja também: [VIP e assinaturas](vip.md), [Cargos automáticos](auto-roles.md).
 
 ---
 
+<!-- funcionalidades/comandos-equipe.md -->
+
+# Comandos da equipe
+
+Seis comandos para a equipe usar quando a confusão já começou: trancar um canal, trancar vários de uma vez, apagar mensagens, pôr modo lento e tirar do servidor quem acabou de entrar. Trava e modo lento com prazo voltam sozinhos ao que o canal tinha antes.
+
+## Como funciona
+
+Os comandos rodam no Discord, por quem tem a permissão certa. A resposta aparece só para quem rodou o comando. O que muda no canal (trava, modo lento) todo mundo vê.
+
+### Trancar e destrancar um canal
+
+O `/trancar` impede que @everyone envie mensagens, use tópicos e reaja no canal. Quem tem um cargo com permissão de enviar naquele canal continua falando, então a equipe segue conversando. Antes de trancar, o Delfus posta um aviso no canal dizendo quem trancou, até quando e o motivo, se você escreveu um.
+
+O bot guarda como o canal estava antes. Ao destrancar, seja pelo `/destrancar` ou porque o prazo acabou, ele devolve exatamente aquilo. Se o canal já não deixava @everyone enviar antes, continua não deixando depois.
+
+Trancar de novo um canal que o bot já trancou só troca o prazo. O estado guardado continua sendo o de antes da primeira trava.
+
+!!! note "Trava feita à mão"
+    Se o canal foi trancado à mão, ou a trava tem mais de 30 dias, o bot não sabe como ele estava antes. Nesse caso, o `/destrancar` põe enviar mensagens, enviar em tópicos, criar tópicos e reagir em neutro para @everyone, e avisa isso na resposta.
+
+### Bloqueio de vários canais
+
+O `/bloqueio` tranca de uma vez uma lista de canais que você monta antes, com calma:
+
+1. Rode `/bloqueio canais` e escolha até 25 canais no seletor **Escolha os canais**.
+2. Na hora do problema, rode `/bloqueio iniciar`. Todos os canais da lista trancam do mesmo jeito que no `/trancar`.
+3. Quando passar, rode `/bloqueio encerrar`. Cada canal volta ao que era.
+
+O `/bloqueio encerrar` só destranca os canais que o bot trancou. Um canal da lista que você tinha trancado à mão fica como está. Se algum canal da lista foi apagado, a resposta avisa para você revisar a lista.
+
+### Limpar mensagens
+
+O `/limpar` apaga as mensagens mais recentes do canal onde você rodou o comando, até 500 de uma vez. Dá para apagar só as de uma pessoa, só as que contêm um texto ou só as de bots, com anexo, com link ou com convite.
+
+Mensagens fixadas nunca são apagadas. Mensagens com mais de 14 dias também não: o Discord não deixa apagar em massa. A resposta diz quantas foram apagadas e quantas ficaram, e por quê.
+
+Num canal de ticket, o bot pergunta antes, com os botões **Apagar** e **Cancelar**: a transcrição só guarda o que estiver no canal quando o ticket fechar.
+
+### Modo lento
+
+O `/modo-lento` define quantos segundos cada pessoa espera entre uma mensagem e outra (0 desliga). Com uma duração, o canal volta sozinho ao modo lento de antes quando o prazo acaba. Sem duração, fica assim até alguém mudar.
+
+O modo lento que [Golpes em imagem](anti-raid.md) liga quando várias contas são pegas ao mesmo tempo também volta sozinho ao valor de antes, depois de alguns minutos.
+
+### Quem acabou de entrar
+
+O `/recentes` lista quem entrou no servidor nos últimos minutos (10, se você não escolher), com a data de criação da conta e a hora em que entrou. Embaixo da lista ficam os botões **Expulsar todos** e **Banir todos**.
+
+Ficam de fora da lista, e nunca são punidos por ela:
+
+- bots;
+- quem já tem algum cargo (você pode incluir essas pessoas com a opção `poupar-com-cargo` em "não");
+- quem tem [cargo imune](moderacao.md#cargos-imunes);
+- quem você ou o bot não podem punir pela hierarquia de cargos;
+- quem já saiu.
+
+Ao clicar em **Expulsar todos** ou **Banir todos**, o bot mostra quantas contas serão punidas e os primeiros nomes, e pede confirmação (**Banir todos** / **Expulsar todos** ou **Voltar**). No banimento, as mensagens que essas contas mandaram desde que entraram também somem. A lista vale por 10 minutos; depois disso, rode o comando de novo.
+
+!!! warning "Banir em massa não tem desfazer"
+    Confira a lista antes de confirmar. Para desfazer, só tirando o ban de cada conta.
+
+## Comandos
+
+No Discord em português, os comandos aparecem com os nomes abaixo. Em outro idioma, aparecem em inglês: `/lock`, `/unlock`, `/lockdown`, `/purge`, `/slowmode` e `/recent`.
+
+| Comando | Opções | O que faz | Quem pode usar |
+| --- | --- | --- | --- |
+| `/trancar` | `canal`, `duracao`, `motivo` | Tranca o canal (o atual, se você não escolher outro). Com `duracao` (ex.: `30m`, `2h`, `1d`, até 28 dias), destranca sozinho. O motivo aparece no aviso do canal. | Gerenciar Canais |
+| `/destrancar` | `canal` | Destranca e devolve as permissões de antes da trava. | Gerenciar Canais |
+| `/bloqueio iniciar` | `duracao`, `motivo` | Tranca todos os canais da lista. Com duração, destranca tudo sozinho. | Gerenciar Servidor |
+| `/bloqueio encerrar` | — | Destranca os canais da lista que o bot trancou. | Gerenciar Servidor |
+| `/bloqueio canais` | — | Abre o seletor para escolher os canais da lista (até 25). | Gerenciar Servidor |
+| `/limpar` | `quantidade` (obrigatória, 1 a 500), `usuario`, `contem`, `tipo` (`bots`, `anexos`, `links`, `convites`) | Apaga mensagens recentes deste canal que batem com o pedido. | Gerenciar Mensagens |
+| `/modo-lento` | `tempo` (obrigatório, 0 a 21600 segundos), `canal`, `duracao` | Define o modo lento. Com duração, volta ao valor de antes. | Gerenciar Canais |
+| `/recentes` | `minutos` (1 a 120, padrão 10), `poupar-com-cargo` (padrão: sim) | Lista quem entrou agora e oferece expulsar ou banir todos, com confirmação. | Banir Membros |
+
+!!! note "Permissão por comando"
+    A coluna "Quem pode usar" é a permissão padrão. O dono do servidor pode mudar quem vê cada comando em **Configurações do servidor > Integrações > Delfus**. No `/trancar`, `/destrancar` e `/modo-lento` com outro canal na opção, você também precisa de Gerenciar Canais naquele canal. Para expulsar todos pelo `/recentes`, você precisa de Expulsar Membros; para banir, de Banir Membros.
+
+## Configuração
+
+Estes comandos não têm tela no painel. A única coisa que se prepara antes é a lista do bloqueio, pelo `/bloqueio canais`.
+
+Os cargos imunes, que o `/recentes` respeita, ficam em **Segurança e Moderação > Punições > Configuração**, no cartão **Equipe**. Veja [Moderação e punições](moderacao.md#cargos-imunes).
+
+## Exemplos
+
+!!! example "Briga num canal"
+    Rode `/trancar duracao:15m motivo:esfriando os ânimos` no canal. Todo mundo vê o aviso, a equipe continua falando e, 15 minutos depois, o canal destranca sozinho e avisa.
+
+!!! example "Ataque em vários canais ao mesmo tempo"
+    Deixe pronta a lista com `/bloqueio canais` (bate-papo, mídia, memes). Quando o ataque começar, `/bloqueio iniciar duracao:1h`. Use `/recentes`, confira a lista e clique em **Banir todos**. Depois, `/bloqueio encerrar` e cada canal volta a ser como era.
+
+!!! example "Limpar o rastro de um spammer"
+    `/limpar quantidade:100 usuario:@Spammer` apaga as mensagens dele entre as mais recentes do canal, sem tocar nas dos outros. Para tirar só os convites que foram despejados, use `tipo:convites`.
+
+!!! example "Chat rápido demais durante um evento"
+    `/modo-lento tempo:10 duracao:1h`. Cada pessoa espera 10 segundos entre mensagens e, uma hora depois, o canal volta ao modo lento que tinha antes.
+
+## Requisitos
+
+O bot precisa destas permissões nos canais onde vai agir:
+
+- **Gerenciar Canais** e **Gerenciar Permissões**: para trancar, destrancar e fazer o bloqueio.
+- **Gerenciar Canais**: para o modo lento.
+- **Ver Histórico de Mensagens** e **Gerenciar Mensagens**: para o `/limpar`.
+- **Expulsar Membros** e/ou **Banir Membros**: para o `/recentes`, conforme o botão usado. O cargo do bot também precisa estar acima de quem ele vai punir.
+
+O `/trancar` aceita canal de texto, de anúncios e fórum. O `/modo-lento` aceita canal de texto, fórum, voz, palco e tópico.
+
+## O que o Delfus não faz
+
+- Não apaga mensagens fixadas nem mensagens com mais de 14 dias.
+- Não tranca canais de voz.
+- Não pune pelo `/recentes` quem tem cargo, quem é imune, bots, nem quem está acima de você ou do bot.
+- Não destranca sozinho uma trava sem prazo: ela fica até alguém rodar `/destrancar` ou `/bloqueio encerrar`.
+
+## Perguntas frequentes
+
+### A equipe consegue falar no canal trancado?
+Consegue, se o cargo dela tiver permissão de enviar mensagens naquele canal. A trava muda só a permissão de @everyone.
+
+### Tranquei um canal à mão. O `/destrancar` funciona?
+Funciona, mas o bot não sabe como o canal estava antes. Ele põe as permissões de @everyone em neutro e avisa isso na resposta. Confira o canal depois.
+
+### Por que o `/limpar` apagou menos do que pedi?
+Ele não apaga fixadas nem mensagens com mais de 14 dias, e com filtro só apaga o que bate com o pedido. A resposta diz quantas ficaram e o motivo.
+
+### O `/recentes` mostra quem entrou antes de o bot chegar?
+Não. Ele lista quem entrou enquanto o Delfus estava no servidor.
+
+### Usar o `/recentes` para banir muita gente dispara o anti-nuke?
+Pode. Um lote pequeno conta como uma ação só do moderador, mas num lote grande cada pessoa banida ou expulsa conta para o [Anti-nuke](equipe-invadida.md). Se a confirmação passaria do limite, o Delfus avisa antes de você clicar, dizendo o que a proteção faria. Para não disparar, peça ao dono para confirmar ou para pôr você na lista de confiança. Enquanto o servidor está em modo raid, quem entrou na onda não conta.
+
+!!! tip "Dica"
+    Monte a lista do `/bloqueio canais` hoje, num dia calmo. No meio de um ataque, um `/bloqueio iniciar` resolve em segundos o que levaria minutos canal por canal.
+
+Veja também: [Moderação e punições](moderacao.md), [Modo raid](modo-raid.md), [Anti-raid](anti-raid.md), [Anti-nuke](equipe-invadida.md).
+
+
+---
+
 <!-- funcionalidades/correio.md -->
 
 # Correio Elegante
@@ -1231,6 +1671,169 @@ Verifique se o bot tem a permissão **Gerenciar Emojis e Figurinhas** no servido
 Não. Clonar só vale para emojis customizados externos.
 
 Veja também: [Starboard](starboard.md), [Análise e insights](analise.md).
+
+
+---
+
+<!-- funcionalidades/equipe-invadida.md -->
+
+# Anti-nuke
+
+Às vezes o perigo vem de dentro: a conta de um moderador é invadida, um bot malicioso ganha permissão ou alguém de saída resolve apagar canais e banir todo mundo. O anti-nuke do Delfus conta o que cada pessoa ou bot da equipe apaga, bane, expulsa e concede. Quem passar do limite pode perder os cargos com poder na hora, e você fica sabendo no mesmo instante, com um botão para desfazer.
+
+Fica no [Dashboard](https://admin.delfus.app), em **Proteções > Anti-nuke**. No Discord, o alerta chega com o título **Equipe invadida**.
+
+## Como funciona
+
+O Delfus acompanha o registro de auditoria do Discord, onde fica anotado quem fez cada ação no servidor. Para cada pessoa ou bot da equipe, ele conta as ações de cada tipo num intervalo de tempo. Cada conta tem a sua contagem. Ao alcançar o limite de um tipo, ele responde.
+
+### O que é contado
+
+| Tipo | O que conta |
+| --- | --- |
+| **Canais apagados** | Canal ou categoria apagados. |
+| **Cargos apagados** | Cargo apagado. |
+| **Banimentos** | Conta também os feitos pelos comandos do Delfus, em nome de quem usou. O limite é alto de propósito: servidor grande bane bastante no dia a dia. |
+| **Expulsões** | Conta também as feitas pelos comandos do Delfus. O limite é alto de propósito, como no banimento. |
+| **Limpeza de inativos** | A limpeza do Discord que expulsa de uma vez todo mundo que está inativo. |
+| **Webhooks criados** | Webhook posta mensagens num canal sem ser membro. Quem invade costuma criar vários para espalhar spam. |
+| **Canais criados** | Invasão costuma vir com dezenas de canais de propaganda. |
+| **Permissões perigosas dadas** | Cargo criado ou editado com Administrador, Gerenciar Servidor, Gerenciar Cargos, Gerenciar Canais, Banir, Expulsar ou Gerenciar Webhooks, ou alguém recebendo um cargo assim. Cargo de integração de bot não conta. |
+| **Bots adicionados** | Bot novo no servidor. Vem desligado: quem testa bots com frequência dispararia à toa. |
+
+Cada tipo tem a sua chave, a quantidade e o intervalo em segundos. A tela já vem com limites folgados para o uso normal de uma equipe; ajuste ao ritmo do seu servidor.
+
+O banimento de quem entrou numa onda, pelo botão do [Modo raid](modo-raid.md), conta como uma ação só. No `/recentes`, um lote pequeno também conta como uma ação; num lote grande, cada pessoa conta, e o Delfus avisa antes de você confirmar se isso passaria do limite. Enquanto o servidor está em modo raid, banir ou expulsar quem entrou na onda não conta.
+
+### Quem fica de fora
+
+- O dono do servidor.
+- O próprio Delfus.
+- As **Pessoas e bots de confiança** (até 20) e quem tem um dos **Cargos de confiança**.
+- Quem foi marcado como autorizado no alerta, por 1 hora.
+
+Cargo imune da [moderação](moderacao.md) não livra ninguém daqui: a proteção vale também para moderadores com cargo imune.
+
+### Ao passar do limite
+
+- **Tirar os cargos com poder:** tira os cargos com permissão perigosa que estão abaixo do cargo do Delfus. Antes de tirar, ele guarda a lista desses cargos por 7 dias, para poder devolver. A pessoa recebe um aviso por mensagem direta.
+- **Expulsar bot:** se quem passou do limite for um bot abaixo do cargo do Delfus, ele é expulso. Vem desligado.
+- **Avisar o dono por mensagem direta.** Se nenhum canal receber o alerta, o dono recebe mesmo com isto desligado.
+
+Depois de responder, o Delfus não avisa de novo sobre a mesma pessoa nos 5 minutos seguintes.
+
+### O alerta e os botões
+
+O alerta diz quem fez o quê, em quanto tempo, quais cargos foram tirados (ou o que não deu para tirar, e por quê) e quando foi o último backup do servidor. Ele traz botões:
+
+- **Devolver cargos:** devolve os cargos que o Delfus tirou. Vale por 7 dias.
+- **Foi autorizado:** devolve os cargos e deixa a pessoa 1 hora sem ser contada. Use quando a ação era legítima, como uma faxina de canais combinada.
+- **Confiar neste bot (permanente):** aparece quando quem disparou foi um bot. Põe o bot na lista de confiança de vez. Para tirar, use o painel.
+- **Abrir backups:** atalho para restaurar o que foi apagado.
+
+Só o dono do servidor e quem tem Administrador usam esses botões, e o cargo mais alto de quem revisa precisa estar acima da pessoa do alerta e dos cargos que voltariam para ela. A pessoa de quem o alerta fala não pode revisar o próprio alerta: outra pessoa da administração precisa fazer isso.
+
+O alerta vai para o **Canal de alerta** desta proteção. Sem ele, vai para o canal de alerta de [Golpes em imagem](anti-raid.md). Sem nenhum dos dois, vai por mensagem direta ao dono, sem botões. O canal de sistema do servidor nunca é usado.
+
+### Os modos
+
+No topo da tela, **Modo de Anti-nuke** tem até quatro opções:
+
+- **Desligada:** não conta nada do que a equipe faz.
+- **Observando:** conta em silêncio o que a equipe apaga, bane e cria. Ninguém fica sabendo. Só aparece enquanto você não salvou nada nesta tela (veja abaixo).
+- **Avisando:** ninguém perde cargo. O Delfus manda o alerta dizendo o que teria feito ("No modo ativo, eu teria tirado dele: ...").
+- **Agindo:** tira os cargos e expulsa bots, conforme o que está ligado em **Ao passar do limite**. Ao salvar em **Agindo** pela primeira vez, o Delfus mostra o que vai fazer e pede confirmação (**Passar a agir?** e **Passar a agir e salvar**).
+
+**Agindo** fica travado enquanto o Delfus confere as permissões dele, ou se faltar **Ver Registro de Auditoria** ou **Gerenciar Cargos**. A tela diz o que falta e como resolver.
+
+### Observando por padrão
+
+A proteção já vem ligada, em observação silenciosa. Num servidor que nunca salvou esta tela, o Delfus conta as ações da equipe com os limites padrão e só anota quem teria passado do limite. Ninguém perde cargo, nenhum bot é expulso e o dono não recebe mensagem. O dono do servidor e o próprio Delfus não são contados.
+
+Nesse modo, o Delfus anota quem fez a ação, o tipo e a hora, e apaga essas anotações depois de 30 dias. Enquanto a proteção está em **Observando** ou **Avisando**, o cartão **O que ele teria feito nos últimos 7 dias** mostra, por tipo de ação (canais apagados, banimentos...), quantas vezes o Delfus teria agido. Confira antes de passar para **Agindo**.
+
+Para mudar, escolha outro modo e clique em **Salvar alterações**. Voltar para **Observando** depois de mexer na tela descarta o que não foi salvo (**Voltar a observar em silêncio?**).
+
+Se você mudar qualquer ajuste da tela e salvar, a proteção sai do padrão e passa a seguir o que você salvou. Para desfazer, use **Voltar ao padrão**, no fim da tela: ele apaga os seus ajustes e o Delfus volta a só contar, sem avisar ninguém.
+
+### O que o Delfus consegue e não consegue parar
+
+O Delfus só consegue parar quem está **abaixo** do cargo dele. Quem tem um cargo acima do dele, ou o dono do servidor, não pode ser parado. Por isso a tela tem a parte **O que o Delfus consegue fazer aqui**, que abre sozinha quando há problema e mostra:
+
+- as permissões do Delfus: **Ver Registro de Auditoria** (sem ela, ele não fica sabendo de nada, nem para avisar), **Gerenciar Cargos** (para tirar cargos) e **Expulsar Membros** (para expulsar bot);
+- os cargos com poder que estão acima do cargo dele, que ele não consegue tirar;
+- quantas pessoas têm Administrador, fora o dono e o Delfus.
+
+O resumo diz, por exemplo, **Pronto para agir**, **Pronto para agir, sem expulsar bot** ou o que falta.
+
+### O que o Delfus não faz
+
+- Não desfaz o estrago: canais e cargos apagados não voltam sozinhos. Para isso, use os [Backups](backup.md).
+- Não para o dono do servidor nem quem está acima do cargo dele.
+- Não tira cargos sem antes guardar a lista: se não conseguir guardar, não tira nada.
+- Não devolve cargos depois de 7 dias.
+
+## Comandos
+
+Esta proteção não tem comando de barra. Ela age sozinha, e a revisão é pelos botões do alerta.
+
+## Configuração
+
+Abra o [Dashboard](https://admin.delfus.app) e vá em **Proteções > Anti-nuke**. Só o dono do servidor ou quem tem Administrador vê e muda os limites e a lista de confiança: quem tem só Gerenciar Servidor é justamente quem a proteção vigia. Os outros veem só o modo atual e o que o Delfus consegue fazer no servidor.
+
+Se você nunca salvou esta tela, a proteção já está observando por padrão: conta as ações da equipe sem tirar cargo e sem avisar ninguém (veja [Observando por padrão](#observando-por-padrao)). O Delfus só tira cargos ou expulsa bots depois que você escolhe **Agindo** e salva.
+
+A tela tem estas partes:
+
+1. **Modo de Anti-nuke:** **Desligada**, **Observando**, **Avisando** ou **Agindo**.
+2. **O que o Delfus consegue fazer aqui:** o diagnóstico acima.
+3. **Limites:** os nove tipos, cada um com chave, quantidade e intervalo.
+4. **Ao passar do limite:** **Tirar os cargos com poder**, **Expulsar bot** e **Avisar o dono por mensagem direta**. Aqui também aparece quando foi o último backup, com o link **Abrir backups**.
+5. **Quem fica de fora:** **Pessoas e bots de confiança** (pelo **Adicionar pessoa ou bot pelo ID**) e **Cargos de confiança**. Para copiar um ID, ligue o Modo Desenvolvedor do Discord e clique com o botão direito na pessoa ou no bot. Vários de uma vez: separe por espaço ou vírgula.
+6. **Canal de alerta.**
+
+Ajuste e clique em **Salvar alterações**, na barra do rodapé.
+
+## Exemplos
+
+!!! example "A conta de um moderador foi invadida"
+    Com a proteção em **Agindo**, a conta invadida começa a apagar canais. Ao alcançar o limite, o Delfus tira os cargos de moderação dela e avisa o dono na hora. A equipe abre o alerta, confere o que foi apagado e usa **Abrir backups** para restaurar.
+
+!!! example "Bot de salas temporárias disparando à toa"
+    Um bot que cria e apaga canais de voz o dia todo apareceu no alerta. Clique em **Confiar neste bot (permanente)**: ele vai para a lista de confiança e não é mais contado.
+
+!!! example "Faxina combinada"
+    Um administrador avisou que ia apagar canais antigos e o Delfus tirou os cargos dele no meio. O dono clica em **Foi autorizado**: os cargos voltam e o administrador tem 1 hora para terminar sem ser contado.
+
+## Requisitos
+
+- **Ver Registro de Auditoria:** obrigatória. Sem ela, o Delfus não fica sabendo de nada.
+- **Gerenciar Cargos:** para tirar e devolver cargos.
+- **Expulsar Membros:** para expulsar bot, se você ligar essa resposta.
+- **Enviar Mensagens** no canal de alerta.
+- O cargo do Delfus **acima** dos cargos da equipe que ele deve conseguir parar. Arraste o cargo dele para cima em Configurações do servidor > Cargos.
+
+## Perguntas frequentes
+
+### O Delfus pode tirar os cargos de um administrador?
+Só se o cargo do administrador estiver abaixo do cargo do Delfus. A tela lista os cargos com poder que estão acima dele. Administrador é o caso mais comum de não dar para parar: deixe só com quem precisa.
+
+### Um moderador perdeu os cargos por engano. E agora?
+O dono ou outro administrador clica em **Devolver cargos** ou **Foi autorizado** no alerta, em até 7 dias.
+
+### Ele restaura os canais apagados?
+Não. Ele para quem está apagando e avisa você. Para restaurar, use os [Backups](backup.md). Por isso o alerta mostra quando foi o último backup.
+
+### Os banimentos feitos pelos comandos do Delfus contam?
+Contam, em nome de quem usou o comando. Por isso o limite de banimentos e expulsões vem alto.
+
+### Por que o alerta diz "Equipe invadida" e o painel diz "Anti-nuke"?
+São a mesma proteção. No painel ela se chama Anti-nuke, o nome que os outros bots usam, para não confundir com o Modo raid. O título do alerta no Discord continua **Equipe invadida**.
+
+!!! tip "Dica"
+    A proteção já começa observando. Antes de passar para **Agindo**, deixe uma ou duas semanas em **Avisando** e ponha na lista de confiança os bots que criam ou apagam canais por função (salas temporárias, tickets, backup).
+
+Veja também: [Backups](backup.md), [Gestão de equipe](equipe.md), [Modo raid](modo-raid.md), [Moderação e punições](moderacao.md).
 
 
 ---
@@ -1646,9 +2249,47 @@ Depois de criada, o dono comanda tudo pelo painel:
 
 - **Personalizar:** nome (até 80 caracteres), descrição (até 255) e a cor do cargo: **sólida**, **gradiente** (duas cores em degradê) ou **holográfica** (efeito especial do Discord). Antes de aplicar a cor, o bot mostra uma prévia pra confirmar.
 - **Ícone do cargo:** por URL ou imagem enviada, em PNG, JPEG, GIF ou WEBP. O Discord limita a 256 KB. Imagens estáticas grandes são comprimidas sozinhas, mas GIFs animados acima disso precisam ser reduzidos antes.
-- **Convidar e gerenciar:** convide membros do servidor, remova quem quiser. Qualquer membro comum pode sair quando quiser. O dono não sai (precisa excluir a família) nem se remove.
+- **Convidar e gerenciar:** convide membros do servidor, remova quem quiser. Qualquer membro comum pode sair quando quiser. O dono não sai (precisa excluir a família ou passá-la para outro membro) nem se remove.
 
 Só o dono edita, e só enquanto a família está ativa.
+
+### Vice da família
+
+O dono pode escolher até **2 vices** para ajudar a cuidar da família. No `/familia`, abra a família, vá em **Membros**, escolha a pessoa e clique em **Tornar vice**. Para desfazer, use **Tirar de vice** no mesmo lugar.
+
+O vice pode:
+
+- **Convidar** novas pessoas para a família.
+- **Remover membros comuns.**
+
+O vice não remove o dono nem outro vice, não muda nome, cor nem ícone, não exclui a família e não passa a família para ninguém. No painel do `/familia`, ele vê só **Convidar** e **Membros**.
+
+Quando um vice convida alguém, a mensagem do convite diz que quem convidou é vice da família.
+
+### Passar a família para outro membro
+
+A família pode mudar de dono sem perder cargo, nome, cor nem membros. Quem era dono continua na família como membro comum.
+
+Quem recebe a família precisa já ser membro dela e ter um **VIP ativo com vaga de família livre para todos os membros atuais**. A partir da troca, a família passa a usar o VIP do novo dono: o limite de membros passa a ser o dele, e se esse VIP acabar, a família congela. Família congelada não muda de dono.
+
+**Pelo Discord (o dono pede):**
+
+1. Use `/familia`, abra a família e vá em **Membros**.
+2. Escolha a pessoa e clique em **Passar a família**. O bot mostra o que muda.
+3. Clique em **Enviar pedido**.
+4. A pessoa recebe o pedido por mensagem privada, com os botões **Aceitar e virar dono** e **Recusar**. Ela tem **24 horas** para responder. Até lá, nada muda.
+
+O dono recebe uma mensagem com a resposta. Enquanto o pedido está aberto, ele pode clicar em **Cancelar pedido**. Só existe um pedido por família de cada vez. Se a pessoa estiver com as mensagens privadas fechadas, o pedido não sai e o bot avisa.
+
+**Pelo painel (a equipe do servidor troca):**
+
+1. No [Dashboard](https://admin.delfus.app), abra **VIP > Famílias**.
+2. Clique na família para ver os membros.
+3. No membro que vai assumir, use **Tornar dono** e confirme em **Trocar dono**.
+
+Pelo painel, a troca vale na hora: a pessoa não precisa aceitar. O novo dono e o antigo recebem uma mensagem do bot no Discord avisando. Para desfazer, troque o dono de novo; isso só funciona se o antigo dono ainda tiver um VIP ativo com vaga de família.
+
+A lista de famílias no painel mostra quem é **Vice** em cada família.
 
 ## Exemplos
 
@@ -1656,7 +2297,7 @@ Só o dono edita, e só enquanto a família está ativa.
     No Dashboard, você cria um tier VIP com recompensa de família (10 membros, gradiente liberado) e define o prefixo do cargo com o emoji do servidor. Cada assinante desse tier monta sua família, ganha um cargo colorido exclusivo e leva até 9 amigos junto.
 
 !!! example "Convite que chega na DM"
-    O dono clica em **Convidar** e escolhe alguém. A pessoa recebe uma mensagem privada com o nome da família, a contagem de membros e botões de **Aceitar** ou **Recusar**. Ao aceitar, ganha o cargo na hora. O convite vale por 48 horas (padrão) e some sozinho se ninguém responder.
+    O dono (ou um vice) clica em **Convidar** e escolhe alguém. A pessoa recebe uma mensagem privada que diz quem convidou, com o nome da família, a contagem de membros e botões de **Aceitar** ou **Recusar**. Ao aceitar, ganha o cargo na hora. O convite vale por 48 horas (padrão) e some sozinho se ninguém responder.
 
 !!! example "Quando o VIP expira"
     A assinatura do dono vence e o Delfus **congela** a família automaticamente: tira o cargo de todo mundo e tranca edições e convites, mas não apaga nada. Quando o VIP volta, basta clicar em **Descongelar** e o bot devolve o cargo a todos os membros, com barra de progresso.
@@ -1672,6 +2313,15 @@ Ela é congelada, não apagada. O cargo sai de todo mundo e a família fica tran
 ### Posso ter mais de uma família?
 Pode, desde que tenha mais de um slot livre, seja porque seu plano inclui várias recompensas de família, seja porque você mantém mais de uma assinatura VIP ativa. Cada slot dá direito a uma família, e você não pode usar a mesma recompensa em duas.
 
+### O dono quer sair da família. Como faz?
+Ele passa a família para outro membro com **Passar a família** no `/familia`. Depois da troca, ele vira membro comum e pode sair pelo botão **Sair da família**, como qualquer membro.
+
+### Passei a família pelo painel. A pessoa precisava aceitar?
+Não. Pelo painel, a troca vale na hora e os dois recebem um aviso do bot. Só o pedido feito pelo dono no Discord precisa ser aceito.
+
+### Quantos vices uma família pode ter?
+Até 2. Para nomear outro, tire um vice antes.
+
 ### Por que meu GIF foi recusado como ícone?
 Por causa do limite de 256 KB do Discord. Imagens estáticas grandes são comprimidas automaticamente, mas GIFs animados não, pois perderiam a animação. Reduza o tamanho do GIF ou use uma imagem estática.
 
@@ -1679,6 +2329,490 @@ Por causa do limite de 256 KB do Discord. Imagens estáticas grandes são compri
     Peça aos seus assinantes que mantenham as **DMs do servidor abertas**, senão o convite não chega. E reserve um **cargo-âncora** nas configurações para que todos os cargos de família nasçam no mesmo ponto da hierarquia, deixando a lista de cargos arrumada.
 
 Veja também: [VIP e assinaturas](vip.md), [Correio elegante](correio.md), [Aniversários](aniversarios.md).
+
+
+---
+
+<!-- funcionalidades/filtros-mensagem.md -->
+
+# Filtros de mensagem
+
+Os filtros de mensagem apagam flood, marcação em massa, palavras proibidas, links e outros abusos no chat do seu servidor Discord, sem ninguém da equipe precisar estar online. Quem repete leva uma punição mais forte a cada vez. E, se você quiser, o [AutoMod do Discord](automod-discord.md) trabalha junto: ele barra a mensagem antes de ela aparecer, e o Delfus pune quem insiste.
+
+Fica no [Dashboard](https://admin.delfus.app), em **Proteções > Mensagens**.
+
+## Como funciona
+
+São dez filtros. Cada um olha um tipo de abuso e tem a sua própria chave. A cada mensagem, o Delfus confere os filtros ligados. O primeiro que acusar decide o que acontece:
+
+1. **Apaga a mensagem.** Em flood e mensagem repetida, apaga a rajada inteira, não só a última.
+2. **Conta mais uma vez** para aquela pessoa naquele filtro.
+3. **Aplica a punição** marcada para aquela vez (se houver).
+4. **Avisa a pessoa no chat** com uma linha que some em 8 segundos (se você ligou o aviso).
+5. **Registra** no canal de registro: quem foi, em qual canal, qual filtro, quantas vezes e um trecho da mensagem.
+
+O filtro também confere mensagens editadas. Quem manda um texto limpo e depois edita para incluir uma palavra proibida é pego do mesmo jeito, e o registro diz "Pego numa mensagem editada."
+
+!!! example "Exemplo"
+    Alguém cola a mesma propaganda seis vezes seguidas no chat geral. O filtro **Mensagem repetida** apaga as cópias, avisa a pessoa no chat e registra no canal da equipe. Na 3ª vez dentro do tempo que você escolheu, ela leva castigo de 10 minutos, sem ninguém da equipe clicar em nada.
+
+### Os dez filtros
+
+| Filtro | O que pega | O que você ajusta |
+| --- | --- | --- |
+| **Mensagens em sequência** | Muitas mensagens seguidas em poucos segundos (o famoso flood). | Quantas mensagens, em quantos segundos, e se conta **Somando todos os canais** ou **No mesmo canal**. |
+| **Mensagem repetida** | A mesma mensagem mandada várias vezes em pouco tempo. | Quantas vezes a mesma mensagem, em quantos segundos. |
+| **Marcações em massa** | Uma mensagem que marca muita gente ou muitos cargos de uma vez. | **Marcações numa mensagem**, **Contar marcação de cargo** e **Contar @everyone e @here**. |
+| **Texto deformado** | Letras com marcas empilhadas que sujam a tela (zalgo). Acentos do português não contam. | Não tem ajuste. |
+| **Anexos** | Programa para Windows (`.exe`, `.bat`, `.scr` e outros), que quase sempre é vírus, ou muitos arquivos em pouco tempo. | **Sempre pegar programa para Windows** e **Limitar a quantidade de anexos**. |
+| **Maiúsculas demais** | Mensagem quase toda em CAIXA ALTA. Risada (KKKKK), menção, link e bloco de código não contam. | **Porcentagem de maiúsculas** e **Mínimo de letras**. |
+| **Palavras proibidas** | Palavras que você não quer no servidor. A lista é sua: o Delfus não traz nenhuma pronta. | **Palavras, uma por linha** (até 500). |
+| **Links** | Links para sites que você não liberou, ou que você proibiu. | **Quais links passam** (**Só passam os liberados** ou **Tudo passa, menos os proibidos**), a lista de **Sites liberados** ou **Sites proibidos** e **Barrar link disfarçado**. |
+| **Emojis demais** | Mensagem com emojis em excesso. | **Máximo de emojis numa mensagem**. |
+| **Textão** | Mensagem com linhas ou caracteres demais, que empurra a conversa para cima. | **Máximo de linhas** e **Máximo de caracteres**. |
+
+!!! tip "Palavras proibidas: escreva uma vez só"
+    A comparação ignora acento, número no lugar de letra (`1d10t4`), letras separadas (`i d i o t a`) e letra esticada (`idiooota`). Ela casa a palavra inteira: "ass" não pega "assassino". Use `*` como curinga: `burr*` pega "burro" e "burrice", e `*otario*` pega a palavra em qualquer lugar.
+
+!!! note "Links e convites"
+    Convite de servidor também é link. Se você quer deixar os convites por conta da tela **Convites** ([Anti-invite](anti-invite.md)), libere `discord.gg` na lista de sites liberados do filtro **Links**.
+
+### Punição que aumenta a cada vez
+
+O Delfus conta quantas vezes a pessoa caiu em cada filtro. Em **Punição a cada vez**, dentro de cada filtro, você monta até quatro linhas do tipo "a partir da vez X, faça Y". As ações possíveis são **Avisar (advertência)**, **Castigo**, **Expulsar**, **Banir** e **Só alertar a equipe**. A tela só oferece a punição que você mesmo tem permissão de aplicar no Discord.
+
+Cada linha vale a partir da vez marcada até a vez da próxima linha. Com advertência na 1ª e castigo na 3ª, a 2ª vez leva advertência de novo e da 3ª em diante é sempre castigo. Sem nenhuma linha, o filtro só apaga a mensagem.
+
+A contagem volta a zero quando a pessoa passa um tempo sem cair no mesmo filtro. Você escolhe esse tempo em **Contagem das vezes > Esquecer as vezes depois de**, de 5 minutos a 24 horas.
+
+Depois de pegar alguém, o Delfus segura as mensagens seguintes da mesma pessoa por 10 segundos: elas são apagadas, mas não contam outra vez nem geram outra punição. Assim, três xingamentos seguidos contam como uma vez só.
+
+### Os modos
+
+No topo da tela, **Modo de Mensagens** vale para todos os filtros ligados:
+
+- **Desligada:** nenhum filtro roda, nem o registro do [AutoMod do Discord](automod-discord.md). Os ajustes e o modo de cada filtro ficam guardados.
+- **Observando:** os filtros ligados só contam o que fariam. Com canal de registro, avisam a equipe lá ("Nada foi apagado nem punido. No modo ativo: ..."). Nada é apagado nem punido. Serve para testar no seu servidor antes de ligar de vez e ver se o filtro pegaria quem não devia.
+- **Agindo:** apaga a mensagem e aplica as punições de cada filtro.
+
+Cada filtro também tem o próprio **Modo deste filtro** (**Observando** ou **Agindo**), dentro do **Ajustar**. Assim você deixa um filtro agindo enquanto os outros observam. Quando os filtros estão em modos diferentes, escolher um modo lá em cima vale para todos. Sem nenhum filtro ligado, escolher **Observando** ou **Agindo** liga os cinco recomendados.
+
+### Observando por padrão
+
+Os filtros já vêm ligados, em observação silenciosa. Num servidor que nunca salvou esta tela, o Delfus confere as mensagens com a configuração padrão e só **conta** o que teria feito: não apaga, não pune e não avisa ninguém, nem no chat nem por mensagem direta. O [AutoMod do Discord](automod-discord.md) entra junto: o Delfus conta quem o AutoMod barrou, sem punir.
+
+Entram nove filtros. **Palavras proibidas** fica de fora, porque depende da sua lista. O filtro **Links** só olha o link disfarçado: sem a sua lista de sites, ele acusaria qualquer link. Mensagem editada não é conferida nesse modo. Moderadores e canais de ticket ficam de fora, como de costume.
+
+Na tela, o cartão **Observando por padrão** (com o selo **Sem avisar ninguém**) mostra **O que ele teria feito nos últimos 7 dias**: quantas vezes cada filtro teria agido. O Delfus guarda até 100 registros por dia em cada proteção, então, num dia muito movimentado, o número real pode ser maior. No começo aparece "Nada contado ainda": os números chegam conforme o servidor é usado. Cada filtro fechado também diz "Observando por padrão: só anota, sem avisar nem apagar."
+
+Em **Quando quiser mudar**, o cartão tem três caminhos:
+
+- **Receber os avisos:** escolha um canal, de preferência privado da equipe, e clique em **Salvar e receber os avisos**. Os filtros continuam sem apagar nem punir, mas a equipe recebe no canal um aviso a cada vez que o Delfus teria agido. Esse canal vira o **Canal de registro**, e o AutoMod do Discord passa a registrar lá também.
+- **Passar a agir:** os filtros passam a apagar as mensagens e a punir quem repete. Antes de gravar, o Delfus mostra a lista do que cada filtro vai fazer (**Passar a agir?**). O AutoMod do Discord continua observando por padrão até você mexer na aba dele.
+- **Desligar a observação:** o Delfus para de contar, e a tela deixa de mostrar o que ele teria feito. Dá para ligar de novo quando quiser.
+
+Se você mudar qualquer ajuste da tela e salvar, os filtros saem do padrão e passam a seguir o que você salvou. Para desfazer, use **Voltar ao padrão**, no fim da tela: ele apaga os seus ajustes (dos filtros e da ponte com o AutoMod do Discord) e o Delfus volta a só contar, sem avisar ninguém. Para usar os ajustes de novo, é preciso montá-los outra vez.
+
+Em **Punições > Defesas do bot**, o que foi só contado aparece como **Contado por padrão, sem avisar**, separado do que você mandou observar e do que foi feito de verdade. O Delfus não guarda o texto das mensagens nessas contagens, e elas somem depois de 30 dias.
+
+### Usar o recomendado
+
+Não sabe por onde começar? O botão **Usar o recomendado**, ao lado do título **Filtros**, liga de uma vez os cinco filtros que a maioria dos servidores usa:
+
+- **Mensagens em sequência** e **Mensagem repetida**, com castigo de 10 minutos a partir da 3ª vez;
+- **Marcações em massa**, com castigo de 10 minutos desde a 1ª vez;
+- **Texto deformado** e **Anexos** (programa para Windows), que só apagam.
+
+Antes de gravar, o Delfus pergunta como você quer:
+
+- **Aplicar agora:** os filtros passam a apagar e punir na hora.
+- **Só observar por uma semana:** nada é apagado nem punido. O Delfus avisa no canal de registro o que teria feito. Depois de uma semana, confira o registro e passe para **Agindo** os filtros que acertaram.
+
+Os filtros que você já tinha ligado ficam como estão. Enquanto os filtros observam por padrão, o botão não aparece: os caminhos ficam no cartão **Observando por padrão**. O botão fica travado se a tela tiver alteração não salva: salve ou use **Descartar alterações** antes.
+
+### O AutoMod do Discord
+
+O Discord tem o próprio filtro, o AutoMod, que barra a mensagem **antes** de ela aparecer no canal e continua barrando mesmo com o Delfus fora do ar. Ele tem aba própria, **Proteções > AutoMod do Discord**: lá o Delfus cria as regras no Discord por você (inclusive com a sua lista de **Palavras proibidas**) e pune quem o AutoMod barra várias vezes. Veja [AutoMod do Discord](automod-discord.md).
+
+O canal de registro, os cargos e canais de **Quem fica de fora** e o tempo de **Esquecer as vezes depois de** desta tela valem também para o AutoMod do Discord.
+
+### O que o Delfus não faz
+
+- Não vem com lista de palavras pronta. A lista é sua.
+- Não guarda o texto das mensagens. Só um trecho de até 200 caracteres vai para o canal de registro do seu servidor.
+- Não posta o registro no canal de sistema nem em canal que você não escolheu.
+- Não pune quem está acima do cargo dele, nem quem tem cargo imune (veja [Moderação e punições](moderacao.md)).
+
+## Comandos
+
+Os filtros não têm comando de barra. Eles agem sozinhos sobre as mensagens, e toda a configuração fica no painel.
+
+## Configuração
+
+Abra o [Dashboard](https://admin.delfus.app) e vá em **Proteções > Mensagens**. Ajuste e clique em **Salvar alterações** na barra do rodapé.
+
+Se você nunca salvou esta tela, os filtros já estão observando por padrão: contam o que fariam, sem apagar, punir nem avisar ninguém (veja [Observando por padrão](#observando-por-padrao)). Nada é apagado nem punido até você escolher **Passar a agir** ou salvar algum filtro em **Agindo**.
+
+A tela tem estas partes:
+
+- **Modo de Mensagens:** **Desligada**, **Observando** ou **Agindo**, para todos os filtros.
+- **Filtros:** os dez filtros, com a contagem de quantos estão ligados e o botão **Usar o recomendado**.
+- **Quem fica de fora de todos os filtros:** **Moderadores** (quem pode gerenciar mensagens no servidor), **Canais de ticket** (conversas de atendimento abertas pelo Delfus) e os **Cargos** e **Canais** que você escolher. Bots e mensagens de sistema do Discord nunca são filtrados.
+- **Avisos e registro:**
+    - **Canal de registro:** onde o Delfus conta quem caiu em qual filtro, com um trecho da mensagem. Sem canal aqui, o registro vai para o canal de alerta de [Golpes em imagem](anti-raid.md), se houver. Sem nenhum dos dois, não é postado em lugar nenhum e aparece só em **Punições > Defesas do bot**. Sem canal escolhido, o botão **Criar #delfus-logs** cria um.
+    - **Avisar a pessoa no chat:** uma linha marcando a pessoa, que some em 8 segundos. No máximo um aviso a cada 10 segundos por pessoa. Em **Texto do aviso** você troca a frase; em branco, o Delfus usa o texto padrão.
+- **Contagem das vezes:** **Esquecer as vezes depois de**, de 5 minutos a 24 horas (1.440 minutos).
+
+**Em cada filtro**, a chave liga e desliga, e o botão **Ajustar** abre:
+
+- **Quando pega:** os ajustes próprios do filtro (tabela acima).
+- **Modo deste filtro:** **Observando** ou **Agindo**.
+- **Quem conta:** **Todo mundo**, **Quem chegou há pouco** (você escolhe quantos dias) ou **Quem não tem cargo**.
+- **Apagar a mensagem:** desligue se quiser só punir ou só registrar.
+- **Punição a cada vez.**
+- **Canais fora deste filtro.** Ex.: maiúsculas liberadas em #memes, links em #divulgação.
+
+Cada filtro fechado mostra um resumo do que está valendo, por exemplo: "5 mensagens em 5 s. Apaga; a partir da 3ª vez, castigo de 10 min."
+
+### Defesas do bot
+
+Em **Punições > Defesas do bot** você vê o que os filtros fizeram: o que foi apagado, quem foi punido, o que foi só observado e, em vermelho, quando o Delfus detectou mas **não conseguiu** apagar ou punir. A opção **Só o que falhou** mostra só esses casos. No canal de registro, o mesmo aparece como "Não consegui aplicar..." com o motivo (por exemplo, o cargo da pessoa está acima do cargo do Delfus).
+
+## Exemplos
+
+!!! example "Começar sem medo de errar"
+    Não precisa fazer nada: os filtros já começam observando. Para ver cada caso, clique em **Receber os avisos** e escolha um canal só da equipe. Uma semana depois, confira **O que ele teria feito nos últimos 7 dias** e o canal: se os filtros pegaram só quem devia, passe para **Agindo**.
+
+!!! example "Palavras proibidas antes de aparecerem"
+    Ligue **Palavras proibidas**, escreva a lista e salve. Na aba **AutoMod do Discord**, ligue a regra **Palavras proibidas**. Agora o Discord barra a palavra antes de ela aparecer, e o filtro do Delfus pega os disfarces que o Discord deixa passar.
+
+!!! example "Links só em um canal"
+    Ligue **Links** com **Só passam os liberados** e libere `youtube.com` e `twitch.tv`. Em **Canais fora deste filtro**, escolha #divulgação. Fora dali, só passam os sites liberados.
+
+!!! example "Rigor só com quem acabou de chegar"
+    No filtro **Links**, em **Quem conta**, escolha **Quem chegou há pouco** com 7 dias. Membros antigos postam links à vontade; contas novas, que costumam ser as de golpe, não.
+
+## Requisitos
+
+- **Gerenciar Mensagens** nos canais filtrados, para apagar.
+- **Enviar Mensagens** no canal de registro e nos canais onde o aviso aparece.
+- A permissão de cada punição que você usar: **Moderar Membros** (castigo), **Expulsar Membros** e **Banir Membros**.
+- O cargo do Delfus acima do cargo de quem ele vai punir.
+
+## Perguntas frequentes
+
+### Algum filtro vem ligado?
+Nove filtros vêm ligados, só observando: eles contam o que fariam, sem apagar, punir nem avisar ninguém. Nenhum apaga ou pune até você escolher **Passar a agir** ou salvar algum filtro em **Agindo**. Veja [Observando por padrão](#observando-por-padrao).
+
+### A tela diz "Precisa de atenção". O que é isso?
+Os filtros de texto precisam que o Discord libere a leitura das mensagens para o Delfus. Enquanto essa liberação estiver em análise, a tela mostra o aviso. Você pode ligar e salvar agora: os filtros passam a valer sozinhos quando o Discord aprovar. Enquanto isso, o [AutoMod do Discord](automod-discord.md) já barra palavras e spam, porque não depende dessa leitura.
+
+### Os moderadores são filtrados?
+Não, se **Moderadores** estiver ligado em **Quem fica de fora de todos os filtros** (vem ligado). Moderador aqui é quem pode gerenciar mensagens no servidor.
+
+### Qual a diferença entre um filtro do Delfus e uma regra do AutoMod do Discord?
+A regra do Discord barra a mensagem antes de ela aparecer, mesmo com o Delfus fora do ar, mas sozinha não pune mais forte quem repete. O filtro do Delfus apaga depois que a mensagem aparece, pega disfarces e pune em degraus. Juntos, um cobre o que o outro não faz.
+
+### Uma pessoa repetiu o abuso e não foi punida. Por quê?
+Veja em **Punições > Defesas do bot** com **Só o que falhou**. Os motivos mais comuns: o filtro está em **Observando**, não há punição marcada para aquela vez, a pessoa tem cargo imune ou o cargo dela está acima do cargo do Delfus.
+
+!!! tip "Dica"
+    Comece observando. Uma semana de registro mostra o ritmo real do seu servidor e evita apagar a conversa animada de quem não fez nada de errado.
+
+Veja também: [AutoMod do Discord](automod-discord.md), [Anti-invite](anti-invite.md), [Modo raid](modo-raid.md), [Moderação e punições](moderacao.md), [Comandos da equipe](comandos-equipe.md).
+
+
+---
+
+<!-- funcionalidades/formularios.md -->
+
+# Formulários
+
+Um formulário é uma janela com perguntas que abre no Discord quando alguém clica num botão. A pessoa responde ali mesmo, sem escrever solto no chat, e as respostas chegam organizadas num canal ou fórum da equipe. Se você quiser, a equipe aprova, recusa ou pede mais informações na própria mensagem, e o Delfus dá um cargo ou abre um ticket sozinho.
+
+Serve, por exemplo, para:
+
+- **Candidatura à equipe:** idade, experiência, horários e por que a pessoa quer entrar.
+- **Denúncia:** quem, onde, o que aconteceu e um print.
+- **Inscrição em evento:** nick no jogo, time e horário, com data para fechar.
+- **Pedido de parceria:** link do servidor, número de membros e o que a pessoa propõe.
+
+Fica no [Dashboard](https://admin.delfus.app), em **Formulários**. Para aparecer no Discord, o formulário precisa de um botão ou menu numa mensagem: a janela **Publicar formulário** cria um na hora, ou você liga a um painel em **Mensagens & cargos**.
+
+## Como funciona
+
+1. Você cria o formulário no painel: as perguntas, o canal que recebe as respostas e quem pode responder.
+2. Você publica um botão que abre o formulário: pela janela **Publicar formulário**, que abre logo depois de criar, ou numa mensagem com botões, com a ação **Abrir formulário**.
+3. Alguém clica no botão. O Delfus confere se a pessoa pode responder agora e abre a janela com as perguntas.
+4. A pessoa envia. As respostas chegam no canal da equipe, com quem enviou e a hora, e a pessoa recebe uma mensagem de confirmação que só ela vê.
+
+Se algo der errado no envio (o formulário mudou, fechou ou o canal sumiu), a pessoa não perde o que escreveu: o Delfus mostra as respostas de volta para ela, só para ela.
+
+## Criar um formulário
+
+Abra o [Dashboard](https://admin.delfus.app), vá em **Formulários** e clique em **Novo formulário**. Quantos formulários o servidor pode ter depende do plano.
+
+A janela **Novo formulário** abre a galeria: **Em branco**, para começar do zero, ou um dos modelos com as perguntas prontas (**Sugestões**, **Inscrição em evento**, **Avaliação do servidor**, **Pedido de parceria**, **Recrutamento**, **Aviso de ausência**, **Denúncia**, **Reportar problema**, **Verificação de entrada** e **Pedido de cargo**). Use **Buscar modelo** para filtrar. Os modelos que dão ou exigem um cargo perguntam qual antes de abrir o editor (**Usar este modelo**). Nada é salvo antes de você revisar.
+
+No alto do editor ficam o **Nome (só a equipe vê)**, para você achar o formulário na lista (como "Inscrição na staff de dezembro"), e o botão **Salvar formulário**. O resto se divide em três passos:
+
+1. **Perguntas:** o **Título da janela**, que aparece no alto da janela que abre no Discord (até 45 caracteres), e os **Campos**. Clique em **Adicionar campo** e escolha o tipo no menu, que tem uma busca (**Filtrar tipos…**): o campo já é criado. Cada campo tem a **Pergunta**, uma **Explicação embaixo da pergunta (opcional)** e, na maioria dos tipos, a chave **Obrigatória**. Ao lado, a **Prévia da janela** mostra como a janela vai ficar.
+2. **Respostas:** para onde vão as respostas, quem é marcado, a mensagem para quem enviou, a [revisão pela equipe](#revisao-pela-equipe) e as [ações automáticas](#acoes-automaticas). A **Prévia do que chega** mostra a mensagem que a equipe vai receber.
+3. **Ajustes:** **Ligado (desligado, os botões avisam que o formulário está desligado)**, [quem responde e quando](#quem-responde-e-quando) e os [limites de envio](#limites-de-envio), com a **Prévia dos avisos**.
+
+Ao salvar um formulário novo, a janela **Publicar formulário** abre sozinha, para ele ganhar um botão (veja [Ligar a um botão ou menu](#ligar-a-um-botao-ou-menu)).
+
+### Tipos de campo
+
+Cada janela tem **até 5 campos**, contando o texto de instrução, e pelo menos uma pergunta.
+
+| Tipo | O que a pessoa faz |
+| --- | --- |
+| **Resposta curta** | Escreve uma linha, como um nome ou uma idade. |
+| **Parágrafo** | Escreve uma resposta longa, em várias linhas. |
+| **Lista de opções** | Escolhe numa lista (até 25 opções). |
+| **Escolha única** | Marca uma opção só, entre 2 e 10. |
+| **Caixas de seleção** | Marca várias opções (até 10). |
+| **Caixa de confirmação** | Sim ou não, como "Li as regras". |
+| **Pessoas do servidor** | Escolhe membros do servidor. |
+| **Cargos** | Escolhe cargos do servidor. |
+| **Pessoas ou cargos** | Escolhe membros ou cargos. |
+| **Canais** | Escolhe canais do servidor. |
+| **Arquivo** | Envia prints ou outros arquivos (até 10). |
+| **Texto de instrução** | Não é pergunta: é um aviso dentro da janela, como "Leia as regras antes de responder". |
+
+No menu do **Adicionar campo**, os tipos ficam em grupos: **Texto**, **Escolhas**, **Menus de seleção**, **Envios** e **Só para ler**. Pessoas, cargos e canais escolhidos aparecem na resposta sem marcar ninguém.
+
+### A lista de formulários
+
+Cada formulário aparece num cartão com o título da janela, o canal das respostas, o número de campos e quantos botões o abrem (**Nenhum botão**, **1 botão**...). No cartão você liga e desliga (**Ligado**), **Publicar**, **Editar**, **Duplicar** (a cópia nasce desligada) e **Excluir**.
+
+Se duas pessoas da equipe editam o mesmo formulário ao mesmo tempo, quem salva por último recebe um aviso, e nada do que a outra fez se perde.
+
+### O modelo de recrutamento
+
+Na galeria do **Novo formulário**, o cartão **Recrutamento** monta uma candidatura a uma equipe do servidor, com revisão e o cargo ao aprovar. Ele abre uma janela própria, **Modelo: Recrutamento da equipe**, que pergunta quatro coisas:
+
+1. **Nome da equipe**, como "Moderação". O título da janela no Discord vira "Candidatura: Moderação". Se passar de 45 caracteres, ele é cortado, e a janela avisa.
+2. **Como a candidatura é aprovada:**
+    - **Direto: dar o cargo da equipe**, que pede o **Cargo da equipe**;
+    - **Com entrevista: abrir um ticket**, que pede a **Categoria do ticket de entrevista**. Ao aprovar, abre um ticket com as respostas para a conversa, e o cargo você dá depois, à mão. Sem [tickets](tickets.md) configurados, essa opção fica indisponível.
+3. **Quem decide (opcional):** os cargos que revisam as candidaturas. Sem nenhum, só quem tem Gerenciar Servidor decide.
+4. **Para onde vão as candidaturas:** **Canal** ou **Fórum**. Um destino por equipe, para só a equipe ver.
+
+Clique em **Montar formulário**. O editor abre com o formulário montado:
+
+- cinco perguntas: "Você tem 16 anos ou mais?" (Sim ou Não, sem precisar dizer a idade), "Quando você costuma estar on-line?" (Manhã, Tarde, Noite, Madrugada), "Já participou de alguma equipe?", "Por que quer entrar na equipe ...?" e "Um amigo quebra uma regra. O que você faz?";
+- **Cada pessoa responde uma vez só** ligado;
+- revisão ligada, com **Avisar a pessoa por DM**, e os cargos de quem decide marcados quando chega uma candidatura;
+- ao aprovar, o cargo da equipe ou o ticket de entrevista, conforme o que você escolheu; ao recusar, nada;
+- a mensagem para quem enviou: "Recebemos sua candidatura para a equipe ... A resposta chega por DM, então deixe a DM do servidor aberta."
+
+O modelo não pede arquivo, nome real, contato nem data de nascimento.
+
+**O formulário nasce desligado e nada é salvo antes de você clicar em Salvar formulário.** Revise as perguntas (todas são editáveis), preencha **Fecha em**, no passo **Ajustes**, se as inscrições têm data para fechar, ligue e salve. Depois, publique o formulário num botão. O passo a passo completo, com a mensagem de cada equipe e o menu de entrada, está em [Como montar um recrutamento](recrutamento.md).
+
+## Ligar a um botão ou menu
+
+O formulário só aparece no Discord quando um botão ou opção de menu o abre.
+
+Pela janela **Publicar formulário**, que abre sozinha ao criar um formulário e pelo botão **Publicar** do cartão, há três caminhos:
+
+- **Painel novo:** abre o editor de **Mensagens & cargos** já com um botão que abre o formulário.
+- **Pôr num painel existente:** leva a **Mensagens & cargos**, para você pôr o botão numa mensagem que já existe (passos abaixo).
+- **Publicar rápido:** escreva o **Texto da mensagem** e o **Texto do botão**, escolha o **Canal** e clique em **Postar**. A mensagem com o botão sai na hora e fica salva em **Mensagens & cargos**.
+
+Para pôr o botão numa mensagem pelo editor:
+
+1. No [Dashboard](https://admin.delfus.app), vá em **Mensagens & cargos** e abra a mensagem (ou crie uma).
+2. Na seção **Botões com ação**, adicione um **Botão** ou um **Menu**.
+3. Em **Tipo de ação**, escolha **Abrir formulário**.
+4. Em **Formulário que abre**, escolha o formulário. Ainda não tem nenhum? Use **Criar formulário (abre em outra aba)**.
+5. Salve e publique o painel num canal.
+
+Vários botões podem abrir o mesmo formulário. As perguntas, o canal das respostas e os limites ficam no próprio formulário: mudou o formulário, todos os botões passam a abrir a versão nova. Veja mais sobre botões em [Mensagens e embeds](mensagens.md#botoes-com-acao).
+
+## Para onde vão as respostas
+
+Em **Para onde vão as respostas**, escolha entre **Canal** e **Fórum**:
+
+- **Canal:** cada envio vira uma mensagem no canal escolhido.
+- **Fórum:** cada envio abre um post no fórum, com o título do formulário e o nome de quem enviou. Você pode marcar até 5 tags para esses posts (até 4, se usar [tags que mudam com a decisão](#tags-que-mudam-com-a-decisao)). Se o fórum exige tag, marque pelo menos uma. Se o fórum ainda não tem tags, a tela avisa: crie as tags no Discord, em **Editar canal › Tags**, e elas aparecem no formulário.
+
+A mensagem traz "Enviado por" com a pessoa e a hora, e uma linha para cada pergunta com a resposta. Resposta muito longa chega cortada, e o texto completo vai num arquivo `respostas.txt` anexado. Os arquivos enviados pela pessoa vão como anexo; os grandes demais vão como link do Discord, que expira depois de um tempo.
+
+!!! warning "Use um canal privado da equipe"
+    As respostas podem ter dados pessoais. Se o canal escolhido é visto por todo mundo do servidor, o editor avisa: "Todo mundo do servidor vê este canal: as respostas (que podem ter dados pessoais) ficam à vista de todos. Prefira um canal só da equipe. No Discord, tire Ver canal de @everyone nesse canal e dê a permissão à equipe e ao Delfus."
+
+Mais duas opções:
+
+- **Marcar estes cargos quando chegar um envio (opcional):** até 5 cargos da equipe, marcados no máximo uma vez a cada 5 minutos. Os outros envios desse intervalo chegam sem marcar ninguém.
+- **Mensagem para quem enviou (opcional):** o texto que a pessoa vê depois de enviar. Em branco, o Delfus manda "Recebemos suas respostas. Obrigado!", no idioma do servidor.
+
+## Quem responde e quando
+
+Em **Quem responde e quando**:
+
+- **Cada pessoa responde uma vez só:** quem já respondeu lê "Você já respondeu este formulário" ao clicar.
+- **Abre em (opcional)** e **Fecha em (opcional):** antes de abrir, o botão avisa que o formulário ainda não abriu; depois de fechar, que já fechou.
+- **Fecha com quantas respostas (opcional):** depois desse número, o formulário para de aceitar envios.
+- **Só quem tem um destes cargos pode responder (opcional):** até 10 cargos. Basta ter um deles. Em branco, todo mundo pode.
+
+O Delfus lembra quem já respondeu por cerca de 13 meses. "Uma vez só" e "fecha com quantas respostas" são feitos com cuidado, mas não são à prova de falha: se a memória temporária do Delfus cair, alguém pode conseguir responder de novo e a contagem pode passar um pouco. As respostas repetidas aparecem no canal, e a equipe vê.
+
+### Limites de envio
+
+Todo formulário tem limites, mesmo com os campos em branco. Em **Limites de envio**:
+
+| Limite | Padrão | Pode ir de |
+| --- | --- | --- |
+| **Por pessoa, por dia** | 5 | 1 a 50 |
+| **Todo mundo, por minuto** | 10 | 1 a 60 |
+| **Todo mundo, por dia** | 200 | 1 a 2.000 |
+
+Além disso, cada pessoa espera um minuto entre dois envios. Quando o limite de todo mundo é atingido, ninguém responde até o minuto ou o dia virar, e o dono do servidor recebe um aviso por mensagem direta (uma vez por dia), sugerindo aumentar o limite se o movimento é real ou desligar o formulário se parece ataque. O dia vira à meia-noite UTC, 21h no horário de Brasília.
+
+## Revisão pela equipe
+
+Ligue **Revisar cada resposta (Aprovar, Recusar, Pedir mais informações)** para a equipe decidir cada envio na própria mensagem das respostas. Ela ganha três botões:
+
+- **Aprovar:** abre uma janela com **Motivo (opcional)**. A mensagem troca os botões por "**Aprovado** por @pessoa · data", com o motivo.
+- **Recusar:** igual, com "**Recusado** por @pessoa · data".
+- **Pedir mais informações:** abre a janela **O que falta saber?**, obrigatória. A pergunta entra na mensagem, com "**Mais informações pedidas** por @pessoa · data", e os botões continuam lá para a decisão depois.
+
+**Quem pode decidir:** os cargos que você escolher (até 10). Quem tem **Gerenciar Servidor** também decide. Sem nenhum cargo escolhido, só quem tem Gerenciar Servidor decide: é o que basta quando o dono revisa sozinho. Ninguém decide a própria resposta: quem enviou lê "Você não pode decidir a própria resposta. Outra pessoa da equipe decide." A exceção é o dono do servidor.
+
+**Avisar a pessoa por DM** (vem ligado): quem enviou recebe por mensagem direta a decisão e o motivo, ou a pergunta da equipe. A DM avisa que não é lida: a pessoa responde à equipe pelo servidor. Por isso, ao pedir mais informações, diga na pergunta onde a pessoa deve responder (um canal, um ticket). Se o formulário abre um ticket ao enviar, a DM da pergunta já termina com o link do ticket da pessoa. Se a DM da pessoa está fechada, nada quebra; só quem decidiu fica sabendo que o aviso não chegou.
+
+Toda aprovação ou recusa é de uma pessoa da equipe. O Delfus não decide sozinho.
+
+### Tags que mudam com a decisão
+
+Com o destino em **Fórum** e a revisão ligada, o post pode mostrar em que pé está a decisão. Em **Tags que mudam com a decisão**, escolha tags do fórum para:
+
+- **Tag enquanto aguarda decisão:** o post já nasce com ela.
+- **Tag ao aprovar:** ao aprovar, o Delfus tira a tag de aguardando e põe esta.
+- **Tag ao recusar:** o mesmo, ao recusar.
+
+Cada uma é opcional (**Nenhuma**). As três precisam ser diferentes entre si e diferentes das tags que todo post leva. Com alguma tag de decisão escolhida, as tags fixas do post vão até 4, porque o Discord aceita no máximo 5 tags por post. **Pedir mais informações** não mexe em tag.
+
+Para achar no fórum o que falta decidir, filtre pela tag de aguardando.
+
+As tags vêm do próprio fórum: crie-as no Discord, em **Editar canal › Tags**, antes de escolher.
+
+## Ações automáticas
+
+Em **Ações automáticas**, o Delfus faz algo sozinho em três momentos:
+
+- **Quando alguém envia**;
+- **Quando aprovar** e **Quando recusar** (só com a revisão ligada).
+
+Cada momento aceita até 5 ações:
+
+- **Dar cargo** a quem enviou.
+- **Tirar cargo** de quem enviou.
+- **Abrir ticket** na categoria que você escolher. O ticket abre com as respostas e um link para a mensagem original (os arquivos ficam na mensagem original). Veja [Tickets](tickets.md).
+
+Regras:
+
+- **Um envio abre no máximo um ticket.** Não dá para abrir ticket ao enviar e também na decisão.
+- O mesmo momento não pode dar e tirar o mesmo cargo.
+- Ao salvar, o painel só deixa escolher um cargo que **você** pode dar. Cargo de integração (de outro bot) não aparece.
+- Sem tickets configurados, **Abrir ticket** fica indisponível, com o atalho **Configurar tickets para abrir ticket**.
+- Desligar a revisão tira as ações de **Quando aprovar** e **Quando recusar**.
+
+Cada ação feita aparece na mensagem ("Cargo @Equipe dado.", "Ticket aberto: #..."). Se uma ação não der certo, por exemplo o cargo está acima do cargo do Delfus ou a pessoa saiu do servidor, a mensagem diz o que faltou e por quê. Nas ações de quando alguém envia, a pessoa recebe a confirmação de sempre e, se o ticket abriu, o link dele.
+
+As ações de quando alguém envia são regras fixas: elas não leem as respostas.
+
+## Testar o seu formulário
+
+Quem tem **Gerenciar Servidor** consegue abrir e enviar o formulário para testar, mesmo quando um membro comum seria barrado:
+
+- depois de já ter respondido, com **Cada pessoa responde uma vez só** ligado;
+- antes de **Abre em** ou depois de **Fecha em**;
+- com o número de **Fecha com quantas respostas** atingido;
+- antes de passar o minuto entre dois envios.
+
+Esses envios saem no canal com a linha "Teste da equipe" e **não contam** para "uma vez só" nem para o número máximo de respostas. Depois do teste, você mesmo ainda pode responder de verdade.
+
+Quando nada disso barraria, o envio de quem tem Gerenciar Servidor é um envio comum: conta como qualquer outro.
+
+O teste não passa por cima de tudo:
+
+- os cargos exigidos em **Só quem tem um destes cargos pode responder** e a restrição de cargos do botão continuam valendo;
+- os limites **Por pessoa, por dia**, **Todo mundo, por minuto** e **Todo mundo, por dia** valem para todo mundo, inclusive para quem testa;
+- o envio de teste marca os cargos de **Marcar estes cargos quando chegar um envio** como um envio comum.
+
+O envio de teste passa pelo fluxo inteiro: chega com os botões de **Aprovar**, **Recusar** e **Pedir mais informações** e dispara as ações automáticas (cargo e ticket). É assim que você confere, com uma conta só, se a revisão e as ações estão do jeito que queria. Depois, apague a mensagem do teste e desfaça o que as ações fizeram, se for o caso.
+
+!!! tip "Dica"
+    Depois de editar um formulário, clique no botão do Discord e envie uma resposta de teste. Assim você vê a janela e a mensagem das respostas como a equipe vai ver.
+
+## Privacidade: o que o Delfus guarda
+
+**O Delfus não guarda as respostas, os arquivos nem as decisões da equipe.** Tudo fica só nas mensagens do Discord:
+
+- as respostas e os arquivos, na mensagem do canal ou no post do fórum;
+- a decisão, quem decidiu e o motivo, na mesma mensagem e na DM de quem enviou;
+- no ticket aberto por uma ação, as respostas entram como mensagens do ticket.
+
+Na prática:
+
+- **Apagar a mensagem apaga o registro.** Não existe cópia em outro lugar para recuperar.
+- **Não há lista nem exportação de respostas no painel.** A tela **Formulários** mostra os formulários, não as respostas.
+- O que o Delfus guarda são contadores, para os limites, e, nos formulários com **Cada pessoa responde uma vez só**, a marca de que aquela pessoa já respondeu, sem o conteúdo.
+
+Por isso, escolha bem o canal das respostas: quem vê o canal vê as respostas.
+
+## Exemplos
+
+!!! example "Candidatura à equipe com revisão"
+    Crie "Vaga na equipe" com idade, experiência (parágrafo), horários (caixas de seleção) e um print do perfil (arquivo). Mande para um fórum privado da staff, ligue a revisão com o cargo "Admin" e, em **Quando aprovar**, **Dar cargo** "Moderador em teste" e **Abrir ticket** na categoria "Entrevista". Ligue **Cada pessoa responde uma vez só** e **Fecha em** no fim do mês. Cada candidatura vira um post; o admin aprova, a pessoa ganha o cargo, recebe a DM e o ticket da entrevista já abre com as respostas. Para montar isso mais rápido, use o modelo **Recrutamento da equipe** e siga [Como montar um recrutamento](recrutamento.md).
+
+!!! example "Denúncia"
+    Crie "Denúncia" com **Pessoas do servidor** (quem), **Canais** (onde), **Parágrafo** (o que aconteceu) e **Arquivo** (print). Mande para o canal privado da moderação e marque o cargo "Moderação" em **Marcar estes cargos quando chegar um envio**. Num painel de regras, adicione um botão "Denunciar" com **Abrir formulário**.
+
+!!! example "Inscrição em evento"
+    Crie "Campeonato de sábado" com nick, time (lista de opções) e uma **Caixa de confirmação** "Li o regulamento". Ponha **Fecha em** na sexta à noite e **Fecha com quantas respostas** em 32. Quem tenta depois lê que o formulário já fechou.
+
+## Requisitos
+
+O Delfus precisa, no canal ou fórum das respostas:
+
+- **Ver canal** e **Enviar mensagens**. No fórum, também **Enviar mensagens em tópicos**.
+- **Anexar arquivos:** sem ela, os arquivos vão só como link do Discord, que expira, e respostas longas chegam cortadas.
+- **Gerenciar tópicos**, no fórum, para usar tag moderada e reabrir post arquivado.
+
+E, conforme o que você ligar:
+
+- **Gerenciar cargos**, com o cargo do Delfus acima dos cargos que ele dá ou tira, para as ações de cargo.
+- **Mencionar @everyone, @here e todos os cargos**, para marcar um cargo que não pode ser mencionado por todos.
+- [Tickets](tickets.md) configurados, para a ação **Abrir ticket**.
+
+Para criar e editar formulários no painel, é preciso ter **Gerenciar Servidor** no servidor.
+
+## Problemas comuns
+
+### O botão diz "Este formulário não existe mais"
+O formulário que o botão abria foi excluído. Edite a mensagem em **Mensagens & cargos**: o editor avisa "O formulário que este botão abria foi excluído." Escolha outro formulário e publique de novo. Para pausar um formulário sem quebrar os botões, desligue em vez de excluir. Antes de excluir, o painel diz quantos botões abrem aquele formulário.
+
+### O botão diz "Este formulário está desligado no momento"
+O formulário está com **Ligado** desligado na lista de **Formulários**. Ligue de novo. O editor do botão também avisa: "Este formulário está desligado: quem clicar vai ler que ele está fechado."
+
+### As respostas chegam sem os arquivos, só com link
+Falta ao Delfus a permissão **Anexar arquivos** no canal das respostas. O dono do servidor recebe um aviso por mensagem direta (uma vez por dia). Dê a permissão ao Delfus nesse canal.
+
+### As respostas não chegam no fórum
+Se o fórum exige tag, o post precisa de uma. Abra o formulário e marque pelo menos uma tag do fórum. Tag moderada só funciona se o Delfus tiver **Gerenciar tópicos**. Enquanto isso, quem envia recebe as respostas de volta e o dono do servidor recebe um aviso por mensagem direta.
+
+### A pessoa não recebeu a DM da decisão
+Ela está com as mensagens diretas fechadas para o Delfus. A decisão fica registrada na mensagem das respostas do mesmo jeito, e quem decidiu vê o aviso "A pessoa está com a DM fechada para o bot e não recebeu o aviso." Avise a pessoa de outro jeito, se precisar.
+
+### O canal das respostas foi apagado
+Quem envia lê que as respostas não foram entregues, e recebe o que escreveu de volta. O dono do servidor recebe um aviso por mensagem direta, uma vez por dia. Escolha outro canal no formulário.
+
+Veja também: [Como montar um recrutamento](recrutamento.md), [Mensagens e embeds](mensagens.md), [Tickets](tickets.md), [Gestão de equipe](equipe.md).
 
 
 ---
@@ -1789,7 +2923,7 @@ principais módulos. Cada um é ativado e configurado pelo [Dashboard](https://a
 
 -   :material-shield-check: **Moderação e segurança**
 
-    Punições, logs de ação, anti-raid, anti-invite e backups.
+    Punições, comandos da equipe, filtros de mensagem, AutoMod do Discord, modo raid, anti-raid, anti-nuke e backups.
 
     [:octicons-arrow-right-24: Detalhes](moderacao.md)
 
@@ -1823,11 +2957,11 @@ principais módulos. Cada um é ativado e configurado pelo [Dashboard](https://a
 
 Todos os módulos, por área — tudo configurado no painel:
 
-- **Segurança**: [Anti-raid](anti-raid.md), [Anti-invite](anti-invite.md), [Honeypot](honeypot.md) e [Backups](backup.md)
+- **Segurança**: [Comandos da equipe](comandos-equipe.md), [Filtros de mensagem](filtros-mensagem.md), [AutoMod do Discord](automod-discord.md), [Anti-raid](anti-raid.md), [Modo raid](modo-raid.md), [Anti-invite](anti-invite.md), [Honeypot](honeypot.md), [Anti-nuke](equipe-invadida.md) e [Backups](backup.md)
 - **Recepção e cargos**: [Cargos automáticos](auto-roles.md) e [Cargos por reação](reaction-roles.md)
 - **Monetização**: [Recompensas de boost](boost.md) e [Famílias](familia.md)
-- **Engajamento**: [Mensagens e embeds](mensagens.md), [Emojis](emojis.md), [Eventos com drops](eventos-drops.md), [Aniversários](aniversarios.md), [Correio elegante](correio.md), [Automações de canal](automacoes.md) e [Voz dinâmica](voz-dinamica.md)
-- **Operação**: [Gestão de equipe](equipe.md) e [Oráculo](oraculo.md)
+- **Engajamento**: [Sequência](sequencia.md), [Mensagens e embeds](mensagens.md), [Alertas sociais](alertas-sociais.md), [Emojis](emojis.md), [Eventos com drops](eventos-drops.md), [Aniversários](aniversarios.md), [Correio elegante](correio.md), [Automações de canal](automacoes.md) e [Voz dinâmica](voz-dinamica.md)
+- **Operação**: [Gestão de equipe](equipe.md), [Tickets](tickets.md), [Formulários](formularios.md), [Como montar um recrutamento](recrutamento.md) e [Oráculo](oraculo.md)
 - **Utilidades**: [Encurtador de links](links.md), [Download de vídeos](video.md) e [Transcrição de áudio](transcricao.md)
 
 <div class="dx-band" markdown>
@@ -1940,7 +3074,7 @@ Veja também: [Anti-invite](anti-invite.md), [Automações de canal](automacoes.
 
 Monte mensagens e embeds completos num editor visual, salve como modelos reutilizáveis e publique no canal do Discord que quiser. O Delfus envia como ele mesmo ou através de um webhook com nome e avatar personalizados. Depois de publicar, dá para editar a mensagem já enviada sem apagar e repostar.
 
-A rota fica em `/dashboard/messages` no painel.
+No painel, fica em **Engajamento > Mensagens & cargos** (`/dashboard/messages`).
 
 ![Editor de mensagens e embeds no painel do Delfus](../assets/dashboard/mensagens.webp){ .dx-shot width="1200" height="934" fetchpriority=high }
 
@@ -1950,13 +3084,13 @@ A rota fica em `/dashboard/messages` no painel.
 
 O fluxo tem três etapas: você edita, salva e envia.
 
-**Editar.** O editor é dividido em duas colunas: o formulário à esquerda e uma prévia ao vivo à direita (no desktop; no mobile a prévia abre num painel lateral). Cada alteração no formulário aparece na prévia na hora. O editor tem desfazer/refazer e um contador de caracteres dos embeds. O formulário se divide em quatro seções: Remetente, Conteúdo, Embeds e Botões.
+**Editar.** O editor é dividido em duas colunas: o formulário à esquerda e uma prévia ao vivo à direita (no desktop; no mobile a prévia abre num painel lateral). Cada alteração no formulário aparece na prévia na hora. O editor tem desfazer/refazer e um contador de caracteres dos embeds. O formulário se divide em seções: Remetente, Conteúdo, Embeds, Botões de link e Botões com ação.
 
 **Salvar.** Toda mensagem é salva com um nome (ex.: "Boas-vindas", "Regras", "Anúncio"). O modelo salvo guarda todo o conteúdo e fica disponível para reenviar ou editar depois. Você precisa salvar antes de poder enviar.
 
 **Enviar.** Ao enviar, você escolhe o canal de destino e o modo (Bot ou Webhook). O painel chama o bot, que entrega a mensagem no canal e devolve o link do Discord. Cada envio vira um registro na lista "Envios" da mensagem, com canal, modo e data. A partir desse registro você consegue reenviar para atualizar a mensagem publicada.
 
-Não há agendamento. O envio é imediato: você clica em Enviar e a mensagem aparece no canal.
+O envio é imediato: você clica em Enviar e a mensagem aparece no canal. Para o bot postar sozinho em horários marcados, use as [mensagens agendadas](automacoes.md#mensagens-agendadas).
 
 ### Modos de envio
 
@@ -1997,9 +3131,75 @@ Até 10 embeds por mensagem. Cada embed pode ter:
 
 A soma de todos os textos dos embeds (títulos, descrições, rodapés, nomes de autor, nomes e valores de campos) não pode passar de 6000 caracteres no total. O contador no topo do editor mostra esse valor e fica vermelho quando estoura.
 
-### Botões
+### Botões de link
 
-Botões de link, organizados em até 5 linhas com até 5 botões cada. Cada botão tem um rótulo (até 80 caracteres), uma URL de destino e, opcionalmente, um emoji. São botões de link: levam a uma URL externa, não disparam ações no bot.
+Botões que levam a uma URL externa, organizados em até 5 linhas com até 5 botões cada. Cada botão tem um texto (até 80 caracteres), uma URL de destino (precisa começar com `https://`) e, se quiser, um emoji. Botão de link só abre o endereço: não faz nada no bot.
+
+### Botões com ação
+
+Na seção **Botões com ação**, os botões e menus fazem algo quando alguém clica. Em **+ Adicionar**, escolha (até 25 por mensagem):
+
+- **Botão:** um botão com uma ação.
+- **Menu:** uma lista de opções, cada uma com a sua ação.
+
+Cada botão ou opção de menu tem um **Tipo de ação**:
+
+| Tipo de ação | O que acontece ao clicar |
+| --- | --- |
+| **Responder com texto** | O bot responde com o texto que você escreveu. |
+| **Responder com um embed** | O bot responde com um embed que você criou em Mensagens. O mesmo embed serve para vários botões. |
+| **Dar/remover cargo** | O bot dá ou tira um cargo de quem clicou. |
+| **Abrir ticket** | Abre um ticket na categoria que você escolher (veja [Tickets](tickets.md)). |
+| **Abrir formulário** | Abre uma janela com as perguntas de um formulário. As respostas vão para o canal da equipe (veja [Formulários](formularios.md)). |
+
+Uma mensagem com botões com ação vira um **painel de botões** e fica fixa num canal. Para colocá-la no Discord, você publica o painel num canal. Se ele só deve aparecer quando alguém clicar em outro painel, use **Salvar sem publicar** na janela de publicar e escolha este painel em **Responder com um embed** no botão ou menu de lá.
+
+#### Onde a resposta aparece
+
+Nas ações de responder (texto ou embed), você escolhe onde a resposta aparece:
+
+- **Responder só para quem clicou:** a resposta aparece no canal, mas só quem clicou vê.
+- **Enviar por DM:** a resposta vai para a mensagem direta (DM) de quem clicou, com o nome do servidor no topo. No canal, só quem clicou vê o aviso "Te mandei por DM.".
+
+Com **Enviar por DM** ligado, a opção "Responder só para quem clicou" some, porque a resposta já é só da pessoa. A resposta fica no servidor, só para quem clicou, nestes casos:
+
+- a pessoa está com as mensagens diretas fechadas;
+- a pessoa pediu várias DMs seguidas (depois de um minuto, o bot volta a mandar por DM);
+- a resposta tem botões ou menus com ação, que não funcionam na DM;
+- a resposta é grande demais para caber na DM junto com o nome do servidor.
+
+Em todos esses casos, o bot diz à pessoa por que a resposta ficou ali.
+
+#### Dar, tirar e trocar cargo
+
+Na ação **Dar/remover cargo**, escolha o **Cargo** e, em **O que faz**:
+
+- **Alternar:** o primeiro clique dá o cargo e o segundo tira.
+- **Dar:** só dá o cargo; clicar de novo não tira.
+- **Tirar:** só tira o cargo de quem tem; clicar de novo não dá.
+
+Opções extras para **Alternar** e **Dar**:
+
+- **Só um por vez:** troca entre os outros botões de cargo do mesmo painel que também estão marcados assim. Ao receber este cargo, a pessoa perde o dos outros. Bom para escolher uma cor ou um pronome só.
+- **Tirar estes cargos ao dar (opcional):** escolha até 5 cargos que saem quando o botão dá o cargo, mesmo que não estejam em nenhum botão do painel. É a troca de cargo.
+
+Em qualquer modo, **Mensagem ao dar** e **Mensagem ao tirar** (opcionais) definem o texto que quem clicou vê. Use `{cargo}` para o nome do cargo. Só quem clicou vê essa resposta.
+
+!!! example "Verificação com troca de cargo"
+    Crie um botão "Verificar" com a ação **Dar/remover cargo**, cargo "Membro", **O que faz: Dar**. Em **Tirar estes cargos ao dar**, escolha "Não verificado". Quem clica ganha "Membro" e perde "Não verificado" no mesmo clique.
+
+Na troca de cargo, o bot dá o cargo primeiro e depois tira os outros. Se algum cargo não puder sair, o que deu certo fica, e a pessoa vê qual cargo não saiu e por quê. No modo **Dar**, quem já tem o cargo também perde os cargos da lista ao clicar. No modo **Alternar**, se o clique tirar o cargo, os cargos da lista não voltam: o bot não devolve cargos.
+
+!!! note "Permissões para cargos"
+    Para dar e tirar cargos, o bot precisa da permissão **Gerenciar cargos**, e o cargo do bot precisa estar **acima** de todos os cargos que ele dá ou tira. Cargos controlados por uma integração (de outro bot, por exemplo) não podem ser dados nem tirados por botão. Em **Tirar estes cargos ao dar**, o painel só oferece cargos abaixo do seu e avisa quando um cargo escolhido está acima do bot.
+
+#### Restringir quem pode usar
+
+Ligue **Restringir quem pode usar** num botão para escolher os **Cargos que podem usar**. Quem não tem um desses cargos vê o **Aviso para quem não pode**.
+
+#### Publicar o painel
+
+Ao publicar um painel de botões, aparece um aviso com o canal onde ele saiu (por exemplo, "Painel publicado em #regras.") e o atalho **Ver no Discord**, que abre a mensagem publicada. Se o painel estiver desativado, ele é salvo mas não sai no canal, e o aviso diz isso. Se o Discord recusar a publicação, o aviso diz que o painel foi salvo, mas não publicado.
 
 ### Variáveis
 
@@ -2059,7 +3259,7 @@ O editor tem um diálogo de JSON para colar ou copiar a estrutura completa da me
 ## Perguntas frequentes
 
 ### Consigo agendar o envio?
-Não. O envio é imediato. O fluxo é salvar o modelo e enviar quando quiser.
+Não por esta tela: aqui o envio é imediato. Para postar sozinho em horários que se repetem, crie uma [mensagem agendada](automacoes.md#mensagens-agendadas) em **Automações**.
 
 ### A mensagem publicada some se eu editar o modelo no painel?
 Não. Editar o modelo salvo não toca na mensagem já publicada. Para refletir as mudanças no Discord, use **Atualizar publicação** no card Envios.
@@ -2075,6 +3275,12 @@ Não. Se a mensagem original foi removida, o bot avisa que ela não existe mais.
 
 ### Qual a diferença entre Bot e Webhook?
 No modo Bot a mensagem aparece como o bot Delfus. No modo Webhook ela aparece com o nome e avatar que você definir. O conteúdo é o mesmo; muda só a identidade do remetente.
+
+### O botão que responde por DM não mandou nada no privado. Por quê?
+Quase sempre a pessoa está com as mensagens diretas fechadas. Nesse caso, a resposta aparece no canal, só para ela, com o motivo. O mesmo acontece se ela clicar muitas vezes seguidas ou se a resposta tiver botões com ação.
+
+### O botão deu o cargo, mas não tirou o outro. Por quê?
+O cargo que devia sair provavelmente está acima do cargo do bot, ou o bot está sem a permissão Gerenciar cargos. A pessoa vê na resposta qual cargo não saiu. Suba o cargo do bot acima dele e peça para clicar de novo.
 
 ### As variáveis funcionam dentro dos embeds e botões?
 Sim. O bot resolve as variáveis em qualquer campo de texto da mensagem no momento do envio.
@@ -2100,16 +3306,16 @@ Toda punição começa com um comando da staff e passa pelas mesmas checagens an
 
 Primeiro o bot confere o alvo: ninguém pune a si mesmo, e mute, ban e kick não funcionam em outros bots. Depois valida a hierarquia de cargos. O cargo do bot e o seu precisam estar acima do cargo da pessoa. Isso vale até para Administradores: você não pune alguém com cargo igual ou maior que o seu.
 
-Ban, mute e kick pedem **Confirmar / Cancelar** antes de agir. Warn, unwarn e unmute vão direto. Aplicada a punição, a pessoa pode receber um aviso por DM (se você ativou), o canal da staff pode ser notificado e tudo fica gravado no histórico.
+Banir, silenciar e expulsar pedem **Confirmar / Cancelar** antes de agir. Advertir, remover advertência e remover silêncio vão direto (o `/advertir` só pergunta antes quando outro moderador puniu a mesma pessoa há pouco, veja [Aviso de punição recente](#aviso-de-punicao-recente)). Aplicada a punição, a pessoa pode receber um aviso por DM (se você ativou), o canal da staff pode ser notificado e tudo fica gravado no histórico.
 
 !!! example "Exemplo"
-    Alguém posta um print de golpe no chat. Você roda `/ban`, confirma no botão e pronto: o Delfus apaga as mensagens das últimas 24h do autor, manda uma DM com o motivo (e link de apelação, se você configurou) e registra tudo no histórico. A staff vê no resultado se a DM chegou.
+    Alguém posta um print de golpe no chat. Você roda `/banir`, confirma no botão e pronto: o Delfus apaga as mensagens das últimas 24h do autor, manda uma DM com o motivo (e o botão **Solicitar apelo**, se o servidor aceita apelos pelos tickets) e registra tudo no histórico. A staff vê no resultado se a DM chegou.
 
 ### Punições que se escalam sozinhas
 
-Cada warn soma um ponto no contador da pessoa. Você define o que acontece ao bater um número exato: silenciar, expulsar, banir, dar ou tirar um cargo.
+Cada aviso soma um ponto no contador da pessoa. Você define o que acontece ao bater um número exato: silenciar, expulsar, banir, dar ou tirar um cargo.
 
-A staff só usa `/warn` e o bot escala a punição sozinho. Ele ainda mostra uma barra de progresso a cada advertência, tipo `Avisos: ▓▓░ 2/3 → mute 1h`, então todo mundo enxerga o que vem pela frente.
+A staff só usa `/advertir` e o bot escala a punição sozinho. Ele ainda mostra uma barra de progresso a cada advertência, tipo `Avisos: ▓▓░ 2/3 → mute 1h`, então todo mundo enxerga o que vem pela frente.
 
 ### Segunda chance pra quem se comporta
 
@@ -2120,35 +3326,100 @@ Com a **expiração de warns** ativada, advertências antigas deixam de contar d
 
 ### Histórico e auditoria
 
-O `/warnlist` mostra o histórico completo de uma pessoa: quem puniu, tipo, motivo, data, duração e se foi auto-ação. O **registro de ações (action log)** pode publicar num canal de auditoria quase tudo que rola no servidor: mensagens apagadas, entradas e saídas, mudanças de cargo, bans. Sempre identificando o autor pelo log de auditoria do Discord.
+O `/historico` mostra o histórico completo de uma pessoa: quem puniu, tipo, motivo, data, duração e se foi auto-ação. Punição corrigida depois aparece com "(editado)". O **registro de ações (action log)** pode publicar num canal de auditoria quase tudo que rola no servidor: mensagens apagadas, entradas e saídas, mudanças de cargo, bans. Sempre identificando o autor pelo log de auditoria do Discord.
+
+### Cargos imunes
+
+Escolha cargos que o Delfus nunca pune. Quem tem um deles não é punido pelos comandos `/advertir`, `/silenciar`, `/expulsar` e `/banir`. Se alguém da equipe tentar, o bot responde que o membro está protegido pelo cargo e não aplica nada.
+
+As defesas automáticas ([golpes em imagem](anti-raid.md), [convites](anti-invite.md), canal-armadilha, [filtros de mensagem](filtros-mensagem.md) e [AutoMod do Discord](automod-discord.md)) também respeitam a lista. Elas ainda apagam a mensagem problemática, mas não punem a pessoa: só registram o caso e avisam a equipe que ela foi detectada e tem cargo imune. O `/recentes` deixa os imunes de fora da lista.
+
+!!! warning "Uma exceção"
+    O [Anti-nuke](equipe-invadida.md) não respeita esta lista. Se um moderador imune começar a apagar canais ou banir em massa, ela age do mesmo jeito.
+
+Use para a equipe de confiança, bots parceiros ou cargos de staff que nunca devem levar castigo por engano. Até 20 cargos.
+
+### Motivos prontos
+
+Cadastre até 25 motivos, cada um com um **Rótulo** curto (até 40 caracteres, ex.: "Divulgação") e um **Texto** completo (até 300, ex.: "Divulgação sem autorização (regra 4).").
+
+Quando alguém da equipe escreve o motivo em `/advertir`, `/silenciar`, `/expulsar`, `/banir` ou `/caso motivo`, os motivos prontos aparecem como sugestão. Escolher um grava o texto completo. Escrever um motivo livre continua valendo.
+
+Assim a pessoa punida lê sempre a mesma explicação, e o histórico fica fácil de comparar.
+
+### Aviso de punição recente
+
+Dois moderadores vendo a mesma confusão podem punir a mesma pessoa duas vezes. Para evitar isso, se outro moderador puniu alguém há pouco, o Delfus avisa antes de você aplicar outra punição:
+
+- No `/advertir`, ele mostra quem deu o aviso e quando, e pergunta **Aplicar** ou **Cancelar**.
+- No `/silenciar`, `/expulsar` e `/banir`, o aviso aparece dentro da confirmação que esses comandos já pedem.
+
+Você escolhe por quantos minutos o aviso vale (de 0 a 60). Servidor que nunca mexeu nisso fica com 5 minutos. Com 0, o aviso desliga. Quem pune várias vezes seguidas a mesma pessoa, sozinho, não vê o aviso: ele só aparece quando a punição anterior foi de outro moderador.
+
+### Editar uma punição já aplicada
+
+Errou o motivo ou deu um castigo longo demais? Corrija a punição sem tirar e aplicar outra. O que dá para mudar:
+
+- **Motivo**: em qualquer punição (aviso, castigo, expulsão ou banimento). De 1 a 500 caracteres.
+- **Duração**: só em castigo e em ban temporário que ainda estão valendo.
+
+A nova duração conta **desde quando a punição foi aplicada**, não a partir de agora. Exemplo: um castigo de 1 hora aplicado às 14h, mudado para 2 horas, termina às 16h. Se a nova duração já tivesse acabado (ex.: mudar para 10 minutos um castigo aplicado há meia hora), o Delfus recusa e sugere tirar a punição com `/remover-silencio` ou `/remover-banimento`.
+
+Os limites são os do Discord: castigo vai até 28 dias e ban temporário até 365 dias, com mínimo de 1 minuto. Num castigo, o Delfus reaplica o castigo no Discord antes de gravar a mudança. Se o Discord recusar (por exemplo, o membro saiu ou subiu de cargo), nada muda.
+
+Toda alteração fica registrada: quem mudou, quando, por onde (Discord ou painel) e o valor de antes e de agora. O `/historico` e o painel marcam a punição como "(editado)", e o registro de ações publica a mudança.
+
+**Pelo painel:** em **Punições > Histórico**, clique em **Editar** na linha da punição. O diálogo **Editar punição** mostra a duração de hoje e calcula o **Novo fim** enquanto você escolhe. Clique em **Salvar**. A marca **editado** ao lado do motivo abre a lista **Alterações da punição**.
+
+**Pelo Discord:** use `/caso motivo` ou `/caso duracao`. Na opção `caso`, digite o nome do membro ou o número do caso e escolha na lista (punições recentes do servidor). A resposta aparece só para você e mostra o antes e o agora.
+
+#### Quem pode alterar punições
+
+Pelo Discord, quem altera precisa ter a mesma permissão de quem aplica aquele tipo de punição (Moderar membros, Expulsar membros ou Banir membros) e um cargo acima do membro punido.
+
+Em **Quem pode alterar punições**, você pode restringir mais: escolha até 20 cargos, e só quem tem um deles, o dono do servidor e quem é Administrador alteram punições pelo Discord. Vazio, todo moderador altera. Pelo painel, quem tem acesso ao painel altera.
 
 ## Comandos
 
+No Discord em português, os comandos aparecem com os nomes abaixo. Em outro idioma, aparecem com o nome em inglês (entre parênteses).
+
 | Comando | O que faz |
 | --- | --- |
-| `/warn` | Adverte alguém, soma no contador, mostra a barra de progresso e dispara gatilhos automáticos ao bater o número configurado. |
-| `/unwarn` | Remove uma advertência pela `id_advertencia` (vista no `/warnlist`) ou, sem ID, a mais recente. |
-| `/warnlist` | Mostra o histórico de punições, 5 por página. Ver o seu é livre; ver o de outra pessoa exige cargo maior que o dela. |
-| `/mute` | Silencia via timeout do Discord. `duration` opcional (ex.: `30s`, `5min`, `2h`); sem duração, vai no máximo de 28 dias. Pede confirmação. |
-| `/unmute` | Tira o silêncio. Avisa se a pessoa não estava silenciada. |
-| `/ban` | Bane. `duration` opcional para ban temporário; sem ela, é permanente. Apaga as mensagens das últimas 24h. Pede confirmação. |
-| `/kick` | Expulsa do servidor (a pessoa pode voltar com novo convite). Pede confirmação. |
+| `/advertir` (`/warn`) | Adverte alguém, soma no contador, mostra a barra de progresso e dispara gatilhos automáticos ao bater o número configurado. |
+| `/remover-advertencia` (`/unwarn`) | Remove uma advertência pela `id_advertencia` (vista no `/historico`) ou, sem ID, a mais recente. |
+| `/historico` (`/warnlist`) | Mostra o histórico de punições, 5 por página. Ver o seu é livre; ver o de outra pessoa exige cargo maior que o dela. |
+| `/silenciar` (`/mute`) | Silencia via castigo (timeout) do Discord. Duração opcional (ex.: `30s`, `5min`, `2h`); sem duração, vai no máximo de 28 dias. Pede confirmação. |
+| `/remover-silencio` (`/unmute`) | Tira o silêncio. Avisa se a pessoa não estava silenciada. |
+| `/banir` (`/ban`) | Bane. Duração opcional para ban temporário; sem ela, é permanente. Apaga as mensagens da pessoa do último dia; em `apagar_mensagens` você escolhe de 0 a 7 dias. Pede confirmação. |
+| `/expulsar` (`/kick`) | Expulsa do servidor (a pessoa pode voltar com novo convite). Pede confirmação. |
+| `/caso motivo` | Corrige o motivo de uma punição já aplicada. Veja [Editar uma punição já aplicada](#editar-uma-punicao-ja-aplicada). |
+| `/caso duracao` | Corrige a duração de um castigo ou ban temporário em vigor. |
 
 !!! note "Opções"
-    Todos os comandos pedem o **usuário**. O **motivo** é sempre opcional (aparece na DM, no histórico e no log). A **duração** de `/mute` e `/ban` aceita segundos (`s`), minutos (`m`/`min`) e horas (`h`). Número sem unidade vira segundos.
+    Todos os comandos de punição pedem o **usuário**. O **motivo** é opcional, a não ser que você ligue "Exigir motivo nas punições" (aparece na DM, no histórico e no log). Ao escrever o motivo, os [motivos prontos](#motivos-prontos) do servidor aparecem como sugestão. A **duração** aceita segundos (`s`), minutos (`m`/`min`), horas (`h`), dias (`d`) e semanas (`w`). Número sem unidade vira segundos.
+
+Para trancar canais, limpar mensagens, pôr modo lento ou tirar de uma vez quem acabou de entrar, veja [Comandos da equipe](comandos-equipe.md).
 
 ## Configuração
 
-As punições rodam pelos comandos no Discord. O **comportamento** delas você ajusta no [Dashboard](https://admin.delfus.app), na seção **Moderação**.
+As punições rodam pelos comandos no Discord. O **comportamento** delas você ajusta no [Dashboard](https://admin.delfus.app), em **Segurança e Moderação > Punições**. A seção tem quatro abas:
 
-O essencial para deixar pronto:
+- **Eficácia**: os números das punições do servidor.
+- **Histórico**: cada punição aplicada, com os botões para editar, perdoar ou encerrar.
+- **Defesas do bot**: o que as defesas automáticas fizeram e quando não conseguiram agir (veja [Filtros de mensagem](filtros-mensagem.md)).
+- **Configuração**: as regras de punição, em cartões.
 
-1. **Avisos por DM:** ligue ou desligue a DM por tipo de punição. Por padrão, warn e unwarn avisam; mute, kick e ban vêm desligados.
-2. **Canal de logs:** escolha onde caem as notificações da staff e o reconhecimento de bom comportamento.
-3. **Link de apelação:** uma URL incluída nas DMs para a pessoa contestar.
-4. **Gatilhos automáticos:** cadastre regras "ao atingir X warns → ação" (silenciar, expulsar, banir, dar ou tirar cargo).
-5. **Expiração de warns:** ative e defina o prazo em dias, semanas ou meses.
-6. **Action log:** ative o registro, escolha um canal (ou um por tipo de evento) e use os filtros para ignorar bots, canais e cargos.
+Na aba **Configuração**:
+
+1. **Punição automática por avisos:** cadastre regras "quando chegar a X avisos → ação" (silenciar, expulsar, banir, dar ou tirar cargo).
+2. **Validade dos avisos:** ative e defina o prazo (duração e unidade).
+3. **Avisos e notificações:** **Exigir motivo nas punições**, **Enviar mensagem privada quando punido**, **Enviar mensagem no canal quando punido** e o **Canal de aviso das punições** (sem canal, nenhum aviso é enviado).
+4. **Equipe:** **Cargos imunes**, **Quem pode alterar punições**, **Motivos prontos** (botão **Adicionar motivo**) e **Aviso de punição recente (minutos)**.
+5. **Mensagens privadas por tipo de punição:** ligue ou desligue a DM e ajuste o texto de cada tipo.
+
+Clique em **Salvar configurações** no fim da página. O bot passa a usar a configuração nova na hora.
+
+O registro de ações (action log) fica em outra seção: **Segurança e Moderação > Registro de ações**.
 
 !!! tip "Personalização"
     Dá pra customizar o embed de cada tipo de punição (título, cor, imagem, campos) usando variáveis como `{user}`, `{staff}`, `{reason}`, `{duration}` e `{guild}`.
@@ -2156,32 +3427,205 @@ O essencial para deixar pronto:
 ## Exemplos
 
 !!! example "Punição em escada, sem decidir caso a caso"
-    Configure "3 warns → mute 1h", "5 warns → mute 12h", "7 warns → ban". A staff só usa `/warn`; o Delfus escala a punição sozinho e mostra a barra de progresso a cada aviso. Ninguém precisa lembrar de cabeça qual é o próximo passo.
+    Configure "3 warns → mute 1h", "5 warns → mute 12h", "7 warns → ban". A staff só usa `/advertir`; o Delfus escala a punição sozinho e mostra a barra de progresso a cada aviso. Ninguém precisa lembrar de cabeça qual é o próximo passo.
 
 !!! example "Segunda chance automática"
     Ative a expiração em 30 dias. Quem passar um mês sem novas advertências tem o histórico zerado. Se a queda desfizer um cargo de "observação" dado por gatilho, o bot remove o cargo sozinho e reconhece o bom comportamento no canal de logs.
 
-!!! example "Ban temporário com aviso e apelação"
-    Rode `/ban usuario:@Fulano duracao:2h motivo:flood` e confirme. Antes de sair do servidor, a pessoa recebe a DM com o motivo e o link de apelação, as mensagens das últimas 24h dela somem, e você vê no resultado se a DM foi entregue.
+!!! example "Ban temporário com aviso e apelo"
+    Rode `/banir`, escolha a pessoa, ponha `2h` na duração e "flood" no motivo, e confirme. Antes de sair do servidor, a pessoa recebe a DM com o motivo (e o botão **Solicitar apelo**, se os apelos estiverem ligados), as mensagens das últimas 24h dela somem, e você vê no resultado se a DM foi entregue.
 
 ## Perguntas frequentes
 
 ### Por que o silêncio "permanente" some depois de um tempo?
-O `/mute` usa o timeout do Discord, com teto de 28 dias. Um mute sem duração vira 28 dias. Para algo realmente permanente, use um cargo de "mutado" via gatilho de cargo, ou um ban.
+O `/silenciar` usa o castigo (timeout) do Discord, com teto de 28 dias. Um mute sem duração vira 28 dias. Para algo realmente permanente, use um cargo de "mutado" via gatilho de cargo, ou um ban.
 
 ### Posso usar `2d` ou `1w` na duração?
-Não. O campo aceita só segundos (`s`), minutos (`m`/`min`) e horas (`h`), tipo `30s`, `5min`, `2h`. Número sem unidade é lido como segundos.
+Pode. O campo aceita segundos (`s`), minutos (`m`/`min`), horas (`h`), dias (`d`) e semanas (`w`), tipo `30s`, `5min`, `2h`, `2d`. Número sem unidade é lido como segundos. O castigo continua limitado a 28 dias pelo Discord.
 
 ### A DM diz "DMs fechadas". A punição valeu mesmo assim?
 Valeu. A DM é independente da punição. Se a pessoa bloqueia DMs, o bot só registra isso e segue com o kick ou ban normalmente.
 
-### O `/unwarn` remove qual advertência?
-Com o `id_advertencia` (visto no `/warnlist`), remove aquela específica; sem ID, remove a mais recente. Nos dois casos a contagem é atualizada e fica tudo registrado.
+### O `/remover-advertencia` remove qual advertência?
+Com o `id_advertencia` (visto no `/historico`), remove aquela específica; sem ID, remove a mais recente. Nos dois casos a contagem é atualizada e fica tudo registrado.
+
+### Corrigi a duração. Por que a punição acabou antes do que eu esperava?
+A nova duração conta desde a aplicação, não a partir da correção. Um castigo aplicado há 40 minutos e mudado para 1 hora termina daqui a 20 minutos. O painel mostra o **Novo fim** antes de salvar.
+
+### Dá para mudar o tipo da punição (de castigo para ban, por exemplo)?
+Não. A edição muda só o motivo e a duração. Para trocar o tipo, tire a punição e aplique outra.
+
+### Cargo imune protege contra tudo?
+Contra os comandos de punição e as defesas automáticas, sim: a mensagem problemática ainda é apagada, mas a pessoa não é punida. O [Anti-nuke](equipe-invadida.md) é a exceção e age mesmo contra cargos imunes.
+
+### O aviso de punição recente me atrapalha. Dá para desligar?
+Dá. Em **Punições > Configuração**, no cartão **Equipe**, ponha 0 em **Aviso de punição recente (minutos)** e salve.
 
 !!! tip "Dica"
     Combine **gatilhos** com **expiração de warns**: monte a escada (3 → mute, 5 → ban) e ative a expiração em 30 dias. A staff só precisa advertir, a punição fica consistente e quem se comporta ganha histórico limpo, incluindo a remoção automática de cargos de "observação" quando a contagem cai.
 
-Veja também: [Anti-raid](anti-raid.md), [Honeypot](honeypot.md), [Gestão de equipe](equipe.md).
+Veja também: [Comandos da equipe](comandos-equipe.md), [Filtros de mensagem](filtros-mensagem.md), [Anti-nuke](equipe-invadida.md), [Anti-raid](anti-raid.md), [Gestão de equipe](equipe.md).
+
+
+---
+
+<!-- funcionalidades/modo-raid.md -->
+
+# Modo raid
+
+Um raid é quando dezenas de contas entram no seu servidor Discord de uma vez para floodar, divulgar ou assustar. O modo raid do Delfus é um estado de emergência: enquanto ele dura, o bot pausa os convites, trata quem entra, põe modo lento ou tranca os canais que você escolheu e avisa a equipe. Quando a onda passa, ele devolve tudo ao que era, sozinho.
+
+Fica no [Dashboard](https://admin.delfus.app), em **Proteções > Modo raid**, e no comando `/anti-raid`.
+
+!!! note "Modo raid e Golpes em imagem são coisas diferentes"
+    A aba **Golpes em imagem** ([Anti-raid](anti-raid.md)) olha as **mensagens**: reconhece arte de golpe e spam de imagens. O **modo raid** olha as **entradas** no servidor e segura a porta enquanto a onda dura. Os dois podem trabalhar juntos.
+
+## Como funciona
+
+### Quando liga
+
+O modo raid liga de três jeitos:
+
+- **Por número de entradas.** Você escolhe quantas pessoas, em quantos segundos. Ao alcançar a quantidade, o modo liga.
+- **Pelo aviso do Discord.** O próprio Discord marca quando detecta um raid no servidor. Com **Aviso de raid do Discord** ligado, esse aviso também liga o modo.
+- **Pelo enxame de golpes.** Com **Enxame de golpes** ligado, quando a proteção **Golpes em imagem** trava um enxame de contas mandando golpe, o modo raid liga junto.
+
+E você sempre pode ligar à mão, pelo painel (**Ligar o modo raid agora**) ou pelo comando `/anti-raid ativar`. Ligar à mão funciona mesmo com o modo automático desligado ou só avisando, e usa a configuração salva.
+
+Para ajudar a escolher o número, a tela olha as entradas do último mês e sugere um valor: o triplo de um minuto movimentado normal do seu servidor, nunca menos de 10 entradas em 60 segundos. Clique em **Usar a sugestão** para preencher.
+
+### Durante o raid
+
+Cada resposta tem a sua chave:
+
+- **Pausar os convites:** ninguém entra por convite até o modo sair. O Discord aceita uma pausa de no máximo 24 horas. Se você já tinha pausado os convites por mais tempo, o Delfus não encurta.
+- **Quem entrar durante o raid:** **Só contar e avisar a equipe**, **Castigo**, **Expulsar** ou **Banir por um tempo**. Com **Mandar mensagem direta antes**, a pessoa recebe uma explicação de que o servidor está sob ataque e pode tentar de novo em alguns minutos. A tela só oferece a punição que você mesmo tem permissão de aplicar no Discord.
+- **Modo lento:** segundos entre mensagens nos canais escolhidos (0 = não mexe). Canal que já tem modo lento igual ou maior fica como está.
+- **Trancar os canais:** ninguém fora da equipe manda mensagem nos canais escolhidos até o modo sair. O canal recebe um aviso dizendo até quando fica trancado.
+
+Em **Canais do modo lento e da trava** você escolhe até 25 canais. O modo raid não mexe em canal fora dessa lista. Logo abaixo, **O que o Delfus consegue fazer agora** mostra se faltam permissões para cada resposta ligada.
+
+A ação em quem entra vale só para quem entra **depois** que o modo liga. Bots que entram nunca levam castigo nem banimento: no máximo são expulsos.
+
+### Quando desliga
+
+O modo raid desliga sozinho em dois casos:
+
+- **Calmaria:** passaram os minutos que você escolheu sem nova onda de entradas.
+- **Duração máxima:** passou o tempo máximo, mesmo que a onda continue. Se precisar, ligue de novo com `/anti-raid ativar`.
+
+Ou quando alguém encerra: pelo botão **Encerrar modo raid** no alerta, por **Encerrar o modo raid** no painel ou por `/anti-raid encerrar`.
+
+Ao sair, o Delfus devolve convites, modo lento e travas ao que eram e manda um resumo para a equipe: quanto durou, quantas contas entraram e quantas foram barradas.
+
+Depois de sair, o modo volta a ligar sozinho na próxima onda? Depende de como saiu: pela calmaria, sim, logo em seguida; pela duração máxima, só depois de esperar de novo o tempo da duração máxima; encerrado à mão, só depois do mesmo tempo da calmaria. Ligar à mão funciona sempre.
+
+Se alguém mudou a pausa de convites no meio do raid, o Delfus não mexe nos convites na saída e avisa no resumo.
+
+### Banir quem entrou na onda
+
+O resumo do fim traz o botão **Banir quem entrou na onda**. Ele oferece só as contas que entraram durante a onda, não quem chegou depois, na calmaria. Você escolhe entre banir só quem ainda está no servidor ou incluir quem já saiu (o banimento impede que essas contas voltem). Tudo pede confirmação, e só quem tem **Banir Membros** pode usar.
+
+### O alerta
+
+O Delfus avisa a equipe quando o modo liga, quando teria ligado (em **Avisando**) e quando sai. O alerta de início traz o motivo, o que foi feito, quando o modo sai e o botão **Encerrar modo raid**. Se algo não deu certo (por exemplo, faltou permissão para pausar os convites), o alerta diz o quê e por quê.
+
+O alerta vai para o canal de alerta do modo raid. Sem ele, vai para o canal de alerta de **Golpes em imagem**. Sem nenhum dos dois, vai por mensagem direta ao dono do servidor. O canal de sistema do servidor, que costuma ser o de boas-vindas, onde quem invade lê, nunca é usado.
+
+### Os modos
+
+No topo da tela, **Como o modo raid age** tem até quatro opções:
+
+- **Desligada:** não conta as entradas. Ligar à mão continua funcionando.
+- **Observando:** conta as ondas de entrada em silêncio, sem avisar ninguém. Só aparece enquanto você não salvou nada nesta tela (veja abaixo).
+- **Avisando:** o Delfus não faz nada no servidor. Ele só avisa a equipe quando teria entrado em modo raid ("Eu teria ligado o modo raid agora: ..."). Serve para ver se o número escolhido combina com o ritmo do seu servidor antes de deixar o bot agir.
+- **Agindo:** liga o modo raid sozinho na onda e faz o que está em **Durante o raid**. Ao salvar, o Delfus mostra a lista do que vai fazer e pede confirmação (**Armar o modo raid?**).
+
+### Observando por padrão
+
+O modo raid automático já vem ligado, em observação silenciosa. Num servidor que nunca salvou esta tela, o Delfus conta as ondas de entrada com o gatilho padrão (10 entradas em 60 segundos) e só anota quando teria entrado em modo raid. Os convites não são pausados, nenhum canal é trancado, ninguém que entra é tratado e ninguém é avisado. Ligar à mão, por **Ligar o modo raid agora** ou `/anti-raid ativar`, funciona sempre, como de costume.
+
+Enquanto o modo está em **Observando** ou **Avisando**, o cartão **O que ele teria feito nos últimos 7 dias** mostra quantas vezes ele teria entrado em modo raid, e por qual gatilho. O `/anti-raid status` também diz que a detecção automática está observando por padrão, em silêncio. Nesse modo, o Delfus não anota quem entrou: só que houve a onda.
+
+Para mudar, escolha outro modo e clique em **Salvar alterações**. Voltar para **Observando** depois de mexer na tela descarta o que não foi salvo (**Voltar a observar em silêncio?**).
+
+Se você mudar qualquer ajuste da tela e salvar, o modo raid sai do padrão e passa a seguir o que você salvou. Para desfazer, use **Voltar ao padrão**, no fim da tela: ele apaga os seus ajustes e o Delfus volta a só contar, sem avisar ninguém. Se houver um modo raid em curso, ele é encerrado na hora, e convites e canais voltam ao que eram.
+
+### O que o modo raid não faz
+
+- Não pune quem entrou **antes** de o modo ligar. Para essas contas, use o botão **Banir quem entrou na onda** ou o comando `/recentes` ([Comandos da equipe](comandos-equipe.md)).
+- Não apaga mensagens. Para isso, existem os [Filtros de mensagem](filtros-mensagem.md) e a proteção [Golpes em imagem](anti-raid.md).
+- Não mexe em canal fora da lista que você escolheu.
+- Não fica ligado para sempre: sai pela calmaria ou pela duração máxima.
+
+## Comandos
+
+| Comando | O que faz |
+| --- | --- |
+| `/anti-raid ativar` | Põe o servidor em modo raid agora, com a configuração salva. Aceita um `motivo`, mostrado no alerta para a equipe. |
+| `/anti-raid encerrar` | Desliga o modo raid e devolve convites e canais ao que eram. O resumo vai para o canal de alerta. |
+| `/anti-raid status` | Mostra se o modo raid está ligado, desde quando, quantas contas entraram e foram barradas, onde há modo lento e quando ele sai sozinho. |
+
+O comando é só para quem tem a permissão **Gerenciar Servidor**.
+
+## Configuração
+
+Abra o [Dashboard](https://admin.delfus.app) e vá em **Proteções > Modo raid**.
+
+Se você nunca salvou esta tela, o modo automático já está observando por padrão: conta as ondas de entrada sem avisar ninguém e sem mudar nada no servidor (veja [Observando por padrão](#observando-por-padrao)). Ele só age depois que você escolhe **Agindo** e salva.
+
+A tela tem estas partes:
+
+- **Como o modo raid age:** **Desligada**, **Observando**, **Avisando** ou **Agindo**.
+- **Estado agora:** **Tudo calmo** ou **Em modo raid**. Durante o raid, mostra desde quando, quantas contas entraram e foram barradas, convites e canais afetados, **O que não deu para fazer** e quando o modo sai. Daqui você usa **Ligar o modo raid agora** (com um motivo opcional) e **Encerrar o modo raid**. Depois de um raid, aparece o **Último modo raid**, com o link **Ver o que o Delfus fez**.
+- **Quando liga:** **Quantas pessoas** em **Em quantos segundos** (de 10 a 300 segundos), a sugestão a partir do seu histórico, **Aviso de raid do Discord** e **Enxame de golpes**.
+- **Durante o raid:** **Pausar os convites**, **Quem entrar durante o raid**, **Modo lento** (até 21.600 segundos, 6 horas), **Trancar os canais**, **Canais do modo lento e da trava** e **O que o Delfus consegue fazer agora**.
+- **Quando desliga:** **Minutos sem onda** (de 2 a 120, e não mais que a duração máxima) e **Duração máxima em minutos** (de 5 a 1.440, 24 horas).
+- **Avisos:** o **Canal de alerta** do modo raid e o **Cargo a marcar no alerta de início**.
+
+Ajuste e clique em **Salvar alterações**, na barra do rodapé. Se o modo já está em **Agindo** e você deixa a resposta mais dura (ação mais forte em quem entra, trava, modo lento, número de entradas menor), o Delfus pede confirmação de novo (**Aumentar o que o modo raid faz?**).
+
+## Exemplos
+
+!!! example "Começar observando"
+    O modo raid já começa observando por padrão. Para ver cada vez que ele teria ligado, escolha **Avisando**, aponte o **Canal de alerta** para um canal da equipe, clique em **Usar a sugestão** e salve. Se em algumas semanas o aviso "teria ligado" só aparecer em ataques de verdade, passe para **Agindo**.
+
+!!! example "Servidor grande, resposta firme"
+    Em **Agindo**: **Pausar os convites** ligado, **Quem entrar durante o raid** em **Expulsar** com mensagem direta, modo lento de 30 segundos e **Trancar os canais** no #geral e no #mídia. Quando a onda passa, tudo volta sozinho e a equipe recebe o resumo.
+
+!!! example "Ataque acontecendo agora"
+    Alguém da equipe roda `/anti-raid ativar motivo:contas novas floodando o geral`. Os convites param na hora e os canais da lista ganham modo lento e trava. Quando a situação acalmar, `/anti-raid encerrar` devolve tudo, e o botão **Banir quem entrou na onda** cuida das contas que já tinham entrado.
+
+## Requisitos
+
+O bot precisa das permissões de cada resposta que você ligar:
+
+- **Gerenciar Servidor:** para pausar e liberar os convites.
+- **Gerenciar Canais:** para o modo lento.
+- **Gerenciar Canais** e **Gerenciar Permissões** nos canais da lista: para trancar e destrancar.
+- **Moderar Membros**, **Expulsar Membros** ou **Banir Membros:** conforme a ação em quem entra e o botão de banir a onda.
+- **Enviar Mensagens** no canal de alerta.
+
+Se faltar alguma, o modo raid faz o resto e diz no alerta e em **Estado agora** o que não conseguiu.
+
+## Perguntas frequentes
+
+### Um sorteio ou parceria trouxe muita gente de uma vez. O modo raid vai barrar todo mundo?
+Pode ligar, se o número de entradas for alcançado. Por isso existe o **Avisando** e a sugestão a partir do histórico do seu servidor. Em dia de evento, você também pode encerrar com um clique, e a ação padrão em quem entra é só contar e avisar a equipe.
+
+### E se o bot reiniciar no meio do raid?
+O Delfus retoma o modo raid de onde parou e devolve convites e canais na saída, como de costume.
+
+### Quem entrou antes do modo ligar é punido?
+Não automaticamente. Use o botão **Banir quem entrou na onda** no resumo do fim ou o `/recentes`.
+
+### Os convites ficam pausados para sempre se algo der errado?
+Não. A pausa de convites e a trava dos canais têm prazo de segurança próprio e voltam sozinhas mesmo que o modo raid se perca.
+
+!!! tip "Dica"
+    Escolha um canal de alerta só da equipe e marque um cargo de moderação no alerta de início. Num raid, os primeiros minutos contam, e o botão **Encerrar modo raid** fica ali mesmo, na mensagem.
+
+Veja também: [Anti-raid](anti-raid.md), [Anti-nuke](equipe-invadida.md), [Comandos da equipe](comandos-equipe.md), [Filtros de mensagem](filtros-mensagem.md).
 
 
 ---
@@ -2534,6 +3978,222 @@ Veja também: [Cargos automáticos](auto-roles.md), [Cargos por reação](reacti
 
 ---
 
+<!-- funcionalidades/recrutamento.md -->
+
+# Como montar um recrutamento
+
+Este roteiro monta um recrutamento completo para uma ou mais equipes do servidor (Moderação, Eventos, Design...). O membro escolhe a equipe, responde à candidatura numa janela do Discord, e quem decide aprova ou recusa ali mesmo. Ao aprovar, a pessoa ganha o cargo da equipe ou vai para uma entrevista em ticket.
+
+Tudo usa [Formulários](formularios.md), [Mensagens e embeds](mensagens.md) e, se houver entrevista, [Tickets](tickets.md).
+
+## Antes de começar
+
+Para cada equipe, prepare no Discord:
+
+- **Um cargo da equipe** (ex.: `Moderação`) e **um cargo de quem decide** (ex.: `Líder da Moderação`). O cargo do Delfus precisa ficar acima do cargo da equipe.
+- **Um fórum privado só para as candidaturas daquela equipe**, visível para quem decide. Cada candidatura vira um post. Um canal privado também serve, mas o fórum é mais organizado.
+- **Tags no fórum** para acompanhar a decisão, por exemplo `Aguardando`, `Aprovado` e `Recusado`. Crie em **Editar canal › Tags**.
+- **Se quiser entrevista:** uma categoria de ticket "Entrevista – Moderação" em **Tickets**, com o cargo de quem decide em **Cargos extras de atendimento**.
+
+## 1. Monte o formulário pelo modelo
+
+1. No [Dashboard](https://admin.delfus.app), vá em **Formulários**, clique em **Novo formulário** e escolha o modelo **Recrutamento**.
+2. Em **Nome da equipe**, escreva "Moderação".
+3. Em **Como a candidatura é aprovada**, escolha **Direto: dar o cargo da equipe** (e o cargo `Moderação`) ou **Com entrevista: abrir um ticket** (e a categoria "Entrevista – Moderação").
+4. Em **Quem decide (opcional)**, escolha `Líder da Moderação`.
+5. Em **Para onde vão as candidaturas**, escolha **Fórum** e o fórum da equipe.
+6. Clique em **Montar formulário**.
+
+O editor abre com o formulário montado e **desligado**: nada foi salvo ainda. Antes de salvar:
+
+- Revise as cinco perguntas. Todas são editáveis.
+- No passo **Respostas**, em **Para onde vão as respostas**, escolha as [tags que mudam com a decisão](formularios.md#tags-que-mudam-com-a-decisao): `Aguardando` enquanto aguarda, `Aprovado` ao aprovar e `Recusado` ao recusar.
+- No passo **Ajustes**, preencha **Fecha em** se as inscrições têm data para fechar, e ligue o formulário.
+- Clique em **Salvar formulário**. A janela **Publicar formulário** abre em seguida; para este roteiro, feche e siga para o passo 3, que monta a mensagem da equipe.
+
+## 2. Repita para as outras equipes
+
+Rode o modelo de novo para cada equipe, com o nome, o cargo, quem decide e o fórum dela.
+
+Outra opção: na lista, use **Duplicar** no formulário pronto. A cópia nasce desligada. Troque o título, o destino, as tags, quem decide e o cargo de **Quando aprovar**, e ligue.
+
+## 3. Monte a mensagem de cada equipe
+
+Em **Mensagens & cargos**, crie uma mensagem por equipe, com o que ela faz, os requisitos e quanto tempo pede por semana. Em **Botões com ação**, adicione um botão "Quero me candidatar" com a ação **Abrir formulário** e escolha o formulário da equipe. Veja [Ligar a um botão ou menu](formularios.md#ligar-a-um-botao-ou-menu).
+
+Essas mensagens não precisam ficar num canal: ao publicar, use **Salvar sem publicar**, e elas aparecem só quando alguém escolher a equipe no menu do passo 4.
+
+## 4. Monte o menu de entrada
+
+Crie uma mensagem com um **Menu** "Para qual equipe você quer entrar?", com uma opção por equipe. Cada opção usa **Responder com um embed**, só para quem clicou, com a mensagem da equipe do passo 3. Publique no canal de recrutamento.
+
+!!! tip "Atalho"
+    A opção do menu pode usar **Abrir formulário** direto, sem a mensagem da equipe. Nesse caso, ponha a descrição da equipe como **Texto de instrução** dentro do formulário. Ele conta como um dos 5 campos, então sobram 4 perguntas.
+
+<!-- sem teste real em 02/12/2026: o botão "Abrir formulário" dentro de uma resposta escondida ("Responder com um embed" apontando para um painel de botões). O código trata esse botão como qualquer outro, mas ninguém clicou de verdade; testar antes de publicar esta página. -->
+
+## 5. Teste antes de divulgar
+
+Com a sua conta (quem tem Gerenciar Servidor), abra o menu, escolha a equipe e envie uma candidatura. Se você ainda não tinha respondido, esse primeiro envio é comum. Os seguintes saem como [teste da equipe](formularios.md#testar-o-seu-formulario) e não contam para "uma vez só". Todos passam pelo fluxo inteiro. Confira:
+
+- o post no fórum, com a tag de aguardando;
+- **Aprovar**: a tag troca, a DM chega e o cargo é dado (ou o ticket de entrevista abre);
+- **Recusar**, numa segunda candidatura de teste: a tag troca e a DM chega.
+
+Depois, apague os posts do teste e tire o cargo da sua conta, se for o caso. Se puder, peça a alguém sem cargo de equipe para conferir o que um membro vê.
+
+## O que dá e o que não dá para fazer hoje
+
+- **No máximo 5 campos por formulário**, e o **Texto de instrução** conta como um. O que não couber, pergunte na entrevista.
+- **Quem foi recusado não se candidata de novo ao mesmo formulário** por cerca de 13 meses, por causa de **Cada pessoa responde uma vez só**. Para abrir uma rodada nova, duplique o formulário e troque o botão para a cópia.
+- **A mesma pessoa pode se candidatar a mais de uma equipe.**
+- **A confirmação ao enviar aparece só para a pessoa, no servidor**, e não vai por DM. A DM da decisão tem o texto do Delfus mais o motivo que vocês escreverem.
+- **"Pedir mais informações" manda a pergunta por DM, mas a pessoa não responde pelo bot.** Diga na pergunta onde ela deve responder. Para uma conversa, use a entrevista em ticket.
+- **O ticket de entrevista também aparece para os cargos de equipe gerais dos tickets**, não só para quem decide naquela categoria.
+- **As candidaturas ficam no fórum até alguém apagar.** O Delfus não guarda cópia (veja [Privacidade](formularios.md#privacidade-o-que-o-delfus-guarda)). Apague ou arquive os posts depois de decidir.
+
+Veja também: [Formulários](formularios.md), [Tickets](tickets.md), [Mensagens e embeds](mensagens.md).
+
+
+---
+
+<!-- funcionalidades/sequencia.md -->
+
+# Sequência
+
+A Sequência dá cargos para quem volta todo dia. Você define uma meta de mensagens por dia. Cada dia em que o membro bate a meta soma 1 à sequência dele, e, ao chegar a um número de dias seguidos, ele ganha o cargo daquela faixa. Ex.: 7 dias dão "Ativo", 30 dias dão "Fiel".
+
+Ela premia a constância, não quem manda muita mensagem num dia só. Quem para de bater a meta perde a sequência e o cargo dela, depois da folga que você escolher.
+
+Fica no [Dashboard](https://admin.delfus.app), em **Engajamento > Sequência**, e no comando `/sequencia`.
+
+## Como funciona
+
+### A meta do dia
+
+Em **Mensagens por dia**, escolha quantas mensagens contam como um dia ativo, de 1 a 1000. Comece baixo, entre 5 e 20.
+
+- Mensagens de bots não contam, e o que a moderação automática apaga também não.
+- Só mensagens contam. Tempo em canal de voz ainda não entra na meta.
+- O dia vira à meia-noite pelo fuso do servidor, o mesmo das **Configurações do Bot**. A tela diz qual fuso está em uso (por exemplo, "Horário Padrão de Brasília").
+
+### Onde as mensagens contam
+
+Em **Onde as mensagens contam**, escolha uma aba:
+
+- **Todos os canais:** toda mensagem conta, em qualquer canal.
+- **Só estes:** contam só as mensagens nos canais que você escolher (até 25).
+- **Todos menos estes:** contam todos os canais, menos os que você escolher (até 25). Bons candidatos para deixar de fora: canais de bot e de comandos.
+
+Mensagens em tópicos contam à parte: escolher #geral não inclui os tópicos abertos nele.
+
+### Folga
+
+A **Folga** é quantos dias seguidos sem bater a meta não zeram a sequência:
+
+- **Nenhuma: perdeu um dia, zera.**
+- **1 dia** (o padrão).
+- **2 dias.**
+
+O dia de folga não soma, só não zera. Ex.: com folga de 1 dia, quem está com 10 dias e falha um dia continua com 10; se bater a meta no dia seguinte, vai para 11. Se falhar dois dias seguidos, a sequência zera.
+
+### Faixas
+
+Cada faixa é um número de **Dias seguidos** e um **Cargo**. Clique em **Adicionar faixa** para criar uma. São até 10 faixas, e cada número de dias e cada cargo só podem estar numa faixa.
+
+**Manter as faixas anteriores** decide o que acontece quando a pessoa sobe de faixa:
+
+- **Ligado:** quem chega a 30 dias fica com os cargos de 7 e de 30.
+- **Desligado:** fica só com o cargo da maior faixa alcançada.
+
+### Quando o cargo chega e quando sai
+
+O Delfus confere as sequências logo depois da virada do dia, pelo fuso do servidor. É nessa hora que o dia de ontem soma e que o cargo de uma faixa nova chega. Bater a meta hoje não dá o cargo na hora: o dia conta quando virar.
+
+Na prática, o cargo aparece na primeira hora depois da meia-noite. Em servidor muito grande, com milhares de pessoas mudando de faixa no mesmo dia, o Delfus troca os cargos aos poucos e isso pode levar algumas horas.
+
+Quando a sequência quebra (passou da folga), o cargo sai, sem aviso por mensagem direta. Se a pessoa voltar a bater a meta, a sequência recomeça do 1 e os cargos voltam conforme ela alcança as faixas de novo.
+
+### O comando /sequencia
+
+O membro acompanha a própria sequência com `/sequencia`. Só quem usou vê a resposta. Ela mostra:
+
+- a sequência atual e o recorde;
+- o progresso de hoje ("Hoje: 3 de 10 mensagens"), com até um minuto de atraso;
+- a folga usada, e o aviso quando ela acabou ("se não bater a meta hoje, a sequência zera");
+- o próximo cargo e com quantos dias ele chega, ou que a pessoa já chegou à maior faixa;
+- as regras do servidor: a meta, o fuso, os canais que contam e a folga.
+
+Ninguém vê a sequência de outra pessoa. Não há ranking público.
+
+### O cartão Hoje
+
+Na tela, o cartão **Hoje** mostra quantos membros estão em cada faixa agora, contados na última virada do dia, pelo nome do cargo, e quantos estão em sequência antes da primeira faixa. É só a contagem: o painel não mostra quem é. Logo depois de ligar, o cartão diz que os números aparecem depois da primeira virada do dia.
+
+## Comandos
+
+| Comando | O que faz |
+| --- | --- |
+| `/sequencia` | Mostra a sua sequência, o recorde, o progresso de hoje, a folga e o próximo cargo. Só você vê. |
+
+## Configuração
+
+Abra o [Dashboard](https://admin.delfus.app) e vá em **Engajamento > Sequência**. A Sequência vem desligada.
+
+1. Ligue **Ligar a Sequência**.
+2. Em **Mensagens por dia**, escolha a meta.
+3. Em **Onde as mensagens contam**, escolha a aba e, se for o caso, os canais.
+4. Escolha a **Folga**.
+5. Em **Faixas**, clique em **Adicionar faixa**, preencha **Dias seguidos** e escolha o **Cargo**. Repita para cada faixa.
+6. Escolha se quer **Manter as faixas anteriores**.
+7. Clique em **Salvar**.
+
+Se algo estiver errado (faixa sem cargo, o mesmo cargo ou o mesmo número de dias em duas faixas, **Só estes** sem nenhum canal, meta em branco), a tela marca o campo e não salva.
+
+Cargos de integração (de um bot ou app) não aparecem para escolher: o Discord não deixa o Delfus dar esses cargos. Cargo que você mesmo não pode dar aparece travado, com o motivo.
+
+## Exemplos
+
+!!! example "Comunidade de bate-papo"
+    Meta de 10 mensagens por dia, **Todos menos estes** com #comandos e #bots, folga de 1 dia. Faixas: 3 dias → "Presente", 7 dias → "Ativo", 30 dias → "Fiel", com **Manter as faixas anteriores** desligado. Quem conversa todo dia vai trocando de cargo; quem some por mais de um dia volta ao começo.
+
+!!! example "Só o canal do evento"
+    Durante um desafio de uma semana, **Só estes** com #desafio, meta de 1 mensagem por dia e folga **Nenhuma**. Uma faixa: 7 dias → "Completou o desafio".
+
+## Requisitos
+
+- **Gerenciar cargos**, para dar e tirar os cargos das faixas.
+- O cargo do Delfus **acima** dos cargos das faixas. A tela avisa quando um cargo escolhido está acima do cargo do Delfus. Arraste o cargo dele para cima em Configurações do servidor > Cargos.
+
+## Privacidade
+
+- O Delfus guarda, para cada membro, só a sequência atual, o recorde e as datas que precisa para contar os dias. Nunca o conteúdo das mensagens: a meta usa só a contagem.
+- Quando o Delfus sai do servidor, esses dados são apagados.
+- Quando a sequência de alguém zera e fica parada, o registro dela some em 30 dias.
+- Não há ranking público. O membro vê a própria sequência; a administração vê só quantos membros há em cada faixa.
+
+## Problemas comuns
+
+### O cargo de uma faixa não foi dado
+O cargo provavelmente está acima do cargo do Delfus. O Delfus não consegue dar nem tirar esse cargo e segue sem ele. Arraste o cargo do Delfus para cima dos cargos das faixas.
+
+### O bot ficou fora do ar e alguém perdeu um dia
+As mensagens do período em que o bot ficou fora do ar não são contadas, e isso pode custar um dia a quem estava no limite da meta. A folga de 1 dia cobre uma queda curta. Uma queda mais longa pode zerar sequências.
+
+### Escolhi #geral em "Só estes", mas as mensagens de um tópico não contaram
+Tópicos contam à parte do canal em que foram abertos. Se quiser que as mensagens em tópicos contem, use **Todos os canais** ou **Todos menos estes**.
+
+### O /sequencia diz que a meta não foi definida
+A Sequência está ligada sem **Mensagens por dia**. Preencha a meta no painel e salve.
+
+!!! tip "Dica"
+    Comece com uma meta baixa e duas ou três faixas (por exemplo, 3, 7 e 30 dias). Divulgue o `/sequencia` no servidor: é por ele que o membro sabe quanto falta para o próximo cargo.
+
+Veja também: [Recompensas de boost](boost.md), [Cargos automáticos](auto-roles.md), [Análise e insights](analise.md).
+
+
+---
+
 <!-- funcionalidades/starboard.md -->
 
 # Starboard
@@ -2651,6 +4311,153 @@ Pode ser auto-voto (com auto-voto desligado), uma reação de bot, voto acima do
     Deixe **estrelas para entrar** maior que **estrelas para sair** (ex.: entra com 5, sai abaixo de 3) pra criar uma zona de segurança e evitar o post piscando perto do limite. E combine **votos negativos** com **níveis visuais**: os destaques muito votados ganham um cartão mais chamativo, enquanto os negativos derrubam o que não merece ficar.
 
 Veja também: [Emojis](emojis.md), [Mensagens e embeds](mensagens.md), [Análise e insights](analise.md).
+
+
+---
+
+<!-- funcionalidades/tickets.md -->
+
+# Tickets
+
+Atendimento privado entre um membro e a equipe, dentro do seu servidor Discord. O membro clica num botão, o Delfus abre um espaço só para ele e para quem atende, e no fim guarda o resumo e a transcrição da conversa no registro que você escolher, que pode ser um tópico privado.
+
+## Como funciona
+
+### Abrir um ticket
+
+Você publica um **painel de tickets**: uma mensagem com um botão para cada tipo de atendimento (suporte, denúncia, parceria...). O membro clica, responde às perguntas daquele tipo, se houver, e o ticket abre.
+
+Cada tipo de atendimento escolhe **onde o ticket acontece**:
+
+- **Thread privada:** um tópico privado num canal que você escolhe.
+- **Canal fechado:** um canal novo, que só quem abriu e a equipe enxergam.
+- **Fórum:** uma postagem num canal de fórum.
+
+O membro também pode abrir pelo comando `/ticket abrir`, e a equipe pode abrir um ticket para alguém clicando com o botão direito na pessoa, em **Apps › Abrir ticket para**.
+
+### Atender e fechar
+
+Dentro do ticket, a equipe usa o botão **Painel da staff**, que mostra as ações: **Assumir**, **Nota interna**, **Adicionar membro**, **Pedir fechamento**, **Fechar** e outras. Você liga e desliga cada ação no painel web.
+
+Ao fechar, o Delfus manda para o **registro** um resumo do atendimento e a transcrição da conversa, e pode mandar a conversa no privado de quem abriu, se você ligar essa opção.
+
+### Registro em canal ou em tópico
+
+O registro é o lugar onde cai o resumo e a transcrição de cada ticket fechado. Pode ser um canal de texto ou um **tópico**, inclusive **privado**.
+
+Um tópico privado deixa as transcrições só para a equipe, sem você precisar criar um canal novo e acertar permissões. Para o Delfus escrever num tópico privado, ele precisa estar dentro do tópico: mencione `@Delfus` numa mensagem lá dentro.
+
+Ao escolher o destino, a tela confere na hora se o Delfus consegue escrever nele:
+
+- Deu certo: aparece **"O Delfus consegue escrever neste tópico."** (ou "neste canal").
+- Não vai dar: aparece **"Não vai funcionar:"** com o motivo e como resolver. Por exemplo: o Delfus não está no tópico privado, o tópico está trancado, ou falta a permissão de enviar mensagens em tópicos.
+- Tópico público: a tela avisa que qualquer pessoa que vê o canal lê as transcrições. Para só a equipe ler, escolha um tópico privado.
+
+O Discord arquiva tópicos parados. Se o tópico do registro estiver arquivado na hora de fechar um ticket, o Delfus reabre o tópico e entrega a transcrição. Na lista do painel, um tópico arquivado aparece com **(arquivado)**.
+
+!!! warning "Quando o registro não pode ser gravado"
+    Se o tópico ou canal do registro foi apagado, está trancado ou o Delfus perdeu a permissão, ele não fica calado. A equipe recebe o aviso **"A transcrição do ticket #N não foi registrada"**, com o destino, o motivo e onde ajustar. O aviso vai para o **Canal de avisos** dos tickets. Sem ele, vai por mensagem direta para o dono do servidor. Para não lotar o canal, sai no máximo um aviso desses a cada 6 horas por servidor.
+
+    O mesmo vale para os outros avisos que usam o registro, como o de ticket aberto e o de ticket sem resposta: se não chegarem, a equipe recebe "Um aviso de ticket não chegou ao registro".
+
+### Pedir fechamento
+
+Quando o problema parece resolvido, quem atende usa **Pedir fechamento**. O Delfus pergunta a quem abriu se pode fechar, com dois botões: **Pode fechar** e **Ainda preciso de ajuda**. Sem resposta no prazo, o ticket fecha sozinho.
+
+Enquanto o pedido está aberto, quem abriu o ticket responde **pelos botões**, não pelo chat. Assim, um "obrigado" solto não reabre o atendimento sem querer. Como isso acontece depende de onde o ticket está:
+
+- **Ticket em canal fechado:** o Delfus tira de quem abriu a permissão de escrever no canal. A pessoa continua vendo a conversa e clicando nos botões. O aviso do pedido diz: "Até você responder, o chat fica travado para você: use os botões abaixo."
+- **Ticket em thread privada ou fórum:** o Discord não deixa travar uma pessoa só num tópico. Então, se o Delfus tem a permissão **Gerenciar mensagens**, ele apaga a mensagem que a pessoa escrever e lembra dos botões. O lembrete sai no máximo uma vez a cada 5 minutos; as mensagens seguintes nesse intervalo só somem. Mensagem apagada não entra na transcrição.
+- **Sem a permissão necessária:** vale o jeito antigo. A pessoa escreve normalmente, e a resposta dela no chat cancela o pedido.
+
+A trava sai assim que:
+
+- quem abriu clica em **Ainda preciso de ajuda**: volta a escrever como antes, e a equipe é chamada;
+- a equipe clica em **Cancelar pedido** (o mesmo botão, agora com outro nome);
+- o ticket fecha, por **Pode fechar** ou pelo prazo.
+
+Ao destravar, o Delfus devolve exatamente a permissão que a pessoa tinha antes no canal.
+
+!!! note "Só quem abriu fica travado"
+    A equipe, o membro denunciado e quem foi adicionado ao ticket continuam escrevendo normalmente. O pedido é para quem abriu, então só essa pessoa responde pelos botões.
+
+## Comandos
+
+| Comando | O que faz |
+| --- | --- |
+| `/ticket abrir` | Abre um ticket. Opção `categoria` para escolher o tipo de atendimento. |
+| `/ticket fechar` | Fecha o ticket em que você está. |
+| `/ticket painel` | Central de tickets no Discord: ligar, equipe, IA e postar o painel. Pede Gerenciar Servidor. |
+| `/ticket stats` | Números do atendimento, para a equipe. |
+| `/ticket exportar` | Exporta a transcrição de um ticket pelo `numero`. Para a equipe. |
+| `/ticket revisar` | Revisa um atendimento fechado pelo `numero`. Para a gestão. |
+| `/ticket bloquear` | Impede um membro de abrir tickets, com `motivo` (o membro vê) e `dias` (vazio = permanente). Pede Moderar membros. |
+| `/ticket desbloquear` | Volta a permitir que um membro abra tickets. |
+| `/ticket bloqueados` | Lista quem está bloqueado de abrir tickets. |
+| `/ticket meus-dados` | Mostra ao membro os tickets dele no servidor e como pedir exclusão. |
+| `/ticket anonimizar` | Desvincula o nome do membro dos tickets dele no servidor. |
+
+## Configuração
+
+No [Dashboard](https://admin.delfus.app), vá em **Segurança e Moderação › Tickets**. A seção tem as abas **Tickets** (a lista), **Painel**, **Mensagem do ticket**, **Indicadores** e **Configuração**. Se preferir começar rápido, o botão **Abrir assistente** faz algumas perguntas e monta a configuração para você.
+
+Em **Configuração**, o essencial:
+
+1. **Módulo e equipe:** ligue os tickets e escolha os **Cargos da equipe** (vazio usa os cargos da Equipe do Delfus) e os **Cargos da gestão**.
+2. **Canais:** em **Canal ou tópico de registro**, escolha onde cai o resumo e a transcrição. Confira a mensagem embaixo do campo: ela diz se o Delfus consegue escrever ali. Em **Canal de avisos**, escolha onde a equipe recebe ticket aberto, sem resposta, lembretes e permissão faltando (vazio usa o registro).
+3. **Ao fechar:** decida se o ticket é apagado do Discord ao fechar e se a conversa vai no privado de quem abriu.
+4. **Fechamento** (nas configurações avançadas): ajuste o **Prazo do "pedir fechamento" (horas)**, de 1 a 720. Sem resposta do membro nesse prazo, o ticket fecha sozinho.
+
+Na aba **Painel**, você monta os tipos de atendimento (nome, emoji, perguntas, onde o ticket acontece) e publica a mensagem com os botões. Na aba **Mensagem do ticket**, você edita o que aparece quando um ticket abre e quais botões a equipe vê, incluindo **Pedir fechamento**.
+
+!!! tip "Registro num tópico privado, passo a passo"
+    1. No Discord, crie um tópico privado num canal da equipe (ex.: "transcrições").
+    2. Dentro do tópico, mencione `@Delfus` numa mensagem. Isso põe o bot no tópico.
+    3. No painel, em **Tickets › Configuração › Canais**, abra **Canal ou tópico de registro** e escolha o tópico. Ele aparece como `canal › tópico`.
+    4. Confira se apareceu "O Delfus consegue escrever neste tópico." e salve.
+
+## Exemplos
+
+!!! example "Transcrições longe dos membros"
+    Seu canal de logs é visto por moderadores em treinamento, e você quer as transcrições só para a gestão. Crie um tópico privado, adicione só a gestão e o Delfus, e escolha esse tópico como registro. Cada ticket fechado cai ali, com o resumo e os arquivos da conversa.
+
+!!! example "O \"obrigado\" que não reabre o ticket"
+    O atendente resolve a dúvida e clica em **Pedir fechamento**. O membro tenta escrever "valeu!" no ticket de canal, mas o chat está travado para ele. Ele clica em **Pode fechar** e o ticket fecha com a transcrição no registro. Se ainda tivesse dúvida, clicaria em **Ainda preciso de ajuda** e voltaria a escrever.
+
+!!! example "Registro apagado sem querer"
+    Alguém apaga o tópico do registro. No próximo fechamento, a equipe recebe no Canal de avisos "A transcrição do ticket #N não foi registrada", com o motivo. Você escolhe outro destino no painel e os próximos tickets voltam a ser registrados.
+
+## Requisitos
+
+O que o Delfus precisa no Discord depende de onde o ticket acontece:
+
+- **Canal fechado:** **Ver canal**, **Gerenciar canais** e **Gerenciar cargos** (para criar o canal e ajustar quem vê e quem escreve; a trava do pedido de fechamento usa essas permissões).
+- **Thread privada:** **Ver canal**, **Criar tópicos privados**, **Enviar mensagens em tópicos** e **Gerenciar tópicos** no canal onde a thread nasce.
+- **Fórum:** **Ver canal**, **Enviar mensagens**, **Enviar mensagens em tópicos** e **Gerenciar tópicos** no fórum.
+- **Pedir fechamento em thread ou fórum:** **Gerenciar mensagens**, para apagar a mensagem de quem abriu enquanto o pedido está aberto.
+- **Registro:** **Ver canal** e **Enviar mensagens** no canal. Num tópico, **Enviar mensagens em tópicos**; se for privado, o Delfus precisa estar dentro dele; se for trancado, precisa de **Gerenciar tópicos**.
+
+## Perguntas frequentes
+
+### Meu tópico privado não aparece como opção que funciona. Por quê?
+O Delfus só escreve num tópico privado se estiver dentro dele. Mencione `@Delfus` numa mensagem no tópico e escolha de novo no painel.
+
+### Posso usar um tópico de ticket como registro?
+Não. Tópicos que são tickets nem aparecem na lista, para as transcrições não vazarem para o membro daquele ticket.
+
+### O tópico do registro arquivou sozinho. Perdi transcrições?
+Não. Ao fechar um ticket, o Delfus reabre o tópico arquivado e entrega a transcrição. Se ele não conseguir reabrir, a equipe recebe o aviso de registro não gravado.
+
+### Testei o pedido de fechamento com a minha conta e consegui escrever. Está quebrado?
+Não. O Discord nunca impede o dono do servidor nem quem tem Administrador de escrever. Para essas contas, uma mensagem no chat cancela o pedido, como antes. Para testar a trava, use uma conta comum.
+
+### O membro ficou sem escrever depois do pedido. Como libero?
+Clique em **Cancelar pedido** no Painel da staff ou peça para ele clicar em **Ainda preciso de ajuda**. Fechar ou reabrir o ticket também libera.
+
+!!! tip "Dica"
+    Deixe um **Canal de avisos** separado do registro. É por ali que chegam os avisos de ticket sem resposta e de registro quebrado, e eles não se perdem no meio das transcrições.
+
+Veja também: [Gestão de equipe](equipe.md), [Moderação e punições](moderacao.md), [Comandos da equipe](comandos-equipe.md), [Formulários](formularios.md) (abrem um ticket com as respostas, na aprovação ou ao enviar).
 
 
 ---
@@ -2902,7 +4709,7 @@ Restrito a admins. Os comandos estão organizados em grupos:
 | `/vip-admin reward list` / `delete` | Lista ou remove recompensas. |
 | `/vip-admin tier create` | Monta um nível com nome, prioridade e recompensas. |
 | `/vip-admin tier list` / `info` / `edit` / `delete` | Lista, detalha, edita ou apaga um nível. |
-| `/vip-admin code create` | Gera um código: nível, duração, máximo de usos e validade opcional. |
+| `/vip-admin code create` | Gera um código: nível, duração, máximo de usos, validade opcional e uma `nota` opcional para a equipe. |
 | `/vip-admin code list` / `delete` | Lista ou remove códigos. |
 | `/vip-admin user give` | Concede VIP direto a um membro. |
 | `/vip-admin user remove` / `time` / `list` | Remove o VIP, ajusta dias ou lista quem tem VIP. |
@@ -2924,6 +4731,36 @@ O caminho mais tranquilo:
 
 !!! note "Bom saber"
     Cada servidor pode ter até 10 níveis, 20 benefícios por nível e 100 códigos ativos. Detalhe das DMs: se o membro está com as mensagens do servidor fechadas, o aviso não chega, mas o VIP ativa normalmente.
+
+### Nota no código
+
+Ao gerar um código, escreva uma nota curta para a equipe lembrar de onde ele veio, como "pago em dinheiro: R$ 2" ou "sorteio de junho".
+
+- No painel: em **VIP > Códigos**, clique em **Novo Código** e preencha **Nota (opcional)**. Vale para código único e para lote.
+- No Discord: use a opção `nota` do `/vip-admin code create`.
+
+A nota tem até 200 caracteres. Ela aparece embaixo do código na lista de **Códigos** e, em **VIPs ativos**, ao lado de quem resgatou aquele código. Também vai para o canal de registro dos códigos, se você escolher um.
+
+A nota não aparece no aviso público de VIP ativado, que continua igual. Não escreva na nota o próprio código, documento, endereço nem outro dado pessoal do membro.
+
+### Canal de registro dos códigos
+
+Escolha um canal que só a equipe vê, e o bot anota ali cada código criado e cada código resgatado:
+
+- **Código VIP criado:** quem criou, plano, duração, usos, validade, o número do código e a nota.
+- **Código VIP resgatado:** quem resgatou, plano, até quando vai o VIP, o número do código, a nota e quantos usos sobram.
+
+O código em si nunca aparece no registro, nem em parte. O registro cita só o **número** do código (por exemplo, "nº 12"). Esse número aparece ao lado de cada código na lista de **Códigos** do painel, então dá para achar qual foi.
+
+Para ligar:
+
+1. No [Dashboard](https://admin.delfus.app), abra **VIP > Configuração**.
+2. Em **Canal de registro dos códigos**, escolha o canal.
+3. Clique em **Salvar canal de registro**. Esse campo tem o próprio botão de salvar.
+
+Se o canal escolhido estiver aberto para todo mundo, o painel avisa: a nota de cada código apareceria para os membros. Escolha um canal só da equipe ou, no Discord, tire de @everyone a permissão "Ver canal". Para parar de registrar, clique em **Não registrar** e salve.
+
+Sem esse canal, nada muda no servidor: o bot não posta registro nenhum. O bot precisa poder ver o canal e enviar mensagens nele.
 
 ## Exemplos
 
@@ -2957,6 +4794,12 @@ Se for de um nível mais alto, vira upgrade. Se for do mesmo nível ou menor, o 
 
 ### Tirei o cargo VIP de alguém na mão. O bot devolve?
 Devolve. A cada 6 horas ele confere e restaura cargos VIP que sumiram. É só esperar o próximo ciclo.
+
+### Como sei qual código uma pessoa usou?
+Em **VIP > VIPs ativos**, a nota do código aparece ao lado de quem resgatou. Se você ligou o canal de registro dos códigos, cada resgate também aparece lá com o número do código.
+
+### Por que o registro não mostra o código?
+Por segurança. Quem lê o canal não consegue copiar um código ainda válido. O registro mostra o número do código, e o código completo fica só na lista de **Códigos** do painel.
 
 ### Posso apagar um nível que ainda tem assinantes?
 Não. O bot bloqueia enquanto houver VIP ativo naquele nível. Espere os VIPs expirarem ou remova-os antes.

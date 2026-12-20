@@ -22,7 +22,7 @@
       
       
       <link rel="icon" href="../../assets/favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
   
@@ -56,7 +56,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -131,7 +131,7 @@
         "url": "https://docs.delfus.app/funcionalidades/automacoes/",
         "image": "https://docs.delfus.app/assets/og/funcionalidades-automacoes.jpg",
         "inLanguage": "pt-BR",
-        "dateModified": "2026-08-08",
+        "dateModified": "2026-12-20",
         "isPartOf": { "@id": "https://docs.delfus.app/#website" },
         "author": { "@id": "https://docs.delfus.app/#organization" },
         "publisher": { "@id": "https://docs.delfus.app/#organization" }
@@ -140,7 +140,7 @@
   }
   </script>
   
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "A regra apaga as mensagens da minha equipe também?", "acceptedAnswer": {"@type": "Answer", "text": "Não, se você adicionar os cargos dela à lista de \"cargos que ignoram a regra\". Quem tiver um desses cargos passa livre. Bots já são ignorados por padrão."}}, {"@type": "Question", "name": "Posso ter mais de uma automação no mesmo canal?", "acceptedAnswer": {"@type": "Answer", "text": "Pode. Elas rodam por prioridade (menor primeiro). Lembre: quando uma regra apaga a mensagem, as seguintes não rodam. Ajuste a ordem das regras de remoção com cuidado."}}, {"@type": "Question", "name": "Por que meu aviso não menciona o cargo que coloquei nele?", "acceptedAnswer": {"@type": "Answer", "text": "Por segurança. Os avisos automáticos nunca dão ping em @everyone, cargos ou pessoas, mesmo com a menção escrita no texto. Assim ninguém leva ping a cada mensagem removida."}}, {"@type": "Question", "name": "A publicação automática não funciona no meu canal. Por quê?", "acceptedAnswer": {"@type": "Answer", "text": "Ela só vale em canais de anúncio. Confira também se a mensagem passou nos filtros (cargo, conteúdo rico, tamanho mínimo de texto) e se o bot tem permissão pra publicar ali.\n\nDica\nEm canal de mídia movimentado, ligue o tamanho mínimo de imagem (uns 64 a 100px) no \"Somente mídia\". Isso barra emoji salvo e miniatura minúscula, que tecnicamente são \"imagens\", e deixa o canal só com print e foto de verdade.\n\nVeja também: Mensagens e embeds, Encurtador de links, Aniversários."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "A regra apaga as mensagens da minha equipe também?", "acceptedAnswer": {"@type": "Answer", "text": "Não, se você adicionar os cargos dela à lista de \"cargos que ignoram a regra\". Quem tiver um desses cargos passa livre. Bots já são ignorados por padrão."}}, {"@type": "Question", "name": "Posso ter mais de uma automação no mesmo canal?", "acceptedAnswer": {"@type": "Answer", "text": "Pode. Elas rodam por prioridade (menor primeiro). Lembre: quando uma regra apaga a mensagem, as seguintes não rodam. Ajuste a ordem das regras de remoção com cuidado."}}, {"@type": "Question", "name": "Por que meu aviso não menciona o cargo que coloquei nele?", "acceptedAnswer": {"@type": "Answer", "text": "Por segurança. Os avisos automáticos nunca dão ping em @everyone, cargos ou pessoas, mesmo com a menção escrita no texto. Assim ninguém leva ping a cada mensagem removida."}}, {"@type": "Question", "name": "A publicação automática não funciona no meu canal. Por quê?", "acceptedAnswer": {"@type": "Answer", "text": "Ela só vale em canais de anúncio. Confira também se a mensagem passou nos filtros (cargo, conteúdo rico, tamanho mínimo de texto) e se o bot tem permissão pra publicar ali."}}, {"@type": "Question", "name": "Posso pôr versões numa mensagem que sai uma vez só?", "acceptedAnswer": {"@type": "Answer", "text": "Não. As versões só existem na agendada com horário que se repete. Na de data e hora específica e na Ao vivo, o bot usa uma mensagem só.\n\nDica\nEm canal de mídia movimentado, ligue o tamanho mínimo de imagem (uns 64 a 100px) no \"Somente mídia\". Isso barra emoji salvo e miniatura minúscula, que tecnicamente são \"imagens\", e deixa o canal só com print e foto de verdade.\n\nVeja também: Mensagens e embeds, Encurtador de links, Aniversários."}}]}</script>
   
   
 
@@ -760,6 +760,90 @@
   
   
     <li class="md-nav__item">
+      <a href="../comandos-equipe/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comandos da equipe
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../filtros-mensagem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Filtros de mensagem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../automod-discord/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AutoMod do Discord
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../anti-raid/" class="md-nav__link">
         
   
@@ -768,6 +852,34 @@
     
   
     Anti-raid
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modo-raid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modo raid
   
 
     
@@ -824,6 +936,34 @@
     
   
     Honeypot
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../equipe-invadida/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Anti-nuke
   
 
     
@@ -1231,6 +1371,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../sequencia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sequência
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../eventos-drops/" class="md-nav__link">
         
   
@@ -1267,6 +1435,34 @@
     
   
     Mensagens e embeds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../alertas-sociais/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Alertas sociais
   
 
     
@@ -1531,6 +1727,34 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#mensagens-agendadas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mensagens agendadas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Mensagens agendadas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#versoes-da-mensagem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Versões da mensagem
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#exemplos" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1591,6 +1815,17 @@
     <span class="md-ellipsis">
       
         A publicação automática não funciona no meu canal. Por quê?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#posso-por-versoes-numa-mensagem-que-sai-uma-vez-so" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Posso pôr versões numa mensagem que sai uma vez só?
       
     </span>
   </a>
@@ -1717,6 +1952,90 @@
     
   
     Gestão de equipe
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tickets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tickets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../formularios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formulários
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../recrutamento/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Montar um recrutamento
   
 
     
@@ -2137,6 +2456,34 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#mensagens-agendadas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mensagens agendadas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Mensagens agendadas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#versoes-da-mensagem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Versões da mensagem
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#exemplos" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2203,6 +2550,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#posso-por-versoes-numa-mensagem-que-sai-uma-vez-so" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Posso pôr versões numa mensagem que sai uma vez só?
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2227,6 +2585,13 @@
 
 <h1 id="automacoes-de-canal">Automações de canal<a class="headerlink" href="#automacoes-de-canal" title="Permanent link">¶</a></h1>
 <p>Trave cada canal do seu servidor Discord numa regra ("aqui só entra imagem", "aqui é só comando") e o Delfus aplica em tempo real, sem moderador online. Ele também abre um tópico de discussão por post e publica seus anúncios sozinho. Tudo fica registrado pra você acompanhar pelo painel.</p>
+<p>No painel, tudo fica em <strong>Engajamento &gt; Automações</strong>, com estas abas:</p>
+<ul>
+<li><strong>Visão geral:</strong> o que dá para montar, com modelos prontos.</li>
+<li><strong>Regras de canal:</strong> as regras de cada canal, explicadas nesta página.</li>
+<li><strong>Respostas automáticas:</strong> o bot responde quando alguém escreve uma palavra, ou a equipe usa um atalho com <code>/m</code>.</li>
+<li><strong>Mensagens agendadas:</strong> o bot posta sozinho em horários marcados (veja <a href="#mensagens-agendadas">Mensagens agendadas</a>).</li>
+</ul>
 <h2 id="como-funciona">Como funciona<a class="headerlink" href="#como-funciona" title="Permanent link">¶</a></h2>
 <p>Cada canal pode ter uma ou mais automações. A cada mensagem, o Delfus confere as regras e age na hora. Canal sem automação não muda nada: as regras só valem onde você liga.</p>
 <p>Algumas coisas o bot sempre ignora, não importa a configuração: mensagens de sistema do Discord, mensagens de webhooks e as próprias mensagens (assim ele nunca se autoapaga).</p>
@@ -2265,9 +2630,9 @@
 <p>Em canal de texto normal, esse tipo é ignorado. Pra usá-lo, o canal precisa ser do tipo anúncio.</p>
 </div>
 <h2 id="comandos">Comandos<a class="headerlink" href="#comandos" title="Permanent link">¶</a></h2>
-<p>Esta funcionalidade é configurada só pelo painel. Não tem comando no Discord.</p>
+<p>As regras de canal e as mensagens agendadas são configuradas só pelo painel. Não têm comando no Discord.</p>
 <h2 id="configuracao">Configuração<a class="headerlink" href="#configuracao" title="Permanent link">¶</a></h2>
-<p>Tudo acontece no Dashboard, em <a href="https://admin.delfus.app">admin.delfus.app</a>, na seção <strong>Automações de canal</strong>. Cada automação tem campos comuns e campos do tipo escolhido.</p>
+<p>Tudo acontece no Dashboard, em <a href="https://admin.delfus.app">admin.delfus.app</a>, em <strong>Engajamento &gt; Automações</strong>, aba <strong>Regras de canal</strong>. Cada automação tem campos comuns e campos do tipo escolhido.</p>
 <p>Em toda automação você define:</p>
 <ul>
 <li><strong>Canal</strong>: onde a regra vale.</li>
@@ -2313,6 +2678,35 @@
 <p>Pro Delfus agir, ele precisa das permissões certas no canal: <strong>Gerenciar mensagens</strong> pra apagar, <strong>Enviar mensagens</strong> pros avisos, <strong>Adicionar reações</strong> pras reações automáticas, <strong>Criar tópicos públicos</strong> pro tópico automático e <strong>publicar em canal de anúncio</strong> pra publicação. Pra reagir com emojis personalizados, o bot também precisa ter acesso a eles.</p>
 </div>
 <p>A página tem ainda uma aba de <strong>estatísticas</strong>, com os totais de mensagens apagadas, tópicos criados, publicações e avisos do servidor.</p>
+<h2 id="mensagens-agendadas">Mensagens agendadas<a class="headerlink" href="#mensagens-agendadas" title="Permanent link">¶</a></h2>
+<p>Na aba <strong>Mensagens agendadas</strong>, o bot posta uma mensagem sozinho num canal, nos horários que você escolher. Serve para o "bom dia" de todo dia, um lembrete semanal ou um aviso de evento.</p>
+<p>Para criar:</p>
+<ol>
+<li>Em <strong>Engajamento &gt; Automações</strong>, abra a aba <strong>Mensagens agendadas</strong> e clique em <strong>Nova mensagem agendada</strong>.</li>
+<li>Em <strong>Quando enviar</strong>, escolha o horário: <strong>A cada X minutos</strong>, <strong>A cada X horas</strong>, <strong>Todos os dias</strong>, <strong>Dias da semana</strong>, <strong>Data e hora específica (uma vez)</strong> ou <strong>Avançado (cron)</strong>. Os horários seguem o fuso do bot no servidor, que você muda em <strong>Configurações do Bot</strong>.</li>
+<li>Em <strong>Canal onde a mensagem será postada</strong>, escolha o canal. Se for um canal de anúncio, dá para ligar <strong>Publicar para quem segue este canal</strong>.</li>
+<li>Em <strong>O que o bot responde</strong>, escreva a mensagem.</li>
+<li>Salve.</li>
+</ol>
+<p>Existe também o tipo <strong>Ao vivo</strong>: o bot posta uma mensagem só e vai editando ela no lugar a cada atualização, sem encher o canal.</p>
+<h3 id="versoes-da-mensagem">Versões da mensagem<a class="headerlink" href="#versoes-da-mensagem" title="Permanent link">¶</a></h3>
+<p>Uma agendada que se repete pode ter até <strong>10 versões</strong>. A cada horário, o bot posta só uma delas. Assim o "bom dia" não sai igual todo dia.</p>
+<ol>
+<li>No editor da agendada, em <strong>Versões da mensagem</strong>, clique em <strong>Adicionar versão</strong>. A nova versão começa como cópia da que está aberta.</li>
+<li>Clique numa versão da lista para editá-la no editor logo abaixo.</li>
+<li>Com duas ou mais versões, escolha como o bot escolhe a versão a cada horário:<ul>
+<li><strong>Aleatória:</strong> o bot sorteia uma a cada horário, sem repetir a que saiu da última vez.</li>
+<li><strong>Em sequência:</strong> uma depois da outra, na ordem da lista. Depois da última, volta à primeira.</li>
+</ul>
+</li>
+<li>Use as setas para mudar a ordem e a lixeira para remover uma versão.</li>
+</ol>
+<p>Na lista de agendadas, cada linha mostra quantas versões a mensagem tem e o modo (por exemplo, "3 versões · em sequência").</p>
+<p>Os botões com ação da mensagem valem para todas as versões. Numa versão em que você não colocou o botão nos blocos, ele aparece no fim da mensagem. Para apagar um botão de vez, use a lista <strong>Botões com ação</strong>: tirar o botão dos blocos de uma versão não apaga.</p>
+<div class="admonition note">
+<p class="admonition-title">Só na agendada que se repete</p>
+<p>As versões existem só na agendada com horário que se repete. A de <strong>Data e hora específica (uma vez)</strong> e a <strong>Ao vivo</strong> usam uma mensagem só. Se você trocar uma agendada com versões para um desses tipos, o painel pede confirmação antes de apagar as versões extras.</p>
+</div>
 <h2 id="exemplos">Exemplos<a class="headerlink" href="#exemplos" title="Permanent link">¶</a></h2>
 <div class="admonition example">
 <p class="admonition-title">Canal de memes só com imagem e votação automática</p>
@@ -2330,6 +2724,10 @@
 <p class="admonition-title">Canal de anúncios que se espalha sozinho</p>
 <p>Num canal de anúncio seguido por outros servidores, ligue <strong>Publicação automática</strong> exigindo conteúdo rico e limitando aos cargos da equipe. Cada anúncio oficial vai automaticamente pra todos os seguidores.</p>
 </div>
+<div class="admonition example">
+<p class="admonition-title">Bom dia que muda todo dia</p>
+<p>Crie uma mensagem agendada <strong>Todos os dias</strong> às 9h no <code>#geral</code>. Escreva cinco versões de "bom dia" e escolha <strong>Aleatória</strong>. Todo dia sai um bom dia diferente, e nunca o mesmo de ontem.</p>
+</div>
 <h2 id="perguntas-frequentes">Perguntas frequentes<a class="headerlink" href="#perguntas-frequentes" title="Permanent link">¶</a></h2>
 <h3 id="a-regra-apaga-as-mensagens-da-minha-equipe-tambem">A regra apaga as mensagens da minha equipe também?<a class="headerlink" href="#a-regra-apaga-as-mensagens-da-minha-equipe-tambem" title="Permanent link">¶</a></h3>
 <p>Não, se você adicionar os cargos dela à lista de "cargos que ignoram a regra". Quem tiver um desses cargos passa livre. Bots já são ignorados por padrão.</p>
@@ -2339,6 +2737,8 @@
 <p>Por segurança. Os avisos automáticos nunca dão ping em @everyone, cargos ou pessoas, mesmo com a menção escrita no texto. Assim ninguém leva ping a cada mensagem removida.</p>
 <h3 id="a-publicacao-automatica-nao-funciona-no-meu-canal-por-que">A publicação automática não funciona no meu canal. Por quê?<a class="headerlink" href="#a-publicacao-automatica-nao-funciona-no-meu-canal-por-que" title="Permanent link">¶</a></h3>
 <p>Ela só vale em canais de anúncio. Confira também se a mensagem passou nos filtros (cargo, conteúdo rico, tamanho mínimo de texto) e se o bot tem permissão pra publicar ali.</p>
+<h3 id="posso-por-versoes-numa-mensagem-que-sai-uma-vez-so">Posso pôr versões numa mensagem que sai uma vez só?<a class="headerlink" href="#posso-por-versoes-numa-mensagem-que-sai-uma-vez-so" title="Permanent link">¶</a></h3>
+<p>Não. As versões só existem na agendada com horário que se repete. Na de data e hora específica e na <strong>Ao vivo</strong>, o bot usa uma mensagem só.</p>
 <div class="admonition tip">
 <p class="admonition-title">Dica</p>
 <p>Em canal de mídia movimentado, ligue o <strong>tamanho mínimo de imagem</strong> (uns 64 a 100px) no "Somente mídia". Isso barra emoji salvo e miniatura minúscula, que tecnicamente são "imagens", e deixa o canal só com print e foto de verdade.</p>
@@ -2364,7 +2764,7 @@
     <span class="md-icon" title="Última atualização">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="8 de agosto de 2026 05:42:06 UTC"><span class="timeago" datetime="2026-08-08T05:42:06+00:00" locale="pt_BR"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="8 de agosto de 2026 05:42:06 UTC">2026-08-08</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="20 de dezembro de 2026 16:58:28 UTC"><span class="timeago" datetime="2026-12-20T16:58:28+00:00" locale="pt_BR"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="20 de dezembro de 2026 16:58:28 UTC">2026-12-20</span>
   </span>
 
     

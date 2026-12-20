@@ -15,14 +15,14 @@
         <link rel="prev" href="../">
       
       
-        <link rel="next" href="../anti-raid/">
+        <link rel="next" href="../comandos-equipe/">
       
       
         
       
       
       <link rel="icon" href="../../assets/favicon.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
   
@@ -56,7 +56,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -132,7 +132,7 @@
         "url": "https://docs.delfus.app/funcionalidades/moderacao/",
         "image": "https://docs.delfus.app/assets/og/funcionalidades-moderacao.jpg",
         "inLanguage": "pt-BR",
-        "dateModified": "2026-08-08",
+        "dateModified": "2026-12-20",
         "isPartOf": { "@id": "https://docs.delfus.app/#website" },
         "author": { "@id": "https://docs.delfus.app/#organization" },
         "publisher": { "@id": "https://docs.delfus.app/#organization" }
@@ -141,7 +141,7 @@
   }
   </script>
   
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Por que o silêncio \"permanente\" some depois de um tempo?", "acceptedAnswer": {"@type": "Answer", "text": "O /mute usa o timeout do Discord, com teto de 28 dias. Um mute sem duração vira 28 dias. Para algo realmente permanente, use um cargo de \"mutado\" via gatilho de cargo, ou um ban."}}, {"@type": "Question", "name": "Posso usar 2d ou 1w na duração?", "acceptedAnswer": {"@type": "Answer", "text": "Não. O campo aceita só segundos (s), minutos (m/min) e horas (h), tipo 30s, 5min, 2h. Número sem unidade é lido como segundos."}}, {"@type": "Question", "name": "A DM diz \"DMs fechadas\". A punição valeu mesmo assim?", "acceptedAnswer": {"@type": "Answer", "text": "Valeu. A DM é independente da punição. Se a pessoa bloqueia DMs, o bot só registra isso e segue com o kick ou ban normalmente."}}, {"@type": "Question", "name": "O /unwarn remove qual advertência?", "acceptedAnswer": {"@type": "Answer", "text": "Com o id_advertencia (visto no /warnlist), remove aquela específica; sem ID, remove a mais recente. Nos dois casos a contagem é atualizada e fica tudo registrado.\n\nDica\nCombine gatilhos com expiração de warns: monte a escada (3 → mute, 5 → ban) e ative a expiração em 30 dias. A staff só precisa advertir, a punição fica consistente e quem se comporta ganha histórico limpo, incluindo a remoção automática de cargos de \"observação\" quando a contagem cai.\n\nVeja também: Anti-raid, Honeypot, Gestão de equipe."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Por que o silêncio \"permanente\" some depois de um tempo?", "acceptedAnswer": {"@type": "Answer", "text": "O /silenciar usa o castigo (timeout) do Discord, com teto de 28 dias. Um mute sem duração vira 28 dias. Para algo realmente permanente, use um cargo de \"mutado\" via gatilho de cargo, ou um ban."}}, {"@type": "Question", "name": "Posso usar 2d ou 1w na duração?", "acceptedAnswer": {"@type": "Answer", "text": "Pode. O campo aceita segundos (s), minutos (m/min), horas (h), dias (d) e semanas (w), tipo 30s, 5min, 2h, 2d. Número sem unidade é lido como segundos. O castigo continua limitado a 28 dias pelo Discord."}}, {"@type": "Question", "name": "A DM diz \"DMs fechadas\". A punição valeu mesmo assim?", "acceptedAnswer": {"@type": "Answer", "text": "Valeu. A DM é independente da punição. Se a pessoa bloqueia DMs, o bot só registra isso e segue com o kick ou ban normalmente."}}, {"@type": "Question", "name": "O /remover-advertencia remove qual advertência?", "acceptedAnswer": {"@type": "Answer", "text": "Com o id_advertencia (visto no /historico), remove aquela específica; sem ID, remove a mais recente. Nos dois casos a contagem é atualizada e fica tudo registrado."}}, {"@type": "Question", "name": "Corrigi a duração. Por que a punição acabou antes do que eu esperava?", "acceptedAnswer": {"@type": "Answer", "text": "A nova duração conta desde a aplicação, não a partir da correção. Um castigo aplicado há 40 minutos e mudado para 1 hora termina daqui a 20 minutos. O painel mostra o Novo fim antes de salvar."}}, {"@type": "Question", "name": "Dá para mudar o tipo da punição (de castigo para ban, por exemplo)?", "acceptedAnswer": {"@type": "Answer", "text": "Não. A edição muda só o motivo e a duração. Para trocar o tipo, tire a punição e aplique outra."}}, {"@type": "Question", "name": "Cargo imune protege contra tudo?", "acceptedAnswer": {"@type": "Answer", "text": "Contra os comandos de punição e as defesas automáticas, sim: a mensagem problemática ainda é apagada, mas a pessoa não é punida. O Anti-nuke é a exceção e age mesmo contra cargos imunes."}}, {"@type": "Question", "name": "O aviso de punição recente me atrapalha. Dá para desligar?", "acceptedAnswer": {"@type": "Answer", "text": "Dá. Em Punições > Configuração, no cartão Equipe, ponha 0 em Aviso de punição recente (minutos) e salve.\n\nDica\nCombine gatilhos com expiração de warns: monte a escada (3 → mute, 5 → ban) e ative a expiração em 30 dias. A staff só precisa advertir, a punição fica consistente e quem se comporta ganha histórico limpo, incluindo a remoção automática de cargos de \"observação\" quando a contagem cai.\n\nVeja também: Comandos da equipe, Filtros de mensagem, Anti-nuke, Anti-raid, Gestão de equipe."}}]}</script>
   
   
 
@@ -839,6 +839,67 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#cargos-imunes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cargos imunes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#motivos-prontos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Motivos prontos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aviso-de-punicao-recente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Aviso de punição recente
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#editar-uma-punicao-ja-aplicada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Editar uma punição já aplicada
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Editar uma punição já aplicada">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#quem-pode-alterar-punicoes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quem pode alterar punições
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -923,10 +984,54 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#o-unwarn-remove-qual-advertencia" class="md-nav__link">
+  <a href="#o-remover-advertencia-remove-qual-advertencia" class="md-nav__link">
     <span class="md-ellipsis">
       
-        O /unwarn remove qual advertência?
+        O /remover-advertencia remove qual advertência?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#corrigi-a-duracao-por-que-a-punicao-acabou-antes-do-que-eu-esperava" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Corrigi a duração. Por que a punição acabou antes do que eu esperava?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#da-para-mudar-o-tipo-da-punicao-de-castigo-para-ban-por-exemplo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dá para mudar o tipo da punição (de castigo para ban, por exemplo)?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cargo-imune-protege-contra-tudo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cargo imune protege contra tudo?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#o-aviso-de-punicao-recente-me-atrapalha-da-para-desligar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        O aviso de punição recente me atrapalha. Dá para desligar?
       
     </span>
   </a>
@@ -954,6 +1059,90 @@
   
   
     <li class="md-nav__item">
+      <a href="../comandos-equipe/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Comandos da equipe
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../filtros-mensagem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Filtros de mensagem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../automod-discord/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AutoMod do Discord
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../anti-raid/" class="md-nav__link">
         
   
@@ -962,6 +1151,34 @@
     
   
     Anti-raid
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modo-raid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modo raid
   
 
     
@@ -1018,6 +1235,34 @@
     
   
     Honeypot
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../equipe-invadida/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Anti-nuke
   
 
     
@@ -1423,6 +1668,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../sequencia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sequência
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../eventos-drops/" class="md-nav__link">
         
   
@@ -1459,6 +1732,34 @@
     
   
     Mensagens e embeds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../alertas-sociais/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Alertas sociais
   
 
     
@@ -1718,6 +2019,90 @@
     
   
     Gestão de equipe
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tickets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tickets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../formularios/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formulários
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../recrutamento/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Montar um recrutamento
   
 
     
@@ -2110,6 +2495,67 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#cargos-imunes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cargos imunes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#motivos-prontos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Motivos prontos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aviso-de-punicao-recente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Aviso de punição recente
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#editar-uma-punicao-ja-aplicada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Editar uma punição já aplicada
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Editar uma punição já aplicada">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#quem-pode-alterar-punicoes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quem pode alterar punições
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2194,10 +2640,54 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#o-unwarn-remove-qual-advertencia" class="md-nav__link">
+  <a href="#o-remover-advertencia-remove-qual-advertencia" class="md-nav__link">
     <span class="md-ellipsis">
       
-        O /unwarn remove qual advertência?
+        O /remover-advertencia remove qual advertência?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#corrigi-a-duracao-por-que-a-punicao-acabou-antes-do-que-eu-esperava" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Corrigi a duração. Por que a punição acabou antes do que eu esperava?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#da-para-mudar-o-tipo-da-punicao-de-castigo-para-ban-por-exemplo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dá para mudar o tipo da punição (de castigo para ban, por exemplo)?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cargo-imune-protege-contra-tudo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cargo imune protege contra tudo?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#o-aviso-de-punicao-recente-me-atrapalha-da-para-desligar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        O aviso de punição recente me atrapalha. Dá para desligar?
       
     </span>
   </a>
@@ -2233,14 +2723,14 @@
 <h2 id="como-funciona">Como funciona<a class="headerlink" href="#como-funciona" title="Permanent link">¶</a></h2>
 <p>Toda punição começa com um comando da staff e passa pelas mesmas checagens antes de agir.</p>
 <p>Primeiro o bot confere o alvo: ninguém pune a si mesmo, e mute, ban e kick não funcionam em outros bots. Depois valida a hierarquia de cargos. O cargo do bot e o seu precisam estar acima do cargo da pessoa. Isso vale até para Administradores: você não pune alguém com cargo igual ou maior que o seu.</p>
-<p>Ban, mute e kick pedem <strong>Confirmar / Cancelar</strong> antes de agir. Warn, unwarn e unmute vão direto. Aplicada a punição, a pessoa pode receber um aviso por DM (se você ativou), o canal da staff pode ser notificado e tudo fica gravado no histórico.</p>
+<p>Banir, silenciar e expulsar pedem <strong>Confirmar / Cancelar</strong> antes de agir. Advertir, remover advertência e remover silêncio vão direto (o <code>/advertir</code> só pergunta antes quando outro moderador puniu a mesma pessoa há pouco, veja <a href="#aviso-de-punicao-recente">Aviso de punição recente</a>). Aplicada a punição, a pessoa pode receber um aviso por DM (se você ativou), o canal da staff pode ser notificado e tudo fica gravado no histórico.</p>
 <div class="admonition example">
 <p class="admonition-title">Exemplo</p>
-<p>Alguém posta um print de golpe no chat. Você roda <code>/ban</code>, confirma no botão e pronto: o Delfus apaga as mensagens das últimas 24h do autor, manda uma DM com o motivo (e link de apelação, se você configurou) e registra tudo no histórico. A staff vê no resultado se a DM chegou.</p>
+<p>Alguém posta um print de golpe no chat. Você roda <code>/banir</code>, confirma no botão e pronto: o Delfus apaga as mensagens das últimas 24h do autor, manda uma DM com o motivo (e o botão <strong>Solicitar apelo</strong>, se o servidor aceita apelos pelos tickets) e registra tudo no histórico. A staff vê no resultado se a DM chegou.</p>
 </div>
 <h3 id="punicoes-que-se-escalam-sozinhas">Punições que se escalam sozinhas<a class="headerlink" href="#punicoes-que-se-escalam-sozinhas" title="Permanent link">¶</a></h3>
-<p>Cada warn soma um ponto no contador da pessoa. Você define o que acontece ao bater um número exato: silenciar, expulsar, banir, dar ou tirar um cargo.</p>
-<p>A staff só usa <code>/warn</code> e o bot escala a punição sozinho. Ele ainda mostra uma barra de progresso a cada advertência, tipo <code>Avisos: ▓▓░ 2/3 → mute 1h</code>, então todo mundo enxerga o que vem pela frente.</p>
+<p>Cada aviso soma um ponto no contador da pessoa. Você define o que acontece ao bater um número exato: silenciar, expulsar, banir, dar ou tirar um cargo.</p>
+<p>A staff só usa <code>/advertir</code> e o bot escala a punição sozinho. Ele ainda mostra uma barra de progresso a cada advertência, tipo <code>Avisos: ▓▓░ 2/3 → mute 1h</code>, então todo mundo enxerga o que vem pela frente.</p>
 <h3 id="segunda-chance-pra-quem-se-comporta">Segunda chance pra quem se comporta<a class="headerlink" href="#segunda-chance-pra-quem-se-comporta" title="Permanent link">¶</a></h3>
 <p>Com a <strong>expiração de warns</strong> ativada, advertências antigas deixam de contar depois do prazo que você escolher (ex.: 30 dias sem novas confusões). O contador é recalculado. Se a queda desfizer um gatilho de "adicionar cargo" (tipo um cargo de observação), o Delfus tira o cargo de volta automaticamente. Se quiser, ele publica um reconhecimento de bom comportamento no canal de logs.</p>
 <div class="admonition note">
@@ -2248,8 +2738,42 @@
 <p>Gatilhos de <strong>remover</strong> cargo não são revertidos. O bot não devolve um cargo retirado, para não reconceder algo privilegiado por engano.</p>
 </div>
 <h3 id="historico-e-auditoria">Histórico e auditoria<a class="headerlink" href="#historico-e-auditoria" title="Permanent link">¶</a></h3>
-<p>O <code>/warnlist</code> mostra o histórico completo de uma pessoa: quem puniu, tipo, motivo, data, duração e se foi auto-ação. O <strong>registro de ações (action log)</strong> pode publicar num canal de auditoria quase tudo que rola no servidor: mensagens apagadas, entradas e saídas, mudanças de cargo, bans. Sempre identificando o autor pelo log de auditoria do Discord.</p>
+<p>O <code>/historico</code> mostra o histórico completo de uma pessoa: quem puniu, tipo, motivo, data, duração e se foi auto-ação. Punição corrigida depois aparece com "(editado)". O <strong>registro de ações (action log)</strong> pode publicar num canal de auditoria quase tudo que rola no servidor: mensagens apagadas, entradas e saídas, mudanças de cargo, bans. Sempre identificando o autor pelo log de auditoria do Discord.</p>
+<h3 id="cargos-imunes">Cargos imunes<a class="headerlink" href="#cargos-imunes" title="Permanent link">¶</a></h3>
+<p>Escolha cargos que o Delfus nunca pune. Quem tem um deles não é punido pelos comandos <code>/advertir</code>, <code>/silenciar</code>, <code>/expulsar</code> e <code>/banir</code>. Se alguém da equipe tentar, o bot responde que o membro está protegido pelo cargo e não aplica nada.</p>
+<p>As defesas automáticas (<a href="../anti-raid/">golpes em imagem</a>, <a href="../anti-invite/">convites</a>, canal-armadilha, <a href="../filtros-mensagem/">filtros de mensagem</a> e <a href="../automod-discord/">AutoMod do Discord</a>) também respeitam a lista. Elas ainda apagam a mensagem problemática, mas não punem a pessoa: só registram o caso e avisam a equipe que ela foi detectada e tem cargo imune. O <code>/recentes</code> deixa os imunes de fora da lista.</p>
+<div class="admonition warning">
+<p class="admonition-title">Uma exceção</p>
+<p>O <a href="../equipe-invadida/">Anti-nuke</a> não respeita esta lista. Se um moderador imune começar a apagar canais ou banir em massa, ela age do mesmo jeito.</p>
+</div>
+<p>Use para a equipe de confiança, bots parceiros ou cargos de staff que nunca devem levar castigo por engano. Até 20 cargos.</p>
+<h3 id="motivos-prontos">Motivos prontos<a class="headerlink" href="#motivos-prontos" title="Permanent link">¶</a></h3>
+<p>Cadastre até 25 motivos, cada um com um <strong>Rótulo</strong> curto (até 40 caracteres, ex.: "Divulgação") e um <strong>Texto</strong> completo (até 300, ex.: "Divulgação sem autorização (regra 4).").</p>
+<p>Quando alguém da equipe escreve o motivo em <code>/advertir</code>, <code>/silenciar</code>, <code>/expulsar</code>, <code>/banir</code> ou <code>/caso motivo</code>, os motivos prontos aparecem como sugestão. Escolher um grava o texto completo. Escrever um motivo livre continua valendo.</p>
+<p>Assim a pessoa punida lê sempre a mesma explicação, e o histórico fica fácil de comparar.</p>
+<h3 id="aviso-de-punicao-recente">Aviso de punição recente<a class="headerlink" href="#aviso-de-punicao-recente" title="Permanent link">¶</a></h3>
+<p>Dois moderadores vendo a mesma confusão podem punir a mesma pessoa duas vezes. Para evitar isso, se outro moderador puniu alguém há pouco, o Delfus avisa antes de você aplicar outra punição:</p>
+<ul>
+<li>No <code>/advertir</code>, ele mostra quem deu o aviso e quando, e pergunta <strong>Aplicar</strong> ou <strong>Cancelar</strong>.</li>
+<li>No <code>/silenciar</code>, <code>/expulsar</code> e <code>/banir</code>, o aviso aparece dentro da confirmação que esses comandos já pedem.</li>
+</ul>
+<p>Você escolhe por quantos minutos o aviso vale (de 0 a 60). Servidor que nunca mexeu nisso fica com 5 minutos. Com 0, o aviso desliga. Quem pune várias vezes seguidas a mesma pessoa, sozinho, não vê o aviso: ele só aparece quando a punição anterior foi de outro moderador.</p>
+<h3 id="editar-uma-punicao-ja-aplicada">Editar uma punição já aplicada<a class="headerlink" href="#editar-uma-punicao-ja-aplicada" title="Permanent link">¶</a></h3>
+<p>Errou o motivo ou deu um castigo longo demais? Corrija a punição sem tirar e aplicar outra. O que dá para mudar:</p>
+<ul>
+<li><strong>Motivo</strong>: em qualquer punição (aviso, castigo, expulsão ou banimento). De 1 a 500 caracteres.</li>
+<li><strong>Duração</strong>: só em castigo e em ban temporário que ainda estão valendo.</li>
+</ul>
+<p>A nova duração conta <strong>desde quando a punição foi aplicada</strong>, não a partir de agora. Exemplo: um castigo de 1 hora aplicado às 14h, mudado para 2 horas, termina às 16h. Se a nova duração já tivesse acabado (ex.: mudar para 10 minutos um castigo aplicado há meia hora), o Delfus recusa e sugere tirar a punição com <code>/remover-silencio</code> ou <code>/remover-banimento</code>.</p>
+<p>Os limites são os do Discord: castigo vai até 28 dias e ban temporário até 365 dias, com mínimo de 1 minuto. Num castigo, o Delfus reaplica o castigo no Discord antes de gravar a mudança. Se o Discord recusar (por exemplo, o membro saiu ou subiu de cargo), nada muda.</p>
+<p>Toda alteração fica registrada: quem mudou, quando, por onde (Discord ou painel) e o valor de antes e de agora. O <code>/historico</code> e o painel marcam a punição como "(editado)", e o registro de ações publica a mudança.</p>
+<p><strong>Pelo painel:</strong> em <strong>Punições &gt; Histórico</strong>, clique em <strong>Editar</strong> na linha da punição. O diálogo <strong>Editar punição</strong> mostra a duração de hoje e calcula o <strong>Novo fim</strong> enquanto você escolhe. Clique em <strong>Salvar</strong>. A marca <strong>editado</strong> ao lado do motivo abre a lista <strong>Alterações da punição</strong>.</p>
+<p><strong>Pelo Discord:</strong> use <code>/caso motivo</code> ou <code>/caso duracao</code>. Na opção <code>caso</code>, digite o nome do membro ou o número do caso e escolha na lista (punições recentes do servidor). A resposta aparece só para você e mostra o antes e o agora.</p>
+<h4 id="quem-pode-alterar-punicoes">Quem pode alterar punições<a class="headerlink" href="#quem-pode-alterar-punicoes" title="Permanent link">¶</a></h4>
+<p>Pelo Discord, quem altera precisa ter a mesma permissão de quem aplica aquele tipo de punição (Moderar membros, Expulsar membros ou Banir membros) e um cargo acima do membro punido.</p>
+<p>Em <strong>Quem pode alterar punições</strong>, você pode restringir mais: escolha até 20 cargos, e só quem tem um deles, o dono do servidor e quem é Administrador alteram punições pelo Discord. Vazio, todo moderador altera. Pelo painel, quem tem acesso ao painel altera.</p>
 <h2 id="comandos">Comandos<a class="headerlink" href="#comandos" title="Permanent link">¶</a></h2>
+<p>No Discord em português, os comandos aparecem com os nomes abaixo. Em outro idioma, aparecem com o nome em inglês (entre parênteses).</p>
 <table>
 <thead>
 <tr>
@@ -2259,50 +2783,66 @@
 </thead>
 <tbody>
 <tr>
-<td><code>/warn</code></td>
+<td><code>/advertir</code> (<code>/warn</code>)</td>
 <td>Adverte alguém, soma no contador, mostra a barra de progresso e dispara gatilhos automáticos ao bater o número configurado.</td>
 </tr>
 <tr>
-<td><code>/unwarn</code></td>
-<td>Remove uma advertência pela <code>id_advertencia</code> (vista no <code>/warnlist</code>) ou, sem ID, a mais recente.</td>
+<td><code>/remover-advertencia</code> (<code>/unwarn</code>)</td>
+<td>Remove uma advertência pela <code>id_advertencia</code> (vista no <code>/historico</code>) ou, sem ID, a mais recente.</td>
 </tr>
 <tr>
-<td><code>/warnlist</code></td>
+<td><code>/historico</code> (<code>/warnlist</code>)</td>
 <td>Mostra o histórico de punições, 5 por página. Ver o seu é livre; ver o de outra pessoa exige cargo maior que o dela.</td>
 </tr>
 <tr>
-<td><code>/mute</code></td>
-<td>Silencia via timeout do Discord. <code>duration</code> opcional (ex.: <code>30s</code>, <code>5min</code>, <code>2h</code>); sem duração, vai no máximo de 28 dias. Pede confirmação.</td>
+<td><code>/silenciar</code> (<code>/mute</code>)</td>
+<td>Silencia via castigo (timeout) do Discord. Duração opcional (ex.: <code>30s</code>, <code>5min</code>, <code>2h</code>); sem duração, vai no máximo de 28 dias. Pede confirmação.</td>
 </tr>
 <tr>
-<td><code>/unmute</code></td>
+<td><code>/remover-silencio</code> (<code>/unmute</code>)</td>
 <td>Tira o silêncio. Avisa se a pessoa não estava silenciada.</td>
 </tr>
 <tr>
-<td><code>/ban</code></td>
-<td>Bane. <code>duration</code> opcional para ban temporário; sem ela, é permanente. Apaga as mensagens das últimas 24h. Pede confirmação.</td>
+<td><code>/banir</code> (<code>/ban</code>)</td>
+<td>Bane. Duração opcional para ban temporário; sem ela, é permanente. Apaga as mensagens da pessoa do último dia; em <code>apagar_mensagens</code> você escolhe de 0 a 7 dias. Pede confirmação.</td>
 </tr>
 <tr>
-<td><code>/kick</code></td>
+<td><code>/expulsar</code> (<code>/kick</code>)</td>
 <td>Expulsa do servidor (a pessoa pode voltar com novo convite). Pede confirmação.</td>
+</tr>
+<tr>
+<td><code>/caso motivo</code></td>
+<td>Corrige o motivo de uma punição já aplicada. Veja <a href="#editar-uma-punicao-ja-aplicada">Editar uma punição já aplicada</a>.</td>
+</tr>
+<tr>
+<td><code>/caso duracao</code></td>
+<td>Corrige a duração de um castigo ou ban temporário em vigor.</td>
 </tr>
 </tbody>
 </table>
 <div class="admonition note">
 <p class="admonition-title">Opções</p>
-<p>Todos os comandos pedem o <strong>usuário</strong>. O <strong>motivo</strong> é sempre opcional (aparece na DM, no histórico e no log). A <strong>duração</strong> de <code>/mute</code> e <code>/ban</code> aceita segundos (<code>s</code>), minutos (<code>m</code>/<code>min</code>) e horas (<code>h</code>). Número sem unidade vira segundos.</p>
+<p>Todos os comandos de punição pedem o <strong>usuário</strong>. O <strong>motivo</strong> é opcional, a não ser que você ligue "Exigir motivo nas punições" (aparece na DM, no histórico e no log). Ao escrever o motivo, os <a href="#motivos-prontos">motivos prontos</a> do servidor aparecem como sugestão. A <strong>duração</strong> aceita segundos (<code>s</code>), minutos (<code>m</code>/<code>min</code>), horas (<code>h</code>), dias (<code>d</code>) e semanas (<code>w</code>). Número sem unidade vira segundos.</p>
 </div>
+<p>Para trancar canais, limpar mensagens, pôr modo lento ou tirar de uma vez quem acabou de entrar, veja <a href="../comandos-equipe/">Comandos da equipe</a>.</p>
 <h2 id="configuracao">Configuração<a class="headerlink" href="#configuracao" title="Permanent link">¶</a></h2>
-<p>As punições rodam pelos comandos no Discord. O <strong>comportamento</strong> delas você ajusta no <a href="https://admin.delfus.app">Dashboard</a>, na seção <strong>Moderação</strong>.</p>
-<p>O essencial para deixar pronto:</p>
+<p>As punições rodam pelos comandos no Discord. O <strong>comportamento</strong> delas você ajusta no <a href="https://admin.delfus.app">Dashboard</a>, em <strong>Segurança e Moderação &gt; Punições</strong>. A seção tem quatro abas:</p>
+<ul>
+<li><strong>Eficácia</strong>: os números das punições do servidor.</li>
+<li><strong>Histórico</strong>: cada punição aplicada, com os botões para editar, perdoar ou encerrar.</li>
+<li><strong>Defesas do bot</strong>: o que as defesas automáticas fizeram e quando não conseguiram agir (veja <a href="../filtros-mensagem/">Filtros de mensagem</a>).</li>
+<li><strong>Configuração</strong>: as regras de punição, em cartões.</li>
+</ul>
+<p>Na aba <strong>Configuração</strong>:</p>
 <ol>
-<li><strong>Avisos por DM:</strong> ligue ou desligue a DM por tipo de punição. Por padrão, warn e unwarn avisam; mute, kick e ban vêm desligados.</li>
-<li><strong>Canal de logs:</strong> escolha onde caem as notificações da staff e o reconhecimento de bom comportamento.</li>
-<li><strong>Link de apelação:</strong> uma URL incluída nas DMs para a pessoa contestar.</li>
-<li><strong>Gatilhos automáticos:</strong> cadastre regras "ao atingir X warns → ação" (silenciar, expulsar, banir, dar ou tirar cargo).</li>
-<li><strong>Expiração de warns:</strong> ative e defina o prazo em dias, semanas ou meses.</li>
-<li><strong>Action log:</strong> ative o registro, escolha um canal (ou um por tipo de evento) e use os filtros para ignorar bots, canais e cargos.</li>
+<li><strong>Punição automática por avisos:</strong> cadastre regras "quando chegar a X avisos → ação" (silenciar, expulsar, banir, dar ou tirar cargo).</li>
+<li><strong>Validade dos avisos:</strong> ative e defina o prazo (duração e unidade).</li>
+<li><strong>Avisos e notificações:</strong> <strong>Exigir motivo nas punições</strong>, <strong>Enviar mensagem privada quando punido</strong>, <strong>Enviar mensagem no canal quando punido</strong> e o <strong>Canal de aviso das punições</strong> (sem canal, nenhum aviso é enviado).</li>
+<li><strong>Equipe:</strong> <strong>Cargos imunes</strong>, <strong>Quem pode alterar punições</strong>, <strong>Motivos prontos</strong> (botão <strong>Adicionar motivo</strong>) e <strong>Aviso de punição recente (minutos)</strong>.</li>
+<li><strong>Mensagens privadas por tipo de punição:</strong> ligue ou desligue a DM e ajuste o texto de cada tipo.</li>
 </ol>
+<p>Clique em <strong>Salvar configurações</strong> no fim da página. O bot passa a usar a configuração nova na hora.</p>
+<p>O registro de ações (action log) fica em outra seção: <strong>Segurança e Moderação &gt; Registro de ações</strong>.</p>
 <div class="admonition tip">
 <p class="admonition-title">Personalização</p>
 <p>Dá pra customizar o embed de cada tipo de punição (título, cor, imagem, campos) usando variáveis como <code>{user}</code>, <code>{staff}</code>, <code>{reason}</code>, <code>{duration}</code> e <code>{guild}</code>.</p>
@@ -2310,30 +2850,38 @@
 <h2 id="exemplos">Exemplos<a class="headerlink" href="#exemplos" title="Permanent link">¶</a></h2>
 <div class="admonition example">
 <p class="admonition-title">Punição em escada, sem decidir caso a caso</p>
-<p>Configure "3 warns → mute 1h", "5 warns → mute 12h", "7 warns → ban". A staff só usa <code>/warn</code>; o Delfus escala a punição sozinho e mostra a barra de progresso a cada aviso. Ninguém precisa lembrar de cabeça qual é o próximo passo.</p>
+<p>Configure "3 warns → mute 1h", "5 warns → mute 12h", "7 warns → ban". A staff só usa <code>/advertir</code>; o Delfus escala a punição sozinho e mostra a barra de progresso a cada aviso. Ninguém precisa lembrar de cabeça qual é o próximo passo.</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Segunda chance automática</p>
 <p>Ative a expiração em 30 dias. Quem passar um mês sem novas advertências tem o histórico zerado. Se a queda desfizer um cargo de "observação" dado por gatilho, o bot remove o cargo sozinho e reconhece o bom comportamento no canal de logs.</p>
 </div>
 <div class="admonition example">
-<p class="admonition-title">Ban temporário com aviso e apelação</p>
-<p>Rode <code>/ban usuario:@Fulano duracao:2h motivo:flood</code> e confirme. Antes de sair do servidor, a pessoa recebe a DM com o motivo e o link de apelação, as mensagens das últimas 24h dela somem, e você vê no resultado se a DM foi entregue.</p>
+<p class="admonition-title">Ban temporário com aviso e apelo</p>
+<p>Rode <code>/banir</code>, escolha a pessoa, ponha <code>2h</code> na duração e "flood" no motivo, e confirme. Antes de sair do servidor, a pessoa recebe a DM com o motivo (e o botão <strong>Solicitar apelo</strong>, se os apelos estiverem ligados), as mensagens das últimas 24h dela somem, e você vê no resultado se a DM foi entregue.</p>
 </div>
 <h2 id="perguntas-frequentes">Perguntas frequentes<a class="headerlink" href="#perguntas-frequentes" title="Permanent link">¶</a></h2>
 <h3 id="por-que-o-silencio-permanente-some-depois-de-um-tempo">Por que o silêncio "permanente" some depois de um tempo?<a class="headerlink" href="#por-que-o-silencio-permanente-some-depois-de-um-tempo" title="Permanent link">¶</a></h3>
-<p>O <code>/mute</code> usa o timeout do Discord, com teto de 28 dias. Um mute sem duração vira 28 dias. Para algo realmente permanente, use um cargo de "mutado" via gatilho de cargo, ou um ban.</p>
+<p>O <code>/silenciar</code> usa o castigo (timeout) do Discord, com teto de 28 dias. Um mute sem duração vira 28 dias. Para algo realmente permanente, use um cargo de "mutado" via gatilho de cargo, ou um ban.</p>
 <h3 id="posso-usar-2d-ou-1w-na-duracao">Posso usar <code>2d</code> ou <code>1w</code> na duração?<a class="headerlink" href="#posso-usar-2d-ou-1w-na-duracao" title="Permanent link">¶</a></h3>
-<p>Não. O campo aceita só segundos (<code>s</code>), minutos (<code>m</code>/<code>min</code>) e horas (<code>h</code>), tipo <code>30s</code>, <code>5min</code>, <code>2h</code>. Número sem unidade é lido como segundos.</p>
+<p>Pode. O campo aceita segundos (<code>s</code>), minutos (<code>m</code>/<code>min</code>), horas (<code>h</code>), dias (<code>d</code>) e semanas (<code>w</code>), tipo <code>30s</code>, <code>5min</code>, <code>2h</code>, <code>2d</code>. Número sem unidade é lido como segundos. O castigo continua limitado a 28 dias pelo Discord.</p>
 <h3 id="a-dm-diz-dms-fechadas-a-punicao-valeu-mesmo-assim">A DM diz "DMs fechadas". A punição valeu mesmo assim?<a class="headerlink" href="#a-dm-diz-dms-fechadas-a-punicao-valeu-mesmo-assim" title="Permanent link">¶</a></h3>
 <p>Valeu. A DM é independente da punição. Se a pessoa bloqueia DMs, o bot só registra isso e segue com o kick ou ban normalmente.</p>
-<h3 id="o-unwarn-remove-qual-advertencia">O <code>/unwarn</code> remove qual advertência?<a class="headerlink" href="#o-unwarn-remove-qual-advertencia" title="Permanent link">¶</a></h3>
-<p>Com o <code>id_advertencia</code> (visto no <code>/warnlist</code>), remove aquela específica; sem ID, remove a mais recente. Nos dois casos a contagem é atualizada e fica tudo registrado.</p>
+<h3 id="o-remover-advertencia-remove-qual-advertencia">O <code>/remover-advertencia</code> remove qual advertência?<a class="headerlink" href="#o-remover-advertencia-remove-qual-advertencia" title="Permanent link">¶</a></h3>
+<p>Com o <code>id_advertencia</code> (visto no <code>/historico</code>), remove aquela específica; sem ID, remove a mais recente. Nos dois casos a contagem é atualizada e fica tudo registrado.</p>
+<h3 id="corrigi-a-duracao-por-que-a-punicao-acabou-antes-do-que-eu-esperava">Corrigi a duração. Por que a punição acabou antes do que eu esperava?<a class="headerlink" href="#corrigi-a-duracao-por-que-a-punicao-acabou-antes-do-que-eu-esperava" title="Permanent link">¶</a></h3>
+<p>A nova duração conta desde a aplicação, não a partir da correção. Um castigo aplicado há 40 minutos e mudado para 1 hora termina daqui a 20 minutos. O painel mostra o <strong>Novo fim</strong> antes de salvar.</p>
+<h3 id="da-para-mudar-o-tipo-da-punicao-de-castigo-para-ban-por-exemplo">Dá para mudar o tipo da punição (de castigo para ban, por exemplo)?<a class="headerlink" href="#da-para-mudar-o-tipo-da-punicao-de-castigo-para-ban-por-exemplo" title="Permanent link">¶</a></h3>
+<p>Não. A edição muda só o motivo e a duração. Para trocar o tipo, tire a punição e aplique outra.</p>
+<h3 id="cargo-imune-protege-contra-tudo">Cargo imune protege contra tudo?<a class="headerlink" href="#cargo-imune-protege-contra-tudo" title="Permanent link">¶</a></h3>
+<p>Contra os comandos de punição e as defesas automáticas, sim: a mensagem problemática ainda é apagada, mas a pessoa não é punida. O <a href="../equipe-invadida/">Anti-nuke</a> é a exceção e age mesmo contra cargos imunes.</p>
+<h3 id="o-aviso-de-punicao-recente-me-atrapalha-da-para-desligar">O aviso de punição recente me atrapalha. Dá para desligar?<a class="headerlink" href="#o-aviso-de-punicao-recente-me-atrapalha-da-para-desligar" title="Permanent link">¶</a></h3>
+<p>Dá. Em <strong>Punições &gt; Configuração</strong>, no cartão <strong>Equipe</strong>, ponha 0 em <strong>Aviso de punição recente (minutos)</strong> e salve.</p>
 <div class="admonition tip">
 <p class="admonition-title">Dica</p>
 <p>Combine <strong>gatilhos</strong> com <strong>expiração de warns</strong>: monte a escada (3 → mute, 5 → ban) e ative a expiração em 30 dias. A staff só precisa advertir, a punição fica consistente e quem se comporta ganha histórico limpo, incluindo a remoção automática de cargos de "observação" quando a contagem cai.</p>
 </div>
-<p>Veja também: <a href="../anti-raid/">Anti-raid</a>, <a href="../honeypot/">Honeypot</a>, <a href="../equipe/">Gestão de equipe</a>.</p>
+<p>Veja também: <a href="../comandos-equipe/">Comandos da equipe</a>, <a href="../filtros-mensagem/">Filtros de mensagem</a>, <a href="../equipe-invadida/">Anti-nuke</a>, <a href="../anti-raid/">Anti-raid</a>, <a href="../equipe/">Gestão de equipe</a>.</p>
 
 
 
@@ -2354,7 +2902,7 @@
     <span class="md-icon" title="Última atualização">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"></path></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="8 de agosto de 2026 05:42:06 UTC"><span class="timeago" datetime="2026-08-08T05:42:06+00:00" locale="pt_BR"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="8 de agosto de 2026 05:42:06 UTC">2026-08-08</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-timeago" title="20 de dezembro de 2026 16:58:28 UTC"><span class="timeago" datetime="2026-12-20T16:58:28+00:00" locale="pt_BR"></span></span><span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-iso_date" title="20 de dezembro de 2026 16:58:28 UTC">2026-12-20</span>
   </span>
 
     
@@ -2407,13 +2955,13 @@
         
         
           
-          <a href="../anti-raid/" class="md-footer__link md-footer__link--next" aria-label="Próximo: Anti-raid">
+          <a href="../comandos-equipe/" class="md-footer__link md-footer__link--next" aria-label="Próximo: Comandos da equipe">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Próximo
               </span>
               <div class="md-ellipsis">
-                Anti-raid
+                Comandos da equipe
               </div>
             </div>
             <div class="md-footer__button md-icon">
