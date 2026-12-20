@@ -46,9 +46,47 @@ Depois de criada, o dono comanda tudo pelo painel:
 
 - **Personalizar:** nome (até 80 caracteres), descrição (até 255) e a cor do cargo: **sólida**, **gradiente** (duas cores em degradê) ou **holográfica** (efeito especial do Discord). Antes de aplicar a cor, o bot mostra uma prévia pra confirmar.
 - **Ícone do cargo:** por URL ou imagem enviada, em PNG, JPEG, GIF ou WEBP. O Discord limita a 256 KB. Imagens estáticas grandes são comprimidas sozinhas, mas GIFs animados acima disso precisam ser reduzidos antes.
-- **Convidar e gerenciar:** convide membros do servidor, remova quem quiser. Qualquer membro comum pode sair quando quiser. O dono não sai (precisa excluir a família) nem se remove.
+- **Convidar e gerenciar:** convide membros do servidor, remova quem quiser. Qualquer membro comum pode sair quando quiser. O dono não sai (precisa excluir a família ou passá-la para outro membro) nem se remove.
 
 Só o dono edita, e só enquanto a família está ativa.
+
+### Vice da família
+
+O dono pode escolher até **2 vices** para ajudar a cuidar da família. No `/familia`, abra a família, vá em **Membros**, escolha a pessoa e clique em **Tornar vice**. Para desfazer, use **Tirar de vice** no mesmo lugar.
+
+O vice pode:
+
+- **Convidar** novas pessoas para a família.
+- **Remover membros comuns.**
+
+O vice não remove o dono nem outro vice, não muda nome, cor nem ícone, não exclui a família e não passa a família para ninguém. No painel do `/familia`, ele vê só **Convidar** e **Membros**.
+
+Quando um vice convida alguém, a mensagem do convite diz que quem convidou é vice da família.
+
+### Passar a família para outro membro
+
+A família pode mudar de dono sem perder cargo, nome, cor nem membros. Quem era dono continua na família como membro comum.
+
+Quem recebe a família precisa já ser membro dela e ter um **VIP ativo com vaga de família livre para todos os membros atuais**. A partir da troca, a família passa a usar o VIP do novo dono: o limite de membros passa a ser o dele, e se esse VIP acabar, a família congela. Família congelada não muda de dono.
+
+**Pelo Discord (o dono pede):**
+
+1. Use `/familia`, abra a família e vá em **Membros**.
+2. Escolha a pessoa e clique em **Passar a família**. O bot mostra o que muda.
+3. Clique em **Enviar pedido**.
+4. A pessoa recebe o pedido por mensagem privada, com os botões **Aceitar e virar dono** e **Recusar**. Ela tem **24 horas** para responder. Até lá, nada muda.
+
+O dono recebe uma mensagem com a resposta. Enquanto o pedido está aberto, ele pode clicar em **Cancelar pedido**. Só existe um pedido por família de cada vez. Se a pessoa estiver com as mensagens privadas fechadas, o pedido não sai e o bot avisa.
+
+**Pelo painel (a equipe do servidor troca):**
+
+1. No [Dashboard](https://admin.delfus.app), abra **VIP > Famílias**.
+2. Clique na família para ver os membros.
+3. No membro que vai assumir, use **Tornar dono** e confirme em **Trocar dono**.
+
+Pelo painel, a troca vale na hora: a pessoa não precisa aceitar. O novo dono e o antigo recebem uma mensagem do bot no Discord avisando. Para desfazer, troque o dono de novo; isso só funciona se o antigo dono ainda tiver um VIP ativo com vaga de família.
+
+A lista de famílias no painel mostra quem é **Vice** em cada família.
 
 ## Exemplos
 
@@ -56,7 +94,7 @@ Só o dono edita, e só enquanto a família está ativa.
     No Dashboard, você cria um tier VIP com recompensa de família (10 membros, gradiente liberado) e define o prefixo do cargo com o emoji do servidor. Cada assinante desse tier monta sua família, ganha um cargo colorido exclusivo e leva até 9 amigos junto.
 
 !!! example "Convite que chega na DM"
-    O dono clica em **Convidar** e escolhe alguém. A pessoa recebe uma mensagem privada com o nome da família, a contagem de membros e botões de **Aceitar** ou **Recusar**. Ao aceitar, ganha o cargo na hora. O convite vale por 48 horas (padrão) e some sozinho se ninguém responder.
+    O dono (ou um vice) clica em **Convidar** e escolhe alguém. A pessoa recebe uma mensagem privada que diz quem convidou, com o nome da família, a contagem de membros e botões de **Aceitar** ou **Recusar**. Ao aceitar, ganha o cargo na hora. O convite vale por 48 horas (padrão) e some sozinho se ninguém responder.
 
 !!! example "Quando o VIP expira"
     A assinatura do dono vence e o Delfus **congela** a família automaticamente: tira o cargo de todo mundo e tranca edições e convites, mas não apaga nada. Quando o VIP volta, basta clicar em **Descongelar** e o bot devolve o cargo a todos os membros, com barra de progresso.
@@ -71,6 +109,15 @@ Ela é congelada, não apagada. O cargo sai de todo mundo e a família fica tran
 
 ### Posso ter mais de uma família?
 Pode, desde que tenha mais de um slot livre, seja porque seu plano inclui várias recompensas de família, seja porque você mantém mais de uma assinatura VIP ativa. Cada slot dá direito a uma família, e você não pode usar a mesma recompensa em duas.
+
+### O dono quer sair da família. Como faz?
+Ele passa a família para outro membro com **Passar a família** no `/familia`. Depois da troca, ele vira membro comum e pode sair pelo botão **Sair da família**, como qualquer membro.
+
+### Passei a família pelo painel. A pessoa precisava aceitar?
+Não. Pelo painel, a troca vale na hora e os dois recebem um aviso do bot. Só o pedido feito pelo dono no Discord precisa ser aceito.
+
+### Quantos vices uma família pode ter?
+Até 2. Para nomear outro, tire um vice antes.
 
 ### Por que meu GIF foi recusado como ícone?
 Por causa do limite de 256 KB do Discord. Imagens estáticas grandes são comprimidas automaticamente, mas GIFs animados não, pois perderiam a animação. Reduza o tamanho do GIF ou use uma imagem estática.

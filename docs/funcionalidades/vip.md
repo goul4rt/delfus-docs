@@ -65,7 +65,7 @@ Restrito a admins. Os comandos estão organizados em grupos:
 | `/vip-admin reward list` / `delete` | Lista ou remove recompensas. |
 | `/vip-admin tier create` | Monta um nível com nome, prioridade e recompensas. |
 | `/vip-admin tier list` / `info` / `edit` / `delete` | Lista, detalha, edita ou apaga um nível. |
-| `/vip-admin code create` | Gera um código: nível, duração, máximo de usos e validade opcional. |
+| `/vip-admin code create` | Gera um código: nível, duração, máximo de usos, validade opcional e uma `nota` opcional para a equipe. |
 | `/vip-admin code list` / `delete` | Lista ou remove códigos. |
 | `/vip-admin user give` | Concede VIP direto a um membro. |
 | `/vip-admin user remove` / `time` / `list` | Remove o VIP, ajusta dias ou lista quem tem VIP. |
@@ -87,6 +87,36 @@ O caminho mais tranquilo:
 
 !!! note "Bom saber"
     Cada servidor pode ter até 10 níveis, 20 benefícios por nível e 100 códigos ativos. Detalhe das DMs: se o membro está com as mensagens do servidor fechadas, o aviso não chega, mas o VIP ativa normalmente.
+
+### Nota no código
+
+Ao gerar um código, escreva uma nota curta para a equipe lembrar de onde ele veio, como "pago em dinheiro: R$ 2" ou "sorteio de junho".
+
+- No painel: em **VIP > Códigos**, clique em **Novo Código** e preencha **Nota (opcional)**. Vale para código único e para lote.
+- No Discord: use a opção `nota` do `/vip-admin code create`.
+
+A nota tem até 200 caracteres. Ela aparece embaixo do código na lista de **Códigos** e, em **VIPs ativos**, ao lado de quem resgatou aquele código. Também vai para o canal de registro dos códigos, se você escolher um.
+
+A nota não aparece no aviso público de VIP ativado, que continua igual. Não escreva na nota o próprio código, documento, endereço nem outro dado pessoal do membro.
+
+### Canal de registro dos códigos
+
+Escolha um canal que só a equipe vê, e o bot anota ali cada código criado e cada código resgatado:
+
+- **Código VIP criado:** quem criou, plano, duração, usos, validade, o número do código e a nota.
+- **Código VIP resgatado:** quem resgatou, plano, até quando vai o VIP, o número do código, a nota e quantos usos sobram.
+
+O código em si nunca aparece no registro, nem em parte. O registro cita só o **número** do código (por exemplo, "nº 12"). Esse número aparece ao lado de cada código na lista de **Códigos** do painel, então dá para achar qual foi.
+
+Para ligar:
+
+1. No [Dashboard](https://admin.delfus.app), abra **VIP > Configuração**.
+2. Em **Canal de registro dos códigos**, escolha o canal.
+3. Clique em **Salvar canal de registro**. Esse campo tem o próprio botão de salvar.
+
+Se o canal escolhido estiver aberto para todo mundo, o painel avisa: a nota de cada código apareceria para os membros. Escolha um canal só da equipe ou, no Discord, tire de @everyone a permissão "Ver canal". Para parar de registrar, clique em **Não registrar** e salve.
+
+Sem esse canal, nada muda no servidor: o bot não posta registro nenhum. O bot precisa poder ver o canal e enviar mensagens nele.
 
 ## Exemplos
 
@@ -120,6 +150,12 @@ Se for de um nível mais alto, vira upgrade. Se for do mesmo nível ou menor, o 
 
 ### Tirei o cargo VIP de alguém na mão. O bot devolve?
 Devolve. A cada 6 horas ele confere e restaura cargos VIP que sumiram. É só esperar o próximo ciclo.
+
+### Como sei qual código uma pessoa usou?
+Em **VIP > VIPs ativos**, a nota do código aparece ao lado de quem resgatou. Se você ligou o canal de registro dos códigos, cada resgate também aparece lá com o número do código.
+
+### Por que o registro não mostra o código?
+Por segurança. Quem lê o canal não consegue copiar um código ainda válido. O registro mostra o número do código, e o código completo fica só na lista de **Códigos** do painel.
 
 ### Posso apagar um nível que ainda tem assinantes?
 Não. O bot bloqueia enquanto houver VIP ativo naquele nível. Espere os VIPs expirarem ou remova-os antes.
