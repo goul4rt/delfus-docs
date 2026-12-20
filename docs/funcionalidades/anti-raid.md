@@ -6,7 +6,7 @@ description: "Como o anti-raid do Delfus detecta golpes em massa no seu servidor
 
 O Anti-raid do Delfus bloqueia ataques de golpe em massa: dezenas de contas despejando a mesma arte ("sorteio do MrBeast", "código promocional de crypto", "resgate seu prêmio em USDT") em vários canais do seu servidor Discord. Ele detecta, apaga a mensagem, pune o autor, limpa o rastro e avisa a moderação. Automático, em segundos.
 
-No painel, ele fica em **Proteções > Ataques e golpes**. Não confunda com o [Modo raid](modo-raid.md): o anti-raid olha as **mensagens** (golpe em imagem e flood), e o modo raid olha as **entradas** no servidor, pausando convites e protegendo canais enquanto a onda de contas dura.
+No painel, ele se chama **Golpes em imagem** e fica em **Proteções > Golpes em imagem**. Não confunda com o [Modo raid](modo-raid.md): o anti-raid olha as **mensagens** (golpe em imagem e spam de imagens), e o modo raid olha as **entradas** no servidor, pausando convites e protegendo canais enquanto a onda de contas dura.
 
 ![Configuração do anti-raid no painel do Delfus](../assets/dashboard/anti-raid.webp){ .dx-shot width="1200" height="1227" fetchpriority=high }
 
@@ -18,19 +18,21 @@ Quando alguém posta uma mensagem com imagem num servidor com o Anti-raid ligado
 
 São três:
 
-- **Reincidência.** Ao punir alguém, o bot marca a pessoa como golpista por alguns minutos. Nesse tempo, tudo que ela postar é apagado na hora, sem reanálise. Evita que ela continue espalhando durante a punição.
-- **Velocidade.** Se a mesma pessoa joga imagens em vários canais em poucos segundos, ou se um monte de contas novas posta junto, o bot trata como ataque (detalhes abaixo).
-- **Imagem conhecida.** A camada principal. O bot calcula uma impressão digital visual da imagem e compara com uma base de golpes conhecidos. Se bater, é ataque.
+- **Reincidência.** Ao pegar alguém, o bot marca a pessoa como golpista por alguns minutos. Nesse tempo, as próximas imagens dela são apagadas na hora, sem reanálise. Evita que ela continue espalhando durante a punição.
+- **Spam de imagens.** Se a mesma pessoa posta imagem em vários canais em poucos segundos, o bot trata como ataque (detalhes abaixo). Vem desligado.
+- **Imagem conhecida.** A camada principal. O bot compara a imagem com prints de golpes que já circularam. Se bater, é golpe.
+
+Na tela, **O que ele pega** lista os golpes que ele reconhece: **Sorteio falso do MrBeast**, **Cripto e airdrop**, **Cassino com código promocional**, **QR code de golpe** e **Nitro falso**.
 
 !!! example "Exemplo"
     Alguém entra no servidor e posta um print de "sorteio oficial do MrBeast: resgate seus 5 BTC". O Delfus reconhece a arte do golpe, apaga a mensagem na hora e bane o autor, antes que mais alguém clique no link.
 
-### Velocidade: flood e enxame
+### Spam de imagens e várias contas pegas
 
-Com a checagem de velocidade ligada, o bot mede o ritmo de envio numa janela curta e reage a dois cenários:
+Com **Spam de imagens** ligado, o bot mede o ritmo de envio numa janela curta e reage a dois cenários:
 
-- **Uma pessoa floodando vários canais.** Se a mesma conta espalha imagens por vários canais distintos em poucos segundos, é ataque confirmado. Aqui a punição é sempre ban, independente do que você configurou.
-- **Enxame de contas novas.** Se várias contas recém-chegadas começam a postar imagens ao mesmo tempo, o bot pisa no freio com cuidado: liga o modo lento no canal e chama a moderação. Ele nunca bane em massa nesse caso, só desacelera e pede revisão.
+- **Uma pessoa espalhando imagens.** Se a mesma conta posta imagem em vários canais diferentes em poucos segundos, que é como contas de spam agem, é ataque. Você escolhe o que acontece com ela e se o bot limpa o que ela mandou. Só mensagens com imagem contam: spam de texto fica com os [Filtros de mensagem](filtros-mensagem.md).
+- **Várias contas pegas.** Quando contas diferentes são pegas (por golpe ou spam) em 10 minutos, o bot pisa no freio com cuidado: liga o modo lento no canal e chama a moderação. Ninguém é punido por isso. Se o [Modo raid](modo-raid.md) estiver com **Enxame de golpes** ligado, ele liga junto.
 
 ### Aprendizado contínuo
 
@@ -48,8 +50,8 @@ Ao reconhecer o padrão, ele memoriza a arte para sempre. A primeira mensagem co
 Assim que qualquer camada confirma o golpe, o bot, em sequência:
 
 1. **Apaga** a mensagem.
-2. **Marca o autor como golpista por alguns minutos**, para apagar tudo que ele postar nesse intervalo.
-3. **Aplica a punição** configurada: advertir, silenciar, expulsar ou banir.
+2. **Marca o autor como golpista por alguns minutos**, para apagar o que ele postar nesse intervalo.
+3. **Aplica a punição** configurada, se a proteção estiver em **Agindo**: advertir, silenciar, expulsar ou banir. Em **Avisando**, ninguém é punido.
 4. **Avisa o canal de moderação**: qual módulo disparou, quem foi punido, qual ação e o motivo.
 5. **Limpa o rastro**: varre os canais e apaga tudo que aquele usuário postou nos últimos 10 minutos.
 
@@ -62,45 +64,47 @@ O Anti-raid não tem comandos de barra. Ele age sozinho sobre as mensagens dos c
 
 ## Configuração
 
-Tudo pelo Dashboard, em [admin.delfus.app](https://admin.delfus.app), em **Proteções > Ataques e golpes**. Selecione o servidor, ajuste as opções e clique em **Salvar**. Para desligar tudo de uma vez, use **Remover Anti-Raid**.
+Tudo pelo Dashboard, em [admin.delfus.app](https://admin.delfus.app), em **Proteções > Golpes em imagem**. Ajuste e clique em **Salvar**. Para desligar tudo de uma vez e apagar os ajustes, use **Remover** (o Delfus pede confirmação: **Remover Golpes em imagem?**).
 
-**Configuração global**
+**Modo de Golpes em imagem**
 
-- **Canal de Alerta:** onde a moderação recebe os avisos. Obrigatório: sem ele, o Anti-raid não funciona. Use um canal só da staff.
+- **Desligada:** não olha as imagens.
+- **Avisando:** apaga o golpe e avisa a equipe no canal de alerta. Ninguém é punido.
+- **Agindo:** apaga o golpe, aplica a punição escolhida e avisa a equipe.
 
-**Módulo "MrsBeast Hack" (reconhecimento de imagem)**
+**Canal de alerta:** onde a moderação recebe os avisos. Obrigatório para salvar: sem ele, o Delfus não tem onde avisar a equipe. Use um canal só da staff. Sem canal escolhido, o botão **Criar #delfus-logs** cria um.
 
-Um interruptor liga ou desliga o módulo. Com ele ativo, você define:
+Depois vêm as seções da tela:
 
-- **Ação:** o que fazer com o golpista: **Advertência**, **Mute** (duração de 60s a 28 dias; padrão 10 min), **Kick** ou **Ban** (padrão).
-- **Sensibilidade:** de 5 a 30 (padrão 12). Quanto menor, mais sensível (pega variações, mas pode dar falso-positivo). Quanto maior, mais tolerante. O recomendado fica entre 10 e 15.
-- **Mínimo de imagens:** de 1 a 10 (padrão 1). Quantas imagens a mensagem precisa ter para o bot analisar. Em 1, qualquer imagem é checada.
-- **Motivo (opcional):** texto que aparece na punição e no alerta. Vazio, o bot usa um padrão.
-
-!!! note "Limites finos"
-    As regras de velocidade (flood e enxame) fazem parte do Anti-raid, e seus números são ajustados pela equipe Delfus por servidor. Não publicamos os limites: quem sabe onde o gatilho dispara posta logo abaixo dele. Se o seu servidor precisa de outro ajuste, fale com a gente no servidor de suporte.
+- **Avisos:** o **Canal de alerta** e o **Motivo (opcional)**, texto que aparece no aviso e no histórico de punições. Vazio, o bot usa um padrão.
+- **Punição** (só em **Agindo**): o que fazer com quem manda o golpe: **Dar advertência**, **Silenciar** (com **Silenciar por**, até 28 dias), **Expulsar** ou **Banir**. A imagem é apagada em todos os casos.
+- **Como reconhece:**
+    - **Sensibilidade:** **Leve**, **Padrão** ou **Rígido**. Rígido pega mais golpes, mas às vezes pega imagem inocente; Leve erra menos e deixa passar variações. Em **Ajuste fino**, a **Margem de semelhança** dá o número exato (padrão 12): quanto menor, mais sensível.
+    - **Mínimo de imagens:** de 1 a 10. Golpes costumam vir com várias imagens juntas. Com 2, uma imagem sozinha nunca conta.
+- **Spam de imagens:** **Ligar o spam de imagens**, **Canais diferentes** e **Em quantos segundos**, o que fazer com quem faz spam (**Não punir, só avisar a equipe**, **Dar advertência**, **Silenciar**, **Expulsar** ou **Banir**) e a **Limpeza**: **Apagar a mensagem detectada**, **Limpar mensagens recentes** (com a **Janela da limpeza**) e **Apagar as próximas mensagens por** (0 desliga).
+- **Várias contas pegas:** só vale com o spam de imagens ligado. **Contas pegas** em 10 minutos para contar como ataque em grupo, e o **Modo lento no canal** (0 deixa só o aviso).
 
 ## Exemplos
 
 !!! example "Servidor grande, proteção firme"
-    Ative o **MrsBeast Hack**, deixe a ação em **Ban**, sensibilidade em torno de 12 e aponte o **Canal de Alerta** para a staff. Todo print do "sorteio do MrBeast" é apagado e o autor banido na hora, com o registro caindo no canal da moderação.
+    Escolha **Agindo**, a punição **Banir**, a sensibilidade **Padrão** e aponte o **Canal de alerta** para a staff. Todo print do "sorteio do MrBeast" é apagado e o autor banido na hora, com o registro caindo no canal da moderação.
 
 !!! example "Modo cauteloso, sem banir na hora"
-    Prefere revisar antes? Escolha a ação **Mute** com 600 segundos. O golpe ainda é apagado e o autor fica calado por 10 minutos, tempo de a moderação conferir o alerta e decidir se bane manualmente.
+    Prefere revisar antes? Comece em **Avisando**: o golpe é apagado e a equipe é avisada, sem punir ninguém. Quando confiar, passe para **Agindo** com **Silenciar** por 10 minutos, tempo de a moderação conferir o alerta e decidir se bane à mão.
 
 !!! example "Servidor de artes/memes"
-    Se membros legítimos postam imagens parecidas com golpes, suba a **Sensibilidade** para 15 e considere aumentar o **Mínimo de imagens**. O bot fica mais tolerante e foca só nos ataques óbvios.
+    Se membros legítimos postam imagens parecidas com golpes, escolha a sensibilidade **Leve** e suba o **Mínimo de imagens** para 2. O bot fica mais tolerante e foca só nos ataques óbvios.
 
 ## Requisitos
 
 Para agir, o bot precisa das permissões certas:
 
 - **Gerenciar mensagens:** para apagar o golpe e limpar o rastro.
-- **Banir** e/ou **Expulsar membros:** conforme a ação escolhida (o flood sempre bane).
-- **Moderar membros (timeout):** se a ação for silenciar.
-- **Gerenciar canais:** para ligar o slowmode num enxame.
+- **Banir** e/ou **Expulsar membros:** conforme a punição escolhida.
+- **Moderar membros (timeout):** se a punição for silenciar.
+- **Gerenciar canais:** para ligar o modo lento quando várias contas são pegas.
 
-Além disso, o cargo do bot precisa estar acima dos membros que ele vai punir, e o **Canal de Alerta** precisa estar configurado. Sem ele, o módulo nem roda.
+Além disso, o cargo do bot precisa estar acima dos membros que ele vai punir, e o **Canal de alerta** precisa estar configurado.
 
 ## Perguntas frequentes
 
@@ -108,15 +112,15 @@ Além disso, o cargo do bot precisa estar acima dos membros que ele vai punir, e
 Ele já vem com uma base de golpes de referência e barra qualquer imagem parecida. Artes totalmente novas podem passar na primeira vez, mas o bot lê o texto delas em segundo plano e, ao reconhecer o padrão, memoriza a arte para barrar na hora depois.
 
 ### O bot pode banir um membro de boa-fé por engano?
-É raro: na dúvida, ele deixa passar. Todo bloqueio fica registrado no Canal de Alerta, então dá para revisar e reverter manualmente. Se aparecerem muitos falsos positivos, aumente a Sensibilidade.
+É raro: na dúvida, ele deixa passar. Todo bloqueio fica registrado no canal de alerta, então dá para revisar e reverter à mão. Se aparecerem muitos falsos positivos, escolha a sensibilidade **Leve**.
 
 ### Ele bane todo mundo numa invasão de contas novas?
-Não. Enxame de contas novas gera só um bloqueio brando: modo lento no canal e aviso à moderação. Banimento automático rola para golpes reconhecidos individualmente e para o flood de um único usuário em vários canais.
+Não. Quando várias contas são pegas ao mesmo tempo, ele só liga o modo lento no canal e avisa a moderação. A punição vale para cada conta pega por golpe ou spam, conforme o que você escolheu. Para segurar a entrada de muitas contas de uma vez, use o [Modo raid](modo-raid.md).
 
 ### Por que o golpe sumiu de vários canais, não só do que eu vi?
-Ao pegar o golpista, o bot varre os canais e apaga tudo que ele postou nos últimos 10 minutos, removendo o que já tinha espalhado antes de ser pego.
+Ao pegar o golpista, o bot varre os canais e apaga o que ele postou nos últimos minutos, removendo o que já tinha espalhado antes de ser pego.
 
 !!! tip "Dica"
-    Aponte o **Canal de Alerta** para um canal exclusivo da moderação e fique de olho nele. É por ali que cada bloqueio e alerta chega, o que te deixa confirmar ataques, revisar rápido e reverter na mão caso um membro legítimo seja afetado.
+    Aponte o **Canal de alerta** para um canal exclusivo da moderação e fique de olho nele. É por ali que cada bloqueio e alerta chega, o que te deixa confirmar ataques, revisar rápido e reverter na mão caso um membro legítimo seja afetado.
 
 Veja também: [Modo raid](modo-raid.md), [Anti-invite](anti-invite.md), [Honeypot](honeypot.md), [Backups](backup.md).
