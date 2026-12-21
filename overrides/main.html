@@ -14,10 +14,11 @@
 {% endblock %}
 
 {% block extrahead %}
-  {#- Indicação invisível (goul4rt/delfus-v2#372): ?ref=<código> grava o código da
-      revendedora no cookie delfus_ref do .delfus.app (60 dias, a primeira vale) e
-      sai da URL. Mesmo código da landing (lib/ref-cookie.mjs): mudou lá, mude aqui. -#}
-  <script>(function(w){try{var url=new URL(w.location.href);if(!url.searchParams.has('ref'))return;var code=(url.searchParams.get('ref')||'').trim();url.searchParams.delete('ref');w.history.replaceState(w.history.state,'',url.pathname+url.search+url.hash);if(!/^[A-Za-z0-9_]{3,30}$/.test(code))return;if(/(?:^|;\s*)delfus_ref=/.test(w.document.cookie))return;var host=w.location.hostname;var prod=host==='delfus.app'||/\.delfus\.app$/.test(host);w.document.cookie='delfus_ref='+code.toUpperCase()+'; Path=/; Max-Age=5184000; SameSite=Lax'+(prod?'; Domain=.delfus.app; Secure':'')}catch(e){}})(window)</script>
+  {#- Indicação invisível (goul4rt/delfus-v2#372): ?ref=<código> sai da URL e vira
+      um pedido invisível a admin.delfus.app/i/<código>?pixel=1, que confere a
+      revendedora e grava o cookie delfus_ref do .delfus.app. Mesmo código da landing
+      (lib/ref-cookie.mjs, cujo teste roda esta cópia): mudou lá, mude aqui. -#}
+  <script>(function(w){try{var url=new URL(w.location.href);if(!url.searchParams.has('ref'))return;var code=(url.searchParams.get('ref')||'').trim();url.searchParams.delete('ref');w.history.replaceState(w.history.state,'',url.pathname+url.search+url.hash);if(!/^[A-Za-z0-9_]{3,30}$/.test(code))return;var host=w.location.hostname;if(host!=='delfus.app'&&!/\.delfus\.app$/.test(host))return;new w.Image().src='https://admin.delfus.app/i/'+code.toUpperCase()+'?pixel=1'}catch(e){}})(window)</script>
   {{ super() }}
   {% if page and page.canonical_url %}
     {% set og_title = "Delfus — Documentação do bot para Discord" if page.is_homepage else (page.meta.title | default(page.title, true)) ~ " - Delfus, bot para Discord" %}
