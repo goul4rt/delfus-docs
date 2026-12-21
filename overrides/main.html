@@ -14,6 +14,10 @@
 {% endblock %}
 
 {% block extrahead %}
+  {#- Indicação invisível (goul4rt/delfus-v2#372): ?ref=<código> grava o código da
+      revendedora no cookie delfus_ref do .delfus.app (60 dias, a primeira vale) e
+      sai da URL. Mesmo código da landing (lib/ref-cookie.mjs): mudou lá, mude aqui. -#}
+  <script>(function(w){try{var url=new URL(w.location.href);if(!url.searchParams.has('ref'))return;var code=(url.searchParams.get('ref')||'').trim();url.searchParams.delete('ref');w.history.replaceState(w.history.state,'',url.pathname+url.search+url.hash);if(!/^[A-Za-z0-9_]{3,30}$/.test(code))return;if(/(?:^|;\s*)delfus_ref=/.test(w.document.cookie))return;var host=w.location.hostname;var prod=host==='delfus.app'||/\.delfus\.app$/.test(host);w.document.cookie='delfus_ref='+code.toUpperCase()+'; Path=/; Max-Age=5184000; SameSite=Lax'+(prod?'; Domain=.delfus.app; Secure':'')}catch(e){}})(window)</script>
   {{ super() }}
   {% if page and page.canonical_url %}
     {% set og_title = "Delfus — Documentação do bot para Discord" if page.is_homepage else (page.meta.title | default(page.title, true)) ~ " - Delfus, bot para Discord" %}
