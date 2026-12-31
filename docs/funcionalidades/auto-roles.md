@@ -1,5 +1,5 @@
 ---
-description: "Cargos automáticos (auto-role) no Delfus: toda conta que entra no servidor Discord recebe os cargos certos na hora, com listas separadas para bots."
+description: "Cargos automáticos (auto-role) no Delfus: toda conta que entra no servidor Discord recebe os cargos certos na hora, e quem usa a tag do servidor ganha um cargo próprio."
 ---
 
 # Cargos automáticos (auto-role)
@@ -48,6 +48,32 @@ Os seletores só mostram cargos que o Delfus consegue dar. Cargos gerenciados po
 
 !!! warning "Hierarquia importa"
     O Delfus precisa da permissão **Gerenciar cargos**, e o **cargo dele tem que estar acima** de tudo que ele vai entregar na lista de cargos do servidor. Esse é o motivo número 1 de "configurei e o cargo não vem".
+
+## Cargo para quem usa a tag do servidor
+
+A tag do servidor é a etiqueta de até 4 letras que a pessoa mostra ao lado do nome no Discord. O Delfus dá um cargo a quem usa a tag do seu servidor e tira o cargo de quem deixa de usar.
+
+No Dashboard, em **Cargos automáticos**, no cartão **Cargo da tag**:
+
+1. **Escolha os cargos** em "Cargos de quem usa a tag". Pode escolher até 10.
+2. **Ligue "Dar cargo a quem usa a tag".**
+3. **Se quiser, ligue "Avisar a pessoa no privado".** A mensagem já vem pronta. Você pode mudar o texto ou trocar entre embed e texto simples.
+4. **Clique em Salvar cargo da tag.**
+
+Quem já usava a tag antes recebe o cargo pelo botão **Dar a quem já usa a tag**, no mesmo cartão. Esse botão não manda mensagem no privado.
+
+!!! warning "Use um cargo só para isso"
+    Quem tem o cargo e não usa a tag perde o cargo, mesmo que alguém da equipe tenha dado à mão.
+
+### Como funciona o aviso no privado?
+
+- Sai quando o Delfus dá o cargo pela tag, no máximo uma vez por dia para cada pessoa.
+- Leva sempre o botão **Não me avise mais**. Ele vale só para aquele servidor, e a pessoa continua com o cargo. No lugar dele aparece **Voltar a receber**.
+- Quem fechou as mensagens privadas no Discord não recebe o aviso, mas ganha o cargo.
+
+### O servidor precisa de alguma coisa?
+
+Precisa ter uma tag. Ela é um recurso do próprio Discord, liberado com impulsos.
 
 ## Exemplos
 
