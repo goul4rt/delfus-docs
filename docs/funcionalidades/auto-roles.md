@@ -56,7 +56,7 @@ A tag do servidor é a etiqueta de até 4 letras que a pessoa mostra ao lado do 
 No Dashboard, em **Cargos automáticos**, no cartão **Cargo da tag**:
 
 1. **Escolha os cargos** em "Cargos de quem usa a tag". Pode escolher até 10.
-2. **Ligue** a chave do cartão.
+2. **Ligue "Dar cargo a quem usa a tag".**
 3. **Se quiser, ligue "Avisar a pessoa no privado".** A mensagem já vem pronta. Você pode mudar o texto ou trocar entre embed e texto simples.
 4. **Clique em Salvar cargo da tag.**
 
